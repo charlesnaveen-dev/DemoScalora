@@ -63,7 +63,6 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
   const stageRef = useRef(null);
   const stRef = useRef(null);
   const [activeBeat, setActiveBeat] = useState(0);
-  const [entryPulse, setEntryPulse] = useState(0);
   const [isDesktopStage, setIsDesktopStage] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia(
@@ -77,7 +76,6 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
 
   useEffect(() => {
     setActiveBeat(0);
-    setEntryPulse(0);
   }, [serviceSlug]);
 
   useLayoutEffect(() => {
@@ -98,9 +96,7 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
         setIsDesktopStage(true);
 
         const beatNodes = Array.from(stageEl.querySelectorAll('[data-story-beat]'));
-        const visualLayers = Array.from(
-          stageEl.querySelectorAll('.sd-story__visual-col [data-visual-beat]')
-        );
+        const illustrationEl = stageEl.querySelector('.sd-story__visual-col [data-editorial-illustration]');
         const progressFill = stageEl.querySelector('[data-story-progress-fill]');
         const headerEl = document.querySelector('.site-header');
         const headerH = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 76;
@@ -118,16 +114,42 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
           }
         });
 
-        visualLayers.forEach((layer, idx) => {
-          gsap.set(layer, {
-            autoAlpha: idx === 0 ? 1 : 0,
-            y: idx === 0 ? 0 : 10,
-          });
-        });
-
         if (progressFill) {
           gsap.set(progressFill, { scaleX: 0, transformOrigin: 'left center' });
         }
+
+        // Single calm entrance for the persistent service illustration (stays visible across all slides)
+        let hasAnimatedIllustration = false;
+        const animateIllustrationOnce = () => {
+          if (hasAnimatedIllustration || !illustrationEl) return;
+          hasAnimatedIllustration = true;
+          const charGroup = illustrationEl.querySelector('.sd-editorial-character');
+          const floatNodes = illustrationEl.querySelectorAll('.sd-sketch-float');
+          const introTl = gsap.timeline();
+          if (charGroup) {
+            introTl.from(charGroup, {
+              opacity: 0,
+              y: 12,
+              duration: 0.55,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            });
+          }
+          if (floatNodes.length) {
+            introTl.from(
+              floatNodes,
+              {
+                opacity: 0,
+                y: 8,
+                duration: 0.45,
+                stagger: 0.08,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+              },
+              '-=0.3'
+            );
+          }
+        };
 
         const slotDuration = 1;
         const holdEnd = 1;
@@ -146,9 +168,7 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
             anticipatePin: 1,
             invalidateOnRefresh: true,
             refreshPriority: 1,
-            onEnter: () => {
-              setEntryPulse((prev) => prev + 1);
-            },
+            onEnter: animateIllustrationOnce,
             onUpdate: (self) => {
               const p = self.progress;
               let nextIdx = 0;
@@ -177,8 +197,6 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
           const exitStart = handoffAt - 0.1;
           const prevBeat = beatNodes[i - 1];
           const nextBeat = beatNodes[i];
-          const prevLayer = visualLayers[i - 1];
-          const nextLayer = visualLayers[i];
           const nextBar = nextBeat?.querySelector('[data-story-underline]');
 
           if (prevBeat) {
@@ -204,23 +222,6 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
               { '--hl-progress': '0%' },
               { '--hl-progress': '100%', duration: 0.18, ease: 'power2.out' },
               handoffAt + 0.04
-            );
-          }
-
-          if (prevLayer) {
-            tl.to(
-              prevLayer,
-              { autoAlpha: 0, y: -6, duration: 0.1, ease: 'power2.in' },
-              exitStart
-            );
-          }
-
-          if (nextLayer) {
-            tl.fromTo(
-              nextLayer,
-              { autoAlpha: 0, y: 8 },
-              { autoAlpha: 1, y: 0, duration: 0.12, ease: 'power2.out' },
-              handoffAt
             );
           }
         }
@@ -251,85 +252,35 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
         setIsDesktopStage(false);
         const cards = gsap.utils.toArray('[data-story-mobile-item]', sectionEl);
         cards.forEach((card) => {
-          const draws = card.querySelectorAll('[data-diagram-draw]');
-          const nodes = card.querySelectorAll('[data-diagram-node]');
-          const states = card.querySelectorAll('[data-diagram-state]');
-          const dashes = card.querySelectorAll('[data-diagram-dash]');
-
-          const tl = gsap.timeline({
+          gsap.from(card, {
+            y: 16,
+            opacity: 0,
+            duration: 0.45,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: card,
               start: 'top 88%',
               once: true,
             },
           });
+        });
 
-          tl.from(card, {
+        const mobileVisual = sectionEl.querySelector('.sd-story__visual-col');
+        if (mobileVisual) {
+          gsap.from(mobileVisual, {
             y: 16,
             opacity: 0,
-            duration: 0.45,
-            ease: 'power3.out',
+            duration: 0.55,
+            ease: 'power2.out',
             clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: mobileVisual,
+              start: 'top 88%',
+              once: true,
+            },
           });
-
-          if (nodes.length) {
-            tl.from(
-              nodes,
-              {
-                opacity: 0,
-                scale: 0.96,
-                transformOrigin: 'center center',
-                duration: 0.35,
-                stagger: 0.04,
-                ease: 'power2.out',
-                clearProps: 'transform,opacity',
-              },
-              '-=0.22'
-            );
-          }
-
-          if (draws.length) {
-            tl.fromTo(
-              draws,
-              { strokeDashoffset: 100 },
-              {
-                strokeDashoffset: 0,
-                duration: 0.55,
-                stagger: 0.06,
-                ease: 'power2.out',
-                clearProps: 'strokeDashoffset',
-              },
-              '-=0.2'
-            );
-          }
-
-          if (dashes.length) {
-            tl.from(
-              dashes,
-              {
-                opacity: 0,
-                duration: 0.3,
-                clearProps: 'opacity',
-              },
-              '-=0.35'
-            );
-          }
-
-          if (states.length) {
-            tl.from(
-              states,
-              {
-                opacity: 0,
-                y: 4,
-                duration: 0.3,
-                stagger: 0.05,
-                ease: 'power2.out',
-                clearProps: 'transform,opacity',
-              },
-              '-=0.2'
-            );
-          }
-        });
+        }
 
         return () => {};
       }
@@ -341,113 +292,6 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
       ScrollTrigger.refresh();
     };
   }, [serviceSlug, totalBeats]);
-
-  // Synchronized per-slide diagram choreography on Desktop whenever activeBeat changes or stage enters
-  useEffect(() => {
-    const stageEl = stageRef.current;
-    if (!stageEl || !isDesktopStage || prefersReducedMotion()) return undefined;
-
-    const activeSlide = stageEl.querySelector(
-      `.sd-story__visual-col [data-visual-beat="${activeBeat}"]`
-    );
-    if (!activeSlide) return undefined;
-
-    const ctx = gsap.context(() => {
-      const nodes = activeSlide.querySelectorAll('[data-diagram-node]');
-      const draws = activeSlide.querySelectorAll('[data-diagram-draw]');
-      const dashes = activeSlide.querySelectorAll('[data-diagram-dash]');
-      const states = activeSlide.querySelectorAll('[data-diagram-state]');
-      const shifts = activeSlide.querySelectorAll('[data-diagram-shift]');
-      const scaleBars = activeSlide.querySelectorAll('[data-diagram-scale-x]');
-
-      const seq = gsap.timeline({ defaults: { overwrite: 'auto' } });
-
-      if (nodes.length) {
-        seq.fromTo(
-          nodes,
-          { opacity: 0.25, scale: 0.94, transformOrigin: 'center center' },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.34,
-            stagger: 0.05,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-          },
-          0
-        );
-      }
-
-      if (draws.length) {
-        seq.fromTo(
-          draws,
-          { strokeDashoffset: 100 },
-          {
-            strokeDashoffset: 0,
-            duration: 0.56,
-            stagger: 0.075,
-            ease: 'power2.out',
-            clearProps: 'strokeDashoffset',
-          },
-          0.1
-        );
-      }
-
-      if (dashes.length) {
-        seq.fromTo(
-          dashes,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.35, clearProps: 'opacity' },
-          0.26
-        );
-      }
-
-      if (scaleBars.length) {
-        seq.fromTo(
-          scaleBars,
-          { scaleX: 0.12, transformOrigin: 'left center' },
-          {
-            scaleX: 1,
-            duration: 0.68,
-            ease: 'power2.out',
-            clearProps: 'transform',
-          },
-          0.18
-        );
-      }
-
-      if (shifts.length) {
-        shifts.forEach((el) => {
-          const shiftX = Number(el.getAttribute('data-diagram-shift')) || 12;
-          seq.fromTo(
-            el,
-            { x: 0 },
-            { x: shiftX, duration: 0.55, ease: 'power2.out' },
-            0.34
-          );
-        });
-      }
-
-      if (states.length) {
-        seq.fromTo(
-          states,
-          { opacity: 0, scale: 0.88, y: 4, transformOrigin: 'center center' },
-          {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            duration: 0.32,
-            stagger: 0.06,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-          },
-          0.42
-        );
-      }
-    }, activeSlide);
-
-    return () => ctx.revert();
-  }, [activeBeat, entryPulse, isDesktopStage, serviceSlug]);
 
   const handleBridgeScroll = useCallback((event) => {
     event.preventDefault();
@@ -468,13 +312,6 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
   }, []);
 
   const isResolvedBeat = activeBeat === problems.length;
-  const currentProblem = problems[Math.min(activeBeat, problems.length - 1)];
-  const visualStatus = isResolvedBeat
-    ? problemStory.closingEyebrow
-    : currentProblem?.tag || 'FRICTION POINT';
-  const visualCaption = isResolvedBeat
-    ? problemStory.closingSubtext
-    : currentProblem?.visualCaption || '';
 
   return (
     <section
@@ -547,17 +384,6 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
                     </h3>
 
                     <p className="sd-story__impact">{problem.impact}</p>
-
-                    <div className="sd-story__inline-visual">
-                      <ServiceProblemVisual
-                        visualType={problemStory.visualType}
-                        activeBeat={idx}
-                        isolateBeat={idx}
-                        statusLabel={problem.tag}
-                        caption={problem.visualCaption}
-                        isResolved={false}
-                      />
-                    </div>
                   </article>
                 );
               })}
@@ -582,17 +408,6 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
 
                 <p className="sd-story__impact">{problemStory.closingSubtext}</p>
 
-                <div className="sd-story__inline-visual">
-                  <ServiceProblemVisual
-                    visualType={problemStory.visualType}
-                    activeBeat={problems.length}
-                    isolateBeat={problems.length}
-                    statusLabel={problemStory.closingEyebrow}
-                    caption={problemStory.closingSubtext}
-                    isResolved
-                  />
-                </div>
-
                 <a
                   href="#service-deliverables"
                   className="sd-story__bridge-link"
@@ -606,13 +421,7 @@ export default function ServiceProblemStory({ serviceSlug, problemStory }) {
             </div>
 
             <div className="sd-story__visual-col">
-              <ServiceProblemVisual
-                visualType={problemStory.visualType}
-                activeBeat={activeBeat}
-                statusLabel={visualStatus}
-                caption={visualCaption}
-                isResolved={isResolvedBeat}
-              />
+              <ServiceProblemVisual visualType={problemStory.visualType} />
             </div>
           </div>
         </div>

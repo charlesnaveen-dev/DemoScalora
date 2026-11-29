@@ -1,0 +1,551 @@
+/* ==========================================================================
+   THREE PILLARS — Compact Unified Surface 3D Flip Experience
+   ========================================================================== */
+.tp-section {
+  background-color: #FAFAF8;
+  color: var(--ink-primary);
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+  border-block-end: 1px solid rgba(21, 23, 26, 0.09);
+  overflow-x: clip;
+}
+
+/* Header */
+.tp-header {
+  display: grid;
+  gap: clamp(1.15rem, 2.2vw, 1.75rem);
+  margin-block-end: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.tp-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid rgba(21, 23, 26, 0.11);
+}
+
+.tp-header__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.tp-header__dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background-color: var(--brand-orange);
+  flex-shrink: 0;
+}
+
+.tp-header__cue {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-teal-text);
+}
+
+.tp-header__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 3rem;
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .tp-header__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.tp-header__heading {
+  font-family: 'General Sans', 'Satoshi', var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.95rem, 1.25rem + 2.25vw, 3.35rem);
+  line-height: 1.07;
+  letter-spacing: -0.032em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.tp-header__description {
+  font-size: clamp(0.98rem, 0.94rem + 0.22vw, 1.1rem);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-inline-size: 46ch;
+}
+
+/* Balanced Equal-Height 3-Column Grid */
+.tp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.15rem, 2.2vw, 1.65rem);
+  align-items: stretch;
+}
+
+@media (min-width: 740px) and (max-width: 1039px) {
+  .tp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tp-grid > .tp-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1040px) {
+  .tp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   3D Perspective Card Container (Stationary Hit Box — Anti-Flicker)
+   ========================================================================== */
+.tp-card {
+  perspective: 1400px;
+  min-inline-size: 0;
+  display: flex;
+}
+
+.tp-card__inner {
+  position: relative;
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  scale: 1;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tp-card.is-flipped .tp-card__inner {
+  transform: rotateY(180deg);
+}
+
+/* Same Grid Cell Stacking -> Compact Intrinsic Equal Height */
+.tp-card__face {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  border-radius: 16px;
+  background: linear-gradient(170deg, #FFFFFF 0%, #F7F7F4 100%);
+  color: var(--ink-primary);
+  border: 1px solid rgba(21, 23, 26, 0.11);
+  box-shadow: 0 14px 32px -24px rgba(14, 17, 22, 0.16);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.tp-card__face--front {
+  transform: rotateY(0deg);
+}
+
+.tp-card.is-flipped .tp-card__face--front {
+  pointer-events: none;
+}
+
+.tp-card__face--back {
+  transform: rotateY(180deg);
+  padding: 1.35rem 1.45rem;
+  gap: 0.9rem;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.tp-card:not(.is-flipped) .tp-card__face--back {
+  pointer-events: none;
+}
+
+.tp-card.is-flipped .tp-card__face--back {
+  pointer-events: auto;
+}
+
+/* Subtle Controlled Per-Pillar Accents (Same Surface Family) */
+.tp-card--accent-orange .tp-card__face {
+  border-block-start: 2.5px solid var(--brand-orange);
+}
+
+.tp-card--accent-teal .tp-card__face {
+  border-block-start: 2.5px solid var(--brand-teal);
+}
+
+.tp-card--accent-dark .tp-card__face {
+  border-block-start: 2.5px solid #15171A;
+}
+
+.tp-card.is-flipped .tp-card__face--back {
+  box-shadow: 0 22px 44px -26px rgba(14, 17, 22, 0.22);
+}
+
+/* ==========================================================================
+   FRONT SIDE — Compact, Emblematic, Editorial
+   ========================================================================== */
+.tp-card__front-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  height: 100%;
+  min-block-size: 320px;
+  padding: 1.35rem 1.45rem;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tp-card__front-btn:focus-visible,
+.tp-back__return-btn:focus-visible {
+  outline: 2.5px solid var(--brand-orange);
+  outline-offset: 3px;
+}
+
+.tp-card__front-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tp-card__index {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.tp-card--accent-orange .tp-card__index {
+  color: var(--accent-amber-text);
+}
+
+.tp-card--accent-teal .tp-card__index {
+  color: var(--accent-teal-text);
+}
+
+.tp-card--accent-dark .tp-card__index {
+  color: var(--ink-primary);
+}
+
+.tp-card__explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.tp-card__explore-arrow {
+  transition: transform 0.25s var(--ease-out-expo), color 0.2s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tp-card:hover .tp-card__explore-arrow {
+    transform: translate(2px, -2px);
+    color: var(--ink-primary);
+  }
+}
+
+.tp-card__symbol-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-block: auto;
+  padding-block: 0.35rem;
+}
+
+.tp-symbol__svg {
+  display: block;
+  inline-size: 60px;
+  block-size: 60px;
+}
+
+.tp-card__front-copy {
+  display: grid;
+  gap: 0.35rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid rgba(21, 23, 26, 0.08);
+}
+
+.tp-card__name {
+  font-family: 'General Sans', var(--font-display), sans-serif;
+  font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  color: var(--ink-primary);
+}
+
+.tp-card__front-desc {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   BACKSIDE — Clean Typographic Showcase (Consistent Header + Balanced Middle + Footer)
+   ========================================================================== */
+.tp-back__header {
+  display: grid;
+  gap: 0.35rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid rgba(21, 23, 26, 0.09);
+}
+
+.tp-back__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.tp-back__dot {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background-color: var(--brand-orange);
+}
+
+.tp-card--accent-teal .tp-back__dot {
+  background-color: var(--brand-teal);
+}
+
+.tp-card--accent-dark .tp-back__dot {
+  background-color: #15171A;
+}
+
+.tp-back__heading {
+  font-family: 'General Sans', var(--font-display), sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.tp-back__lead {
+  font-size: 0.8125rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+/* Editorial Services Area (Varies Rhythm Naturally Across 3 · 2 · 1) */
+.tp-back__showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.tp-back__services {
+  display: flex;
+  flex-direction: column;
+}
+
+.tp-service-line {
+  display: grid;
+  grid-template-columns: 1.55rem minmax(0, 1fr);
+  gap: 0.45rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid rgba(21, 23, 26, 0.075);
+}
+
+.tp-service-line:first-child {
+  padding-block-start: 0.1rem;
+}
+
+.tp-service-line:last-child {
+  border-block-end: 0;
+  padding-block-end: 0.1rem;
+}
+
+/* AUTOMATE (2 spacious items) */
+.tp-card__face--paired .tp-service-line {
+  padding-block: 0.85rem;
+}
+
+.tp-card__face--paired .tp-service-line__title {
+  font-size: 0.96rem;
+}
+
+/* GROW (1 focal headline service + structured supporting capabilities) */
+.tp-card__face--spotlight .tp-service-line__title {
+  font-size: 1rem;
+}
+
+.tp-service-line__num {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding-block-start: 0.18rem;
+  color: var(--ink-muted);
+}
+
+.tp-card--accent-orange .tp-service-line__num,
+.tp-card--accent-orange .tp-service-line__icon {
+  color: var(--accent-amber-text);
+}
+
+.tp-card--accent-teal .tp-service-line__num,
+.tp-card--accent-teal .tp-service-line__icon {
+  color: var(--accent-teal-text);
+}
+
+.tp-card--accent-dark .tp-service-line__num,
+.tp-card--accent-dark .tp-service-line__icon {
+  color: #15171A;
+}
+
+.tp-service-line__content {
+  display: grid;
+  gap: 0.16rem;
+}
+
+.tp-service-line__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.tp-service-line__icon {
+  flex-shrink: 0;
+}
+
+.tp-service-line__title {
+  font-family: var(--font-display);
+  font-size: 0.8875rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ink-primary);
+}
+
+.tp-service-line__desc {
+  font-size: 0.79rem;
+  line-height: 1.44;
+  color: var(--ink-secondary);
+}
+
+/* Grow Supporting Capabilities Strip (Balanced Visual Composition) */
+.tp-supporting {
+  display: grid;
+  gap: 0.55rem;
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid rgba(21, 23, 26, 0.085);
+}
+
+.tp-supporting__label {
+  font-family: var(--font-display);
+  font-size: 0.675rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.tp-supporting__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.42rem 0.75rem;
+}
+
+.tp-supporting__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.tp-supporting__item svg {
+  flex-shrink: 0;
+  color: var(--accent-teal-text);
+}
+
+/* Back Footer Control (Pinned Consistently at Bottom) */
+.tp-back__footer {
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid rgba(21, 23, 26, 0.085);
+}
+
+.tp-back__return-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 32px;
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.tp-back__return-btn:hover {
+  color: var(--ink-primary);
+}
+
+.tp-back__rotate-icon {
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   Mobile & Reduced Motion
+   ========================================================================== */
+@media (max-width: 739px) {
+  .tp-card__front-btn {
+    min-block-size: 270px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-card__inner {
+    transition: none;
+    transform: none !important;
+  }
+
+  .tp-card:not(.is-flipped) .tp-card__face--back {
+    display: none;
+  }
+
+  .tp-card.is-flipped .tp-card__face--front {
+    display: none;
+  }
+
+  .tp-card.is-flipped .tp-card__face--back {
+    transform: none !important;
+  }
+
+  .tp-card__explore-arrow {
+    transition: none;
+    transform: none !important;
+  }
+}

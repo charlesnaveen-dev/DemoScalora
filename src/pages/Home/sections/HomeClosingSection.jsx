@@ -5,7 +5,7 @@ import MagneticButton from '../../../components/MagneticButton/MagneticButton';
 import { siteConfig } from '../../../data/siteData';
 import { homeClosingContent } from '../homeSectionsData';
 
-export default function HomeClosingSection() {
+export default function HomeClosingSection({ id = 'start-a-project' }) {
   const headingId = useId();
   const [selectedTopicId, setSelectedTopicId] = useState(
     homeClosingContent.focusTopics[0].id
@@ -16,7 +16,7 @@ export default function HomeClosingSection() {
     homeClosingContent.focusTopics[0];
 
   return (
-    <section className="home-closing" aria-labelledby={headingId}>
+    <section id={id} className="home-closing" aria-labelledby={headingId}>
       <div className="container">
         <div className="home-closing__grid" data-reveal>
           <div className="home-closing__main">

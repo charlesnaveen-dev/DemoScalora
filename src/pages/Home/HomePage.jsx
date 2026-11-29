@@ -1,9 +1,8 @@
 import { useRef } from 'react';
 import SeoHead from '../../components/SeoHead/SeoHead';
 import CentredHero from '../../components/CentredHeroExploration/CentredHero';
-import PillarsStudyB from '../../components/PillarsExploration/PillarsStudyB';
 import { useGsapReveal } from '../../utils/motion';
-import StudioIntroSection from './sections/StudioIntroSection';
+import ThreePillarsFlipSection from './sections/ThreePillarsFlipSection';
 import SelectedWorkSection from './sections/SelectedWorkSection';
 import ProcessBlueprintSection from './sections/ProcessBlueprintSection';
 import WhyScalarowSection from './sections/WhyScalarowSection';
@@ -19,26 +18,23 @@ export default function HomePage() {
     <div ref={pageRef} className="home-page">
       <SeoHead route="/" />
 
-      {/* LOCKED SECTION 01 — Centred Editorial Hero (Parametric Horizon) */}
+      {/* Section 1: Protected Hero Section */}
       <CentredHero bgVariant="horizon" />
 
-      {/* SECTION A — Studio Introduction & Philosophy (Who We Are) */}
-      <StudioIntroSection />
+      {/* Section 2: Interactive Three-Pillar 3D Flip Experience (WHAT WE DO) */}
+      <ThreePillarsFlipSection id="what-we-do" />
 
-      {/* LOCKED SECTION 02 — What We Do: Unified Service-Row System */}
-      <PillarsStudyB id="what-we-do" />
+      {/* Section 3: Selected Work Showcase */}
+      <SelectedWorkSection id="selected-work" />
 
-      {/* SECTION B — Selected Work Showcase (What We Have Built) */}
-      <SelectedWorkSection />
+      {/* Section 4: Our Approach & Process Blueprint (How We Work) */}
+      <ProcessBlueprintSection id="how-we-work" />
 
-      {/* SECTION C — Our Approach & Process Blueprint (How We Work) */}
-      <ProcessBlueprintSection />
+      {/* Section 5: Why Scalarow Editorial Ledger */}
+      <WhyScalarowSection id="why-scalarow" />
 
-      {/* SECTION D — Why Scalarow Editorial Ledger (Differentiation) */}
-      <WhyScalarowSection />
-
-      {/* SECTION E — Contact & Final Conversation Bridge */}
-      <HomeClosingSection />
+      {/* Section 6: Contact & Final Conversation Bridge */}
+      <HomeClosingSection id="start-a-project" />
     </div>
   );
 }

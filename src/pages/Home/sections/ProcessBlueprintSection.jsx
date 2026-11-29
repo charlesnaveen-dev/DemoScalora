@@ -181,7 +181,7 @@ function ProcessArchitectureSvg({ activeIndex }) {
   );
 }
 
-export default function ProcessBlueprintSection() {
+export default function ProcessBlueprintSection({ id = 'how-we-work' }) {
   const sectionRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const headingId = useId();
@@ -208,6 +208,7 @@ export default function ProcessBlueprintSection() {
 
   return (
     <section
+      id={id}
       ref={sectionRef}
       className="home-process"
       aria-labelledby={headingId}

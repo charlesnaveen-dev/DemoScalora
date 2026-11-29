@@ -1,48 +1,5 @@
-export const studioPhilosophyContent = {
-  eyebrow: '01 / THE STUDIO',
-  descriptor: 'Creative Technology Studio',
-  statementLines: [
-    'Creative thinking.',
-    'Technical precision.',
-    'Built as one system.',
-  ],
-  lead: 'Scalarow is a creative technology studio that brings digital strategy, interface design, software engineering, and practical automation together under one roof.',
-  narrative:
-    'Most businesses outgrow scattered websites, rigid software, and manual workarounds long before they outgrow their ambition. We design and engineer digital products and connected operational systems that make day-to-day execution noticeably faster.',
-  disciplines: [
-    {
-      group: 'Digital Development',
-      items: [
-        'Website Design & Development',
-        'Landing Pages',
-        'E-commerce Development',
-        'Mobile App Development',
-        'Custom Web Applications',
-      ],
-    },
-    {
-      group: 'Automation & Growth',
-      items: [
-        'AI & Business Automation',
-        'Workflow & CRM Automation',
-        'Lead Management Automation',
-        'Business Process Automation',
-      ],
-    },
-    {
-      group: 'Digital Optimisation',
-      items: [
-        'SEO & Website Optimisation',
-        'Website Maintenance & Support',
-      ],
-    },
-  ],
-  ctaLabel: 'More about the studio',
-  ctaHref: '/about',
-};
-
 export const studioWorkSectionContent = {
-  eyebrow: '03 / SELECTED WORK',
+  eyebrow: '02 / SELECTED WORK',
   heading: 'Selected builds. Built for real operations.',
   subtext:
     'Two commissioned studio engagements showing how brand clarity, interface craft, and reliable engineering translate across distinct industries.',
@@ -51,7 +8,7 @@ export const studioWorkSectionContent = {
 };
 
 export const processBlueprintContent = {
-  eyebrow: '04 / HOW WE WORK',
+  eyebrow: '03 / HOW WE WORK',
   heading: 'From unclear bottlenecks to dependable production.',
   subtext:
     'Every engagement moves through four connected stages—eliminating handoff friction between strategy, visual design, engineering, and ongoing optimisation.',
@@ -104,7 +61,7 @@ export const processBlueprintContent = {
 };
 
 export const differentiationContent = {
-  eyebrow: '05 / WHY SCALAROW',
+  eyebrow: '04 / WHY SCALAROW',
   heading: 'Built to hold up under real-world use.',
   thesis:
     'Good technology does not announce itself. When a website explains your business in three seconds, an interface feels intuitive, and workflows sync automatically behind the scenes, your team moves without friction.',
@@ -148,7 +105,7 @@ export const differentiationContent = {
 };
 
 export const homeClosingContent = {
-  eyebrow: '06 / START A CONVERSATION',
+  eyebrow: '05 / START A CONVERSATION',
   headline: "Have something worth building? Let's architect what comes next.",
   subtext:
     'Select a starting area below or share your goal directly. You will hear back from studio principals with practical perspective on scope, timeline, and approach.',

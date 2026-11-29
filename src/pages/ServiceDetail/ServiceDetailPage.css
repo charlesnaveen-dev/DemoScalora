@@ -377,9 +377,13 @@
   border-block-end: 1px solid var(--rule-dark);
 }
 
-.sd-story__rail-wrap,
-.sd-story__visual-col {
+.sd-story__rail-wrap {
   display: none;
+}
+
+.sd-story__visual-col {
+  display: block;
+  min-inline-size: 0;
 }
 
 .sd-story__desktop-stage {
@@ -606,88 +610,26 @@
   color: var(--ink-primary);
 }
 
-.sd-story__inline-visual {
-  margin-block-start: 0.5rem;
-}
-
-/* Open Architectural Diagram Stage (Right Column — No Heavy Card Box) */
-.sd-story-visual {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+/* Open Hand-Drawn Editorial Illustration Stage (Right Column — Zero Card Box) */
+.sd-illustration {
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  margin-inline: auto;
   min-inline-size: 0;
 }
 
-.sd-story-visual--inline {
-  margin-block-start: 0.35rem;
-}
-
-.sd-story-visual__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-block-end: 0.65rem;
-  border-block-end: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.sd-story-visual.is-resolved .sd-story-visual__bar {
-  border-block-end-color: rgba(46, 196, 182, 0.42);
-}
-
-.sd-story-visual__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #FFBF69;
-}
-
-.sd-story-visual.is-resolved .sd-story-visual__badge {
-  color: #CBF3F0;
-}
-
-.sd-story-visual__dot {
-  inline-size: 7px;
-  block-size: 7px;
-  border-radius: 50%;
-  background-color: #FF9F1C;
-}
-
-.sd-story-visual.is-resolved .sd-story-visual__dot {
-  background-color: #2EC4B6;
-}
-
-.sd-story-visual__step {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.sd-story-visual__stage {
-  display: grid;
-  align-items: center;
-  min-inline-size: 0;
-  position: relative;
-}
-
-.sd-story-visual__slide {
-  grid-area: 1 / 1;
-  min-inline-size: 0;
-}
-
-.sd-diagram__svg {
+.sd-illustration__svg {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 500 / 300;
+  aspect-ratio: 560 / 410;
+  max-block-size: clamp(280px, 50svh, 440px);
   overflow: visible;
+}
+
+.sd-sketch-float {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .sd-diagram__label {
@@ -699,24 +641,6 @@
   font-family: var(--font-body);
 }
 
-.sd-story-visual__caption {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.68);
-  padding-inline-start: 0.15rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sd-diagram__svg [data-diagram-node],
-  .sd-diagram__svg [data-diagram-draw],
-  .sd-diagram__svg [data-diagram-dash],
-  .sd-diagram__svg [data-diagram-state] {
-    opacity: 1 !important;
-    stroke-dashoffset: 0 !important;
-    transform: none !important;
-  }
-}
-
 /* ==========================================================================
    Desktop Pinned Stage Layout (Pure CSS Media Query — Zero JS Layout Jump)
    ========================================================================== */
@@ -725,12 +649,8 @@
     display: flex;
   }
 
-  .sd-story__visual-col {
-    display: block;
-  }
-
-  .sd-story__inline-visual {
-    display: none;
+  .sd-illustration {
+    max-inline-size: 36rem;
   }
 
   .sd-story__desktop-stage {

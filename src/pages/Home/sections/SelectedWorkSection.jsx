@@ -104,12 +104,12 @@ function InteractiveProjectStage({ project, inverted = false }) {
   );
 }
 
-export default function SelectedWorkSection() {
+export default function SelectedWorkSection({ id = 'selected-work' }) {
   const headingId = useId();
   const [hutomate, bexley] = workProjects;
 
   return (
-    <section className="home-selected-work" aria-labelledby={headingId}>
+    <section id={id} className="home-selected-work" aria-labelledby={headingId}>
       <div className="container">
         <header className="home-selected-work__header" data-reveal>
           <div className="home-selected-work__title-col">

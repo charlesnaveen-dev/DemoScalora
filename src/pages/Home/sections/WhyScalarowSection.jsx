@@ -1,11 +1,11 @@
 import { useId } from 'react';
 import { differentiationContent } from '../homeSectionsData';
 
-export default function WhyScalarowSection() {
+export default function WhyScalarowSection({ id = 'why-scalarow' }) {
   const headingId = useId();
 
   return (
-    <section className="home-why-studio" aria-labelledby={headingId}>
+    <section id={id} className="home-why-studio" aria-labelledby={headingId}>
       <div className="container">
         <div className="home-why-studio__top" data-reveal>
           <div className="home-why-studio__heading-col">

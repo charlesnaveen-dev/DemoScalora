@@ -187,6 +187,75 @@ function ParametricHorizonBg() {
   const tealId = `${gradPrefix}-teal`;
   const orangePrimaryId = `${gradPrefix}-orange-primary`;
   const orangeSoftId = `${gradPrefix}-orange-soft`;
+  const charcoalCurrentId = `${gradPrefix}-charcoal-current`;
+  const tealCurrentId = `${gradPrefix}-teal-current`;
+  const orangeCurrentId = `${gradPrefix}-orange-current`;
+
+  const currentConfigs = {
+    2: {
+      stroke: `url(#${charcoalCurrentId})`,
+      width: 1.6,
+      dash: '160 1340',
+      start: 160,
+      end: -1340,
+      duration: '25s',
+      delay: '-5s',
+    },
+    8: {
+      stroke: `url(#${tealCurrentId})`,
+      width: 1.8,
+      dash: '180 1220',
+      start: 180,
+      end: -1220,
+      duration: '20s',
+      delay: '-11s',
+    },
+    10: {
+      stroke: `url(#${tealCurrentId})`,
+      width: 1.8,
+      dash: '150 1250',
+      start: 150,
+      end: -1250,
+      duration: '23s',
+      delay: '-2s',
+    },
+    12: {
+      stroke: `url(#${charcoalCurrentId})`,
+      width: 1.6,
+      dash: '170 1330',
+      start: 170,
+      end: -1330,
+      duration: '27s',
+      delay: '-18s',
+    },
+    14: {
+      stroke: `url(#${orangeCurrentId})`,
+      width: 1.75,
+      dash: '165 1235',
+      start: 165,
+      end: -1235,
+      duration: '22s',
+      delay: '-10s',
+    },
+    15: {
+      stroke: `url(#${orangeCurrentId})`,
+      width: 2.55,
+      dash: '210 1290',
+      start: 210,
+      end: -1290,
+      duration: '18s',
+      delay: '-1s',
+    },
+    18: {
+      stroke: `url(#${charcoalCurrentId})`,
+      width: 1.6,
+      dash: '160 1340',
+      start: 160,
+      end: -1340,
+      duration: '26s',
+      delay: '-14s',
+    },
+  };
 
   const curves = Array.from({ length: 22 }, (_, i) => {
     const t = i / 21;
@@ -198,25 +267,47 @@ function ParametricHorizonBg() {
 
     let stroke = `url(#${i % 2 === 0 ? charcoalCrispId : charcoalSoftId})`;
     let strokeWidth = i % 2 === 0 ? 1.4 : 1.05;
+    let group = i % 2 === 0 ? (i < 10 ? 'crisp-a' : 'crisp-b') : (i % 4 === 1 ? 'soft-a' : 'soft-b');
 
     if (i === 15) {
       stroke = `url(#${orangePrimaryId})`;
       strokeWidth = 2.25;
+      group = 'orange-primary';
     } else if (i === 14) {
       stroke = `url(#${orangeSoftId})`;
       strokeWidth = 1.45;
+      group = 'orange-soft';
     } else if (i >= 7 && i <= 11) {
       stroke = `url(#${tealId})`;
       strokeWidth = i === 9 ? 1.85 : 1.5;
+      group = i % 2 === 1 ? 'teal-a' : 'teal-b';
     }
 
     return {
       id: i,
+      group,
       d: `M -60 ${yStart.toFixed(1)} C 420 ${cy1.toFixed(1)}, 1020 ${cy2.toFixed(1)}, 1500 ${yEnd.toFixed(1)}`,
       stroke,
       strokeWidth,
+      current: currentConfigs[i] || null,
     };
   });
+
+  const groupOrder = [
+    'soft-a',
+    'soft-b',
+    'crisp-a',
+    'crisp-b',
+    'teal-a',
+    'teal-b',
+    'orange-soft',
+    'orange-primary',
+  ];
+
+  const groupedCurves = groupOrder.map((groupKey) => ({
+    key: groupKey,
+    items: curves.filter((c) => c.group === groupKey),
+  }));
 
   return (
     <svg
@@ -304,20 +395,97 @@ function ParametricHorizonBg() {
           <stop offset="78%" stopColor="#FF9F1C" stopOpacity="0.4" />
           <stop offset="100%" stopColor="#FF9F1C" stopOpacity="0.52" />
         </linearGradient>
+
+        {/* Whisper-soft flowing digital current gradients (calm across center heading zone) */}
+        <linearGradient
+          id={charcoalCurrentId}
+          x1="-60"
+          y1="0"
+          x2="1500"
+          y2="0"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#15171A" stopOpacity="0" />
+          <stop offset="15%" stopColor="#15171A" stopOpacity="0.2" />
+          <stop offset="36%" stopColor="#15171A" stopOpacity="0.06" />
+          <stop offset="50%" stopColor="#15171A" stopOpacity="0.03" />
+          <stop offset="64%" stopColor="#15171A" stopOpacity="0.06" />
+          <stop offset="85%" stopColor="#15171A" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#15171A" stopOpacity="0" />
+        </linearGradient>
+
+        <linearGradient
+          id={tealCurrentId}
+          x1="-60"
+          y1="0"
+          x2="1500"
+          y2="0"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#2A9D90" stopOpacity="0" />
+          <stop offset="15%" stopColor="#2EC4B6" stopOpacity="0.36" />
+          <stop offset="36%" stopColor="#2A9D90" stopOpacity="0.12" />
+          <stop offset="50%" stopColor="#2A9D90" stopOpacity="0.06" />
+          <stop offset="64%" stopColor="#2A9D90" stopOpacity="0.12" />
+          <stop offset="85%" stopColor="#2EC4B6" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#2A9D90" stopOpacity="0" />
+        </linearGradient>
+
+        <linearGradient
+          id={orangeCurrentId}
+          x1="-60"
+          y1="0"
+          x2="1500"
+          y2="0"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#FF9F1C" stopOpacity="0" />
+          <stop offset="15%" stopColor="#FF9F1C" stopOpacity="0.52" />
+          <stop offset="36%" stopColor="#F28E1C" stopOpacity="0.18" />
+          <stop offset="50%" stopColor="#F28E1C" stopOpacity="0.08" />
+          <stop offset="64%" stopColor="#F28E1C" stopOpacity="0.18" />
+          <stop offset="85%" stopColor="#FF9F1C" stopOpacity="0.56" />
+          <stop offset="100%" stopColor="#FF9F1C" stopOpacity="0" />
+        </linearGradient>
       </defs>
 
-      <g className="bg-horizon__breathe">
-        {curves.map((curve) => (
-          <path
-            key={curve.id}
-            data-horizon-curve
-            d={curve.d}
-            stroke={curve.stroke}
-            strokeWidth={curve.strokeWidth}
-            strokeLinecap="round"
-          />
-        ))}
-      </g>
+      {groupedCurves.map((group) => (
+        <g
+          key={group.key}
+          className={`bg-horizon__wave-x bg-horizon__wave-x--${group.key}`}
+        >
+          <g className={`bg-horizon__wave-y bg-horizon__wave-y--${group.key}`}>
+            {group.items.map((curve) => (
+              <g key={curve.id}>
+                <path
+                  data-horizon-curve
+                  d={curve.d}
+                  stroke={curve.stroke}
+                  strokeWidth={curve.strokeWidth}
+                  strokeLinecap="round"
+                />
+                {curve.current && (
+                  <path
+                    d={curve.d}
+                    pathLength="1000"
+                    stroke={curve.current.stroke}
+                    strokeWidth={curve.current.width}
+                    strokeLinecap="round"
+                    strokeDasharray={curve.current.dash}
+                    className="bg-horizon__current"
+                    style={{
+                      '--current-start': curve.current.start,
+                      '--current-end': curve.current.end,
+                      '--current-duration': curve.current.duration,
+                      '--current-delay': curve.current.delay,
+                    }}
+                  />
+                )}
+              </g>
+            ))}
+          </g>
+        </g>
+      ))}
     </svg>
   );
 }

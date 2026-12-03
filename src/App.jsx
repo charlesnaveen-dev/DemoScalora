@@ -7,7 +7,6 @@ import SeoHead from './components/SeoHead/SeoHead';
 import { initLenis, scrollToTop } from './utils/motion';
 
 const HomePage = lazy(() => import('./pages/Home/HomePage'));
-const AboutPage = lazy(() => import('./pages/About/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/Services/ServicesPage'));
 const ServiceDetailPage = lazy(() =>
   import('./pages/ServiceDetail/ServiceDetailPage')
@@ -153,7 +152,6 @@ export default function App() {
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/services/:slug" element={<ServiceDetailPage />} />
               <Route path="/work" element={<WorkPage />} />

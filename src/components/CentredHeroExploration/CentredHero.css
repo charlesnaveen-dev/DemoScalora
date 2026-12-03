@@ -2,27 +2,26 @@
   --ch-px: 0;
   --ch-py: 0;
   position: relative;
+  display: flex;
+  align-items: center;
+  align-items: safe center;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height));
+  min-block-size: calc(100svh - var(--header-height));
   background-color: #FAFAF8;
   color: #15171A;
-  padding-block: clamp(2.75rem, 5vw, 4rem) clamp(3rem, 5vw, 4.25rem);
+  padding-block: clamp(2rem, 4.5svh, 3.75rem);
   border-block-end: 1px solid rgba(21, 23, 26, 0.09);
   overflow: hidden;
   isolation: isolate;
 }
 
-@media (min-width: 960px) {
-  .centred-hero {
-    display: flex;
-    align-items: center;
-    min-block-size: clamp(440px, calc(100svh - var(--header-height) - 16px), 600px);
-    padding-block: clamp(2.25rem, 4.5dvh, 3.5rem);
-  }
-}
-
 .centred-hero--preview-mobile {
-  display: block;
-  min-block-size: auto;
-  padding-block: 3.25rem 3.5rem;
+  display: flex;
+  align-items: center;
+  min-height: 540px;
+  min-block-size: 540px;
+  padding-block: 3rem 3.25rem;
 }
 
 /* Background Canvas Layer */
@@ -41,11 +40,22 @@
   z-index: 1;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 44% 48% at 50% 48%,
-    rgba(250, 250, 248, 0.82) 0%,
-    rgba(250, 250, 248, 0.36) 52%,
+    ellipse 76% 42% at 50% 50%,
+    rgba(250, 250, 248, 0.85) 0%,
+    rgba(250, 250, 248, 0.42) 56%,
     rgba(250, 250, 248, 0) 100%
   );
+}
+
+@media (min-width: 768px) {
+  .centred-hero__calm-veil {
+    background: radial-gradient(
+      ellipse 44% 48% at 50% 48%,
+      rgba(250, 250, 248, 0.82) 0%,
+      rgba(250, 250, 248, 0.36) 52%,
+      rgba(250, 250, 248, 0) 100%
+    );
+  }
 }
 
 /* Foreground Content Container */
@@ -77,7 +87,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #464D59;
-  margin-block-end: clamp(0.75rem, 1.3vw, 1.05rem);
+  margin-block-end: clamp(0.8rem, 1.3vw, 1.1rem);
 }
 
 .centred-hero__eyebrow-dot {
@@ -91,7 +101,7 @@
 .centred-hero__title {
   font-family: 'General Sans', 'Satoshi', 'Inter', system-ui, sans-serif;
   font-weight: 600;
-  font-size: clamp(2.5rem, 1.45rem + 3.1vw, 4.5rem);
+  font-size: clamp(2.25rem, 1.35rem + 3.2vw, 4.5rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: #15171A;
@@ -112,10 +122,10 @@
 }
 
 .centred-hero__sub {
-  margin-block-start: clamp(0.85rem, 1.4vw, 1.15rem);
+  margin-block-start: clamp(0.95rem, 1.5vw, 1.25rem);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-weight: 400;
-  font-size: clamp(1.03125rem, 0.96rem + 0.3vw, 1.1875rem);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
   line-height: 1.65;
   color: #3E4552;
   max-inline-size: 48ch;
@@ -127,12 +137,13 @@
 }
 
 .centred-hero__actions {
-  margin-block-start: clamp(1.25rem, 2vw, 1.65rem);
+  margin-block-start: clamp(1.4rem, 2.2vw, 1.85rem);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem 1.15rem;
+  gap: 0.75rem 1.15rem;
+  max-inline-size: 100%;
 }
 
 .centred-hero__cta-primary {
@@ -141,6 +152,7 @@
   justify-content: center;
   gap: 0.6rem;
   min-block-size: 48px;
+  max-inline-size: 100%;
   padding: 0.8rem 1.7rem;
   border-radius: var(--radius-pill);
   border: 1.5px solid #FF9F1C;
@@ -165,6 +177,7 @@
   justify-content: center;
   gap: 0.45rem;
   min-block-size: 48px;
+  max-inline-size: 100%;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(21, 23, 26, 0.22);
@@ -217,19 +230,151 @@
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.bg-horizon__current {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .bg-horizon__breathe {
-    animation: horizon-drift 16s ease-in-out infinite alternate;
-    transform-origin: center;
+  /* Staggered horizontal wave drift across depth groups (no sudden turns or scaling) */
+  .bg-horizon__wave-x--soft-a {
+    animation: horizon-wave-x-a 29s ease-in-out -7s infinite alternate;
+  }
+  .bg-horizon__wave-x--soft-b {
+    animation: horizon-wave-x-b 25s ease-in-out -14s infinite alternate;
+  }
+  .bg-horizon__wave-x--crisp-a {
+    animation: horizon-wave-x-a 23s ease-in-out -5s infinite alternate;
+  }
+  .bg-horizon__wave-x--crisp-b {
+    animation: horizon-wave-x-b 27s ease-in-out -11s infinite alternate;
+  }
+  .bg-horizon__wave-x--teal-a {
+    animation: horizon-wave-x-a 21s ease-in-out -9s infinite alternate, horizon-opacity-soft 16s ease-in-out -3s infinite alternate;
+  }
+  .bg-horizon__wave-x--teal-b {
+    animation: horizon-wave-x-b 24s ease-in-out -16s infinite alternate;
+  }
+  .bg-horizon__wave-x--orange-soft {
+    animation: horizon-wave-x-c 26s ease-in-out -4s infinite alternate;
+  }
+  .bg-horizon__wave-x--orange-primary {
+    animation: horizon-wave-x-c 23s ease-in-out -10s infinite alternate, horizon-opacity-soft 19s ease-in-out -6s infinite alternate;
+  }
+
+  /* Decoupled vertical harmonic drift so curves weave organically */
+  .bg-horizon__wave-y--soft-a {
+    animation: horizon-wave-y-a 22s ease-in-out -4s infinite alternate;
+  }
+  .bg-horizon__wave-y--soft-b {
+    animation: horizon-wave-y-b 18s ease-in-out -9s infinite alternate;
+  }
+  .bg-horizon__wave-y--crisp-a {
+    animation: horizon-wave-y-a 17s ease-in-out -11s infinite alternate;
+  }
+  .bg-horizon__wave-y--crisp-b {
+    animation: horizon-wave-y-b 19s ease-in-out -3s infinite alternate;
+  }
+  .bg-horizon__wave-y--teal-a {
+    animation: horizon-wave-y-a 16s ease-in-out -2s infinite alternate;
+  }
+  .bg-horizon__wave-y--teal-b {
+    animation: horizon-wave-y-b 20s ease-in-out -7s infinite alternate;
+  }
+  .bg-horizon__wave-y--orange-soft {
+    animation: horizon-wave-y-c 19.5s ease-in-out -8s infinite alternate;
+  }
+  .bg-horizon__wave-y--orange-primary {
+    animation: horizon-wave-y-c 17.5s ease-in-out -5s infinite alternate;
+  }
+
+  /* Continuous left-to-right gentle digital current along select curves */
+  .bg-horizon__current {
+    display: inline;
+    opacity: 0;
+    animation:
+      horizon-current-reveal 1.4s ease-out 0.65s forwards,
+      horizon-current-flow var(--current-duration, 20s) linear var(--current-delay, 0s) infinite;
   }
 }
 
-@keyframes horizon-drift {
-  0% {
-    transform: translateY(0px) scaleY(1);
+@keyframes horizon-wave-x-a {
+  from {
+    transform: translate3d(-16px, 0, 0);
   }
-  100% {
-    transform: translateY(-8px) scaleY(1.025);
+  to {
+    transform: translate3d(16px, 0, 0);
+  }
+}
+
+@keyframes horizon-wave-x-b {
+  from {
+    transform: translate3d(16px, 0, 0);
+  }
+  to {
+    transform: translate3d(-16px, 0, 0);
+  }
+}
+
+@keyframes horizon-wave-x-c {
+  from {
+    transform: translate3d(-12px, 0, 0);
+  }
+  to {
+    transform: translate3d(12px, 0, 0);
+  }
+}
+
+@keyframes horizon-wave-y-a {
+  from {
+    transform: translate3d(0, -5px, 0);
+  }
+  to {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+@keyframes horizon-wave-y-b {
+  from {
+    transform: translate3d(0, 5.5px, 0);
+  }
+  to {
+    transform: translate3d(0, -5.5px, 0);
+  }
+}
+
+@keyframes horizon-wave-y-c {
+  from {
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes horizon-opacity-soft {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes horizon-current-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes horizon-current-flow {
+  from {
+    stroke-dashoffset: var(--current-start, 180);
+  }
+  to {
+    stroke-dashoffset: var(--current-end, -1220);
   }
 }
 

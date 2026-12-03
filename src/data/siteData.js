@@ -19,11 +19,6 @@ export const seoRoutes = {
     description:
       'SCALAROW designs and engineers high-performing websites, custom applications, business automation, AI workflows, and digital growth systems.',
   },
-  '/about': {
-    title: 'About SCALAROW — How We Think, Build & Solve',
-    description:
-      "Learn about SCALAROW's engineering-first philosophy, mission, and practical approach to building reliable software, automation, and digital systems.",
-  },
   '/services': {
     title: 'Services — BUILD, AUTOMATE, GROW | SCALAROW',
     description:
@@ -815,89 +810,5 @@ export const homeContent = {
     body: "Tell us what you're trying to build or simplify. We'll respond with a clear, honest perspective on scope, timeline, and next steps.",
     primaryCta: { label: "Let's Talk", href: '/contact' },
     secondaryCta: { label: 'View Concept Projects', href: '/work' },
-  },
-};
-
-export const aboutContent = {
-  hero: {
-    eyebrow: 'ABOUT SCALAROW',
-    headline: 'Practical engineering for ambitious teams.',
-    subheadline:
-      'We are a digital solutions studio focused on building software, websites, and automated systems that hold up under real-world use.',
-  },
-  intro: {
-    headline: 'Why SCALAROW exists',
-    body: 'Too many digital projects fail in the gap between strategy decks and working software. Businesses end up with websites that look fine but convert poorly, or internal tools patched together from fragile workarounds. SCALAROW bridges that gap by pairing thoughtful interface design with disciplined engineering and practical automation.',
-  },
-  philosophy: {
-    eyebrow: 'OUR PHILOSOPHY',
-    headline: 'Simple on the surface. Solid underneath.',
-    body: 'Good technology should feel quiet. When a website loads instantly, an application feels intuitive, or an automated workflow runs without supervision, your team gets to focus on the work that actually matters. We favor clear architecture, readable code, and measurable utility over passing trends.',
-  },
-  missionVision: {
-    mission: {
-      label: 'Our Mission',
-      text: 'To help growing organizations replace digital friction with fast, reliable, and thoughtfully engineered web, software, and automation systems.',
-    },
-    vision: {
-      label: 'Our Vision',
-      text: 'A digital landscape where businesses of any size can operate with the technical clarity and speed once reserved for large engineering teams.',
-    },
-  },
-  approachToChallenges: {
-    eyebrow: 'PROBLEM SOLVING',
-    headline: 'How we approach digital challenges',
-    points: [
-      {
-        title: 'Diagnose before prescribing',
-        description:
-          'Before writing a line of code, we map where time, leads, or data are actually being lost.',
-      },
-      {
-        title: 'Right-sized technology',
-        description:
-          'We match the stack to the problem—whether that means a lean marketing site, a custom web app, or targeted workflow automation.',
-      },
-      {
-        title: 'Built for handoff and growth',
-        description:
-          "We document what we build, keep dependencies clean, and structure systems so future features don't require a rebuild.",
-      },
-    ],
-  },
-  values: {
-    eyebrow: 'OUR VALUES',
-    headline: 'What guides our work',
-    items: [
-      {
-        id: 'clarity',
-        title: 'Clarity over jargon',
-        description:
-          "We explain technical decisions in plain language so you always understand what you're paying for and why.",
-      },
-      {
-        id: 'craft',
-        title: 'Craft in the details',
-        description:
-          'Performance, accessibility, error handling, and clean typography are not extras—they are the baseline.',
-      },
-      {
-        id: 'scoping',
-        title: 'Honest scoping',
-        description:
-          "If a feature doesn't serve your goal, we will tell you—even if it means a smaller initial build.",
-      },
-      {
-        id: 'reliability',
-        title: 'Reliability first',
-        description:
-          'A system is only as good as its uptime, data integrity, and ease of maintenance.',
-      },
-    ],
-  },
-  studioNote: {
-    eyebrow: 'STUDIO NOTE',
-    headline: 'A note from the studio',
-    body: 'SCALAROW was built around a straightforward belief: businesses deserve digital partners who care as much about how something works six months after launch as they do on launch day. Whether we are shipping a flagship website, untangling manual operations with automation, or building custom software from scratch, we treat your system as if we had to run it ourselves.',
   },
 };

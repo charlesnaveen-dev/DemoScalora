@@ -208,11 +208,6 @@ export default function Navbar() {
                 Home
               </NavLink>
             </li>
-            <li>
-              <NavLink to="/about" className="navbar-link">
-                About
-              </NavLink>
-            </li>
             <li
               ref={dropdownRef}
               className="navbar-dropdown"
@@ -364,11 +359,6 @@ export default function Navbar() {
               <li>
                 <NavLink to="/" end className="mobile-drawer__link">
                   Home
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/about" className="mobile-drawer__link">
-                  About
                 </NavLink>
               </li>
               <li className="mobile-drawer__group">

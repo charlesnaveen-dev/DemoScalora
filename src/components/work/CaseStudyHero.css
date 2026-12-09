@@ -1,0 +1,237 @@
+/* ==========================================================================
+   SCALAROW — Case Study Hero Composition
+   ========================================================================== */
+
+.cs-hero {
+  position: relative;
+  background-color: #FAFAF8;
+  color: #15171A;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.75rem, 7vw, 6.25rem);
+  border-block-end: 1px solid rgba(14, 17, 22, 0.1);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.cs-hero__grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(14, 17, 22, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 60% 60% at 78% 45%, rgba(203, 243, 240, 0.32) 0%, transparent 70%);
+  background-size: 28px 28px, 100% 100%;
+}
+
+.cs-hero__container {
+  position: relative;
+}
+
+.cs-hero__breadcrumb {
+  margin-block-end: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.cs-hero__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 40px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease, gap 0.25s var(--ease-out-expo);
+}
+
+.cs-hero__back-link:hover {
+  color: var(--ink-primary);
+  gap: 0.7rem;
+}
+
+.cs-hero__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .cs-hero__layout {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  }
+}
+
+.cs-hero__copy {
+  display: grid;
+  gap: clamp(1.1rem, 2vw, 1.5rem);
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+.cs-hero__eyebrow-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.cs-hero__mark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  block-size: 11px;
+  margin-inline-end: 0.15rem;
+}
+
+.cs-hero__mark span {
+  display: block;
+  inline-size: 4.5px;
+  block-size: 4.5px;
+  border-radius: 1px;
+}
+
+.cs-hero__mark span:nth-child(1) {
+  background-color: var(--brand-teal);
+}
+
+.cs-hero__mark span:nth-child(2) {
+  background-color: var(--brand-aqua);
+  transform: translateY(-2.5px);
+}
+
+.cs-hero__mark span:nth-child(3) {
+  background-color: var(--brand-orange);
+  transform: translateY(-5px);
+}
+
+.cs-hero__industry {
+  color: var(--accent-teal-text);
+}
+
+.cs-hero__sep {
+  color: var(--rule-strong);
+}
+
+.cs-hero__type {
+  color: var(--ink-muted);
+}
+
+.cs-hero__classification {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-aqua-soft);
+  border: 1px solid rgba(11, 110, 101, 0.22);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-teal-text);
+}
+
+.cs-hero__title {
+  font-family: 'Satoshi', 'General Sans', var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.3rem + 3.1vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #15171A;
+  text-wrap: balance;
+  max-inline-size: 15ch;
+}
+
+.cs-hero__period {
+  color: var(--brand-orange);
+}
+
+.cs-hero__desc {
+  font-size: clamp(1.03125rem, 0.96rem + 0.3vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-inline-size: 48ch;
+  text-wrap: pretty;
+}
+
+.cs-hero__meta-strip {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: 0.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--rule-light);
+  inline-size: 100%;
+  justify-items: start;
+}
+
+.cs-hero__services-block {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.cs-hero__meta-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cs-hero__services {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.45rem;
+}
+
+.cs-hero__service-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-light);
+  background-color: var(--bg-canvas);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.cs-hero__live-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.cs-hero__live-cta:hover {
+  background-color: #212731;
+}
+
+.cs-hero__visual {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-hero__back-link {
+    transition: color 0.15s ease;
+  }
+  .cs-hero__back-link:hover {
+    gap: 0.5rem;
+  }
+}

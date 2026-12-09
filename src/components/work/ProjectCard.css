@@ -1,0 +1,271 @@
+/* ==========================================================================
+   SCALAROW — Reusable Editorial Project Entry Compositions
+   ========================================================================== */
+
+.work-project-entry {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  background-color: var(--bg-canvas);
+  border-block-end: 1px solid var(--rule-light);
+}
+
+.work-project-entry:nth-child(even) {
+  background-color: var(--bg-subtle);
+}
+
+.work-project-entry--editorial-wide {
+  background-color: var(--bg-aqua-soft);
+}
+
+.work-project-entry__meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.work-project-entry__num {
+  color: var(--ink-primary);
+}
+
+.work-project-entry__slash {
+  color: var(--rule-strong);
+}
+
+.work-project-entry__industry {
+  color: var(--accent-teal-text);
+}
+
+.work-project-entry--accent-orange .work-project-entry__industry {
+  color: var(--accent-amber-text);
+}
+
+.work-project-entry__title {
+  font-family: 'General Sans', 'Satoshi', var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2rem, 1.35rem + 2.35vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.032em;
+  color: var(--ink-primary);
+}
+
+.work-project-entry__title-link {
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.work-project-entry__title-link:hover {
+  color: var(--accent-teal-text);
+}
+
+.work-project-entry__classification {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-aqua-soft);
+  border: 1px solid rgba(11, 110, 101, 0.22);
+  color: var(--accent-teal-text);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  inline-size: fit-content;
+}
+
+.work-project-entry--accent-orange .work-project-entry__classification {
+  background-color: #FFF4E5;
+  border-color: rgba(168, 85, 0, 0.22);
+  color: var(--accent-amber-text);
+}
+
+.work-project-entry__desc {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.work-project-entry__services-group {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.work-project-entry__meta-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.work-project-entry__services {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.45rem;
+}
+
+.work-project-entry__service {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-light);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.work-project-entry:nth-child(odd) .work-project-entry__service {
+  background-color: var(--bg-subtle);
+}
+
+.work-project-entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.35rem;
+  margin-block-start: 0.35rem;
+}
+
+.work-project-entry__case-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.work-project-entry__case-cta svg {
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.work-project-entry__case-cta:hover {
+  background-color: #212731;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-project-entry__case-cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.work-project-entry__live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-block-size: 44px;
+  padding: 0.45rem 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  border-block-end: 1.5px solid var(--rule-strong);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.work-project-entry__live-link:hover {
+  color: var(--accent-teal-text);
+  border-block-end-color: var(--accent-teal-text);
+}
+
+/* ==========================================================================
+   Layout Variant A: Featured & Editorial Wide
+   ========================================================================== */
+.work-project-entry__featured-wrap {
+  display: grid;
+  gap: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.work-project-entry__lead-head {
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+
+@media (min-width: 900px) {
+  .work-project-entry__lead-head {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+  }
+}
+
+.work-project-entry__identity {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+}
+
+.work-project-entry__narrative {
+  display: grid;
+  gap: 1.2rem;
+  padding-block-start: 1.2rem;
+  border-block-start: 1px solid var(--rule-light);
+}
+
+@media (min-width: 900px) {
+  .work-project-entry__narrative {
+    padding-block-start: 0;
+    border-block-start: 0;
+    padding-inline-start: clamp(1.5rem, 3.5vw, 3rem);
+    border-inline-start: 1px solid var(--rule-light);
+  }
+}
+
+.work-project-entry__stage {
+  min-inline-size: 0;
+}
+
+/* ==========================================================================
+   Layout Variant B & C: Asymmetric Split (Left or Right Visual)
+   ========================================================================== */
+.work-project-entry__split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+  align-items: center;
+}
+
+.work-project-entry__split-visual,
+.work-project-entry__split-copy {
+  min-inline-size: 0;
+}
+
+.work-project-entry__split-copy {
+  display: grid;
+  gap: 1.15rem;
+  justify-items: start;
+}
+
+@media (min-width: 960px) {
+  .work-project-entry--asymmetric-left .work-project-entry__split {
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  }
+
+  .work-project-entry--asymmetric-right .work-project-entry__split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.48fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-project-entry__case-cta,
+  .work-project-entry__case-cta svg {
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+}

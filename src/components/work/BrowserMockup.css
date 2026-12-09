@@ -1,0 +1,270 @@
+/* ==========================================================================
+   SCALAROW — BrowserMockup & Layered Browser Stage Presentations
+   ========================================================================== */
+
+.cs-browser {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+  min-inline-size: 0;
+}
+
+.cs-browser__shell {
+  border-radius: 14px;
+  border: 1px solid rgba(14, 17, 22, 0.14);
+  background-color: var(--bg-canvas);
+  overflow: clip;
+  box-shadow:
+    0 24px 56px -18px rgba(14, 17, 22, 0.16),
+    0 8px 20px -10px rgba(14, 17, 22, 0.08);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo);
+}
+
+.cs-browser--hero .cs-browser__shell {
+  border-radius: 16px;
+  box-shadow:
+    0 34px 80px -22px rgba(14, 17, 22, 0.22),
+    0 12px 28px -12px rgba(14, 17, 22, 0.1);
+}
+
+.cs-browser--inset .cs-browser__shell {
+  border-radius: 12px;
+  box-shadow:
+    0 28px 60px -16px rgba(14, 17, 22, 0.26),
+    0 8px 20px -8px rgba(14, 17, 22, 0.12);
+}
+
+.cs-browser--chrome-dark .cs-browser__shell {
+  background-color: #141921;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 32px 72px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.cs-browser:hover .cs-browser__shell {
+  border-color: rgba(14, 17, 22, 0.26);
+}
+
+.cs-browser--chrome-dark:hover .cs-browser__shell {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .cs-browser--tilt-left .cs-browser__shell {
+    transform: perspective(1400px) rotateY(4deg) rotateX(1.5deg);
+  }
+
+  .cs-browser--tilt-right .cs-browser__shell {
+    transform: perspective(1400px) rotateY(-4deg) rotateX(1.5deg);
+  }
+}
+
+.cs-browser__bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  block-size: 36px;
+  padding-inline: 14px;
+  background-color: #F3F5F7;
+  border-block-end: 1px solid rgba(14, 17, 22, 0.08);
+}
+
+.cs-browser--inset .cs-browser__bar {
+  block-size: 30px;
+  padding-inline: 11px;
+}
+
+.cs-browser--chrome-dark .cs-browser__bar {
+  background-color: #1A2029;
+  border-block-end-color: rgba(255, 255, 255, 0.09);
+}
+
+.cs-browser--chrome-minimal .cs-browser__bar {
+  block-size: 28px;
+  background-color: var(--bg-subtle);
+}
+
+.cs-browser__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cs-browser__dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background-color: rgba(14, 17, 22, 0.18);
+}
+
+.cs-browser--chrome-dark .cs-browser__dot {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.cs-browser__address {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-browser--chrome-dark .cs-browser__address {
+  color: var(--ink-on-dark-muted);
+}
+
+.cs-browser__tag {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.cs-browser--chrome-dark .cs-browser__tag {
+  color: var(--brand-aqua);
+}
+
+.cs-browser__spacer {
+  inline-size: 1.5rem;
+}
+
+.cs-browser__viewport {
+  position: relative;
+  inline-size: 100%;
+  background-color: var(--bg-subtle);
+  overflow: clip;
+}
+
+.cs-browser--chrome-dark .cs-browser__viewport {
+  background-color: #0E1116;
+}
+
+.cs-browser__picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.cs-browser__img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-browser__img {
+    transition: transform 0.65s var(--ease-out-expo);
+  }
+
+  .cs-browser:hover .cs-browser__img {
+    transform: scale(1.016);
+  }
+}
+
+.cs-browser__caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  padding-inline: 0.15rem;
+}
+
+.cs-browser--chrome-dark .cs-browser__caption {
+  color: var(--ink-on-dark-muted);
+}
+
+@media (max-width: 520px) {
+  .cs-browser__tag {
+    display: none;
+  }
+
+  .cs-browser__shell {
+    border-radius: 10px;
+  }
+}
+
+/* ==========================================================================
+   Multi-Window & Hybrid Browser Compositions
+   ========================================================================== */
+.cs-browser-stage {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+}
+
+.cs-browser-stage__backdrop {
+  position: absolute;
+  inset: -6% -4%;
+  z-index: -1;
+  border-radius: 28px;
+  background: radial-gradient(
+    ellipse 72% 65% at 52% 52%,
+    rgba(203, 243, 240, 0.36) 0%,
+    rgba(233, 250, 248, 0.14) 52%,
+    transparent 82%
+  );
+  pointer-events: none;
+}
+
+.cs-browser-stage--layered {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 0.5rem;
+}
+
+.cs-browser-stage--hybrid {
+  display: grid;
+  gap: 1.75rem;
+  align-items: end;
+}
+
+@media (min-width: 760px) {
+  .cs-browser-stage--layered {
+    padding-inline-end: clamp(1.5rem, 4vw, 3.5rem);
+    padding-block-end: clamp(2rem, 5vw, 4rem);
+  }
+
+  .cs-browser-stage--layered .cs-browser-stage__primary {
+    inline-size: 88%;
+  }
+
+  .cs-browser-stage--layered .cs-browser-stage__secondary {
+    inline-size: 54%;
+    justify-self: end;
+    margin-block-start: clamp(-9rem, -14vw, -4.5rem);
+    z-index: 2;
+  }
+
+  .cs-browser-stage--hybrid {
+    padding-inline-end: clamp(1.25rem, 3vw, 2.5rem);
+    padding-block-end: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .cs-browser-stage--hybrid .cs-browser-stage__desktop {
+    inline-size: 92%;
+  }
+
+  .cs-browser-stage--hybrid .cs-browser-stage__mobile {
+    position: relative;
+    justify-self: end;
+    margin-block-start: clamp(-17.5rem, -22vw, -9.5rem);
+    margin-inline-end: clamp(-0.5rem, -1vw, 0rem);
+    z-index: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-browser__shell {
+    transition: border-color 0.15s ease;
+  }
+}

@@ -1,0 +1,30 @@
+/* ==========================================================================
+   SCALAROW — Case Study Page Shell & Not-Found Fallback
+   ========================================================================== */
+
+.case-study-page {
+  background-color: var(--bg-canvas);
+  overflow-x: clip;
+}
+
+.case-study-not-found {
+  padding-block: clamp(5rem, 11vw, 9rem);
+  background-color: var(--bg-canvas);
+}
+
+.case-study-not-found__inner {
+  max-inline-size: 40rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.case-study-not-found__desc {
+  max-inline-size: 46ch;
+}
+
+.case-study-not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block-start: 0.5rem;
+}

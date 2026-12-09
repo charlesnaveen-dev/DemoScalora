@@ -1,0 +1,171 @@
+/* ==========================================================================
+   SCALAROW — Next Case Study Navigation Band
+   ========================================================================== */
+
+.cs-next-nav {
+  background-color: var(--bg-aqua-soft);
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+  border-block-start: 1px solid rgba(11, 110, 101, 0.16);
+}
+
+.cs-next-nav__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .cs-next-nav__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.cs-next-nav__copy {
+  display: grid;
+  gap: 0.95rem;
+  justify-items: start;
+}
+
+.cs-next-nav__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.cs-next-nav__num {
+  color: var(--ink-primary);
+}
+
+.cs-next-nav__slash {
+  color: var(--rule-strong);
+}
+
+.cs-next-nav__industry {
+  color: var(--accent-teal-text);
+}
+
+.cs-next-nav__title {
+  color: var(--ink-primary);
+}
+
+.cs-next-nav__title-link {
+  transition: color 0.2s ease;
+}
+
+.cs-next-nav__title-link:hover {
+  color: var(--accent-teal-text);
+}
+
+.cs-next-nav__classification {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-canvas);
+  border: 1px solid rgba(11, 110, 101, 0.22);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-teal-text);
+}
+
+.cs-next-nav__desc {
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-inline-size: 50ch;
+}
+
+.cs-next-nav__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-block-start: 0.45rem;
+}
+
+.cs-next-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 46px;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.cs-next-nav__cta svg {
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.cs-next-nav__cta:hover {
+  background-color: #212731;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-next-nav__cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.cs-next-nav__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 44px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: color 0.2s ease;
+}
+
+.cs-next-nav__all:hover {
+  color: var(--accent-teal-text);
+}
+
+.cs-next-nav__preview {
+  display: flex;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+.cs-next-nav__solo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+}
+
+.cs-next-nav__solo-title {
+  margin-block-start: 0.55rem;
+  color: var(--ink-primary);
+}
+
+.cs-next-nav__solo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-next-nav__cta,
+  .cs-next-nav__cta svg {
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+}

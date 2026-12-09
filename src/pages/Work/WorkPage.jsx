@@ -1,221 +1,264 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import gsap from 'gsap';
+import { ArrowUpRight } from 'lucide-react';
 import SeoHead from '../../components/SeoHead/SeoHead';
-import MagneticButton from '../../components/MagneticButton/MagneticButton';
-import { useGsapReveal } from '../../utils/motion';
-import WorkBrowserFrame from './WorkBrowserFrame';
+import ProjectShowcase from '../../components/work/ProjectShowcase';
+import { WorkClosingCta } from '../../components/work/CaseStudySections';
 import {
-  workClosingContent,
-  workHeroContent,
-  workProjects,
-} from './workData';
+  WorkHeroLeftVisual,
+  WorkHeroRightVisual,
+} from '../../components/work/WorkHeroStage';
+import { useWorkParallax } from '../../components/work/useWorkMotion';
+import { projects, workPageContent } from '../../data/projects';
+import { prefersReducedMotion, scrollToTarget, useGsapReveal } from '../../utils/motion';
 import './WorkPage.css';
-
-function ProjectMetaBlock({ project }) {
-  return (
-    <>
-      <div className="work-project__eyebrow-row">
-        <span className="work-project__number tabular-num">{project.number}</span>
-        <span className="work-project__slash" aria-hidden="true">
-          /
-        </span>
-        <span className="work-project__category">{project.category}</span>
-      </div>
-
-      <h2 id={`project-${project.id}-title`} className="work-project__title">
-        {project.title}
-      </h2>
-
-      <p className="work-project__desc">{project.description}</p>
-
-      <div className="work-project__meta-footer">
-        <div className="work-project__services-block">
-          <span className="work-project__meta-label">Services</span>
-          <ul className="work-project__services" aria-label={`Services provided for ${project.title}`}>
-            {project.services.map((service) => (
-              <li key={service} className="work-service-item">
-                {service}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="work-live-link"
-          aria-label={`Visit Live Website for ${project.title} (opens in a new tab)`}
-        >
-          <span>Visit Live Website</span>
-          <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
-      </div>
-    </>
-  );
-}
-
-function LeadProjectSection({ project }) {
-  return (
-    <article
-      className={`work-project work-project--lead work-project--accent-${project.accent}`}
-      aria-labelledby={`project-${project.id}-title`}
-    >
-      <div className="container">
-        <header className="work-lead-header" data-reveal="true">
-          <div className="work-lead-header__identity">
-            <div className="work-project__eyebrow-row">
-              <span className="work-project__number tabular-num">{project.number}</span>
-              <span className="work-project__slash" aria-hidden="true">
-                /
-              </span>
-              <span className="work-project__category">{project.category}</span>
-            </div>
-            <h2 id={`project-${project.id}-title`} className="work-project__title">
-              {project.title}
-            </h2>
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="work-live-link"
-              aria-label={`Visit Live Website for ${project.title} (opens in a new tab)`}
-            >
-              <span>Visit Live Website</span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="work-lead-header__narrative">
-            <p className="work-project__desc">{project.description}</p>
-            <div className="work-project__services-block">
-              <span className="work-project__meta-label">Services</span>
-              <ul
-                className="work-project__services"
-                aria-label={`Services provided for ${project.title}`}
-              >
-                {project.services.map((service) => (
-                  <li key={service} className="work-service-item">
-                    {service}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </header>
-
-        <div className="work-lead-stage" data-reveal="true">
-          <WorkBrowserFrame shot={project.primaryShot} variant="primary" priority />
-        </div>
-
-        <div className="work-gallery work-gallery--paired" data-reveal-group="true">
-          {project.supportingShots.map((shot) => (
-            <WorkBrowserFrame
-              key={shot.id}
-              shot={shot}
-              variant="supporting"
-              revealItem
-            />
-          ))}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function SplitProjectSection({ project }) {
-  return (
-    <article
-      className={`work-project work-project--split work-project--accent-${project.accent}`}
-      aria-labelledby={`project-${project.id}-title`}
-    >
-      <div className="container">
-        <div className="work-split-stage">
-          <div className="work-split-stage__visual" data-reveal="true">
-            <WorkBrowserFrame shot={project.primaryShot} variant="primary" />
-          </div>
-
-          <div className="work-split-stage__details" data-reveal="true">
-            <ProjectMetaBlock project={project} />
-          </div>
-        </div>
-
-        <div className="work-gallery work-gallery--staggered" data-reveal-group="true">
-          {project.supportingShots.map((shot, idx) => (
-            <WorkBrowserFrame
-              key={shot.id}
-              shot={shot}
-              variant="supporting"
-              className={idx === 1 ? 'work-browser--offset' : ''}
-              revealItem
-            />
-          ))}
-        </div>
-      </div>
-    </article>
-  );
-}
 
 export default function WorkPage() {
   const pageRef = useRef(null);
+  const heroRef = useRef(null);
+  const showcaseRef = useRef(null);
 
   useGsapReveal(pageRef);
+  useWorkParallax(pageRef, `work-${projects.length}`);
 
-  const [firstProject, secondProject] = workProjects;
+  // Refined hero entrance timeline (preserves immediate readability)
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    if (!heroEl || prefersReducedMotion()) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      tl.from('[data-work-hero-meta]', {
+        y: 10,
+        duration: 0.5,
+        clearProps: 'transform',
+      })
+        .from(
+          '[data-work-hero-line]',
+          {
+            y: 22,
+            duration: 0.72,
+            stagger: 0.08,
+            clearProps: 'transform',
+          },
+          '-=0.34'
+        )
+        .from(
+          '[data-work-hero-desc]',
+          {
+            y: 14,
+            duration: 0.58,
+            clearProps: 'transform',
+          },
+          '-=0.42'
+        )
+        .from(
+          '[data-work-hero-actions]',
+          {
+            y: 12,
+            duration: 0.5,
+            clearProps: 'transform',
+          },
+          '-=0.38'
+        );
+
+      const props = heroEl.querySelectorAll('[data-work-hero-prop]');
+      if (props.length > 0) {
+        gsap.from(props, {
+          y: 22,
+          scale: 0.96,
+          duration: 0.85,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        });
+      }
+
+      const ribbons = heroEl.querySelectorAll('[data-work-hero-ribbon]');
+      ribbons.forEach((path, idx) => {
+        const len = typeof path.getTotalLength === 'function' ? path.getTotalLength() : 900;
+        gsap.fromTo(
+          path,
+          { strokeDasharray: len, strokeDashoffset: len },
+          {
+            strokeDashoffset: 0,
+            duration: 1.25,
+            delay: 0.08 + idx * 0.06,
+            ease: 'power2.out',
+            clearProps: 'strokeDasharray,strokeDashoffset',
+          }
+        );
+      });
+    }, heroEl);
+
+    return () => ctx.revert();
+  }, []);
+
+  // Smooth damped pointer parallax for desktop depth layers
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    if (!heroEl || typeof window === 'undefined' || prefersReducedMotion()) {
+      return undefined;
+    }
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const desktopMq = window.matchMedia('(min-width: 960px)');
+    if (!finePointer || !desktopMq.matches) return undefined;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = null;
+
+    const step = () => {
+      currentX += (targetX - currentX) * 0.075;
+      currentY += (targetY - currentY) * 0.075;
+
+      heroEl.style.setProperty('--wh-px', currentX.toFixed(4));
+      heroEl.style.setProperty('--wh-py', currentY.toFixed(4));
+
+      if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    const handlePointerMove = (event) => {
+      if (event.pointerType === 'touch' || !desktopMq.matches) return;
+      const rect = heroEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+      targetX = Math.max(-1, Math.min(1, nx));
+      targetY = Math.max(-1, Math.min(1, ny));
+      schedule();
+    };
+
+    const handlePointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+      schedule();
+    };
+
+    heroEl.addEventListener('pointermove', handlePointerMove);
+    heroEl.addEventListener('pointerleave', handlePointerLeave);
+
+    return () => {
+      heroEl.removeEventListener('pointermove', handlePointerMove);
+      heroEl.removeEventListener('pointerleave', handlePointerLeave);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const handleExploreClick = (event) => {
+    event.preventDefault();
+    const target = showcaseRef.current;
+    if (!target) return;
+    const header = document.querySelector('.site-header');
+    const headerH = header ? Math.round(header.getBoundingClientRect().height) : 76;
+    scrollToTarget(target, { offset: -headerH });
+  };
+
+  const { seo, hero, closing } = workPageContent;
 
   return (
     <div ref={pageRef} className="work-page">
-      <SeoHead route="/work" />
+      <SeoHead
+        route="/work"
+        title={seo.title}
+        description={seo.description}
+      />
 
-      <section className="work-hero" aria-labelledby="work-hero-title">
-        <div className="container">
-          <div className="work-hero__meta">
-            <span className="work-hero__label">
-              <span className="work-hero__dot" aria-hidden="true" />
-              <span>{workHeroContent.label}</span>
-            </span>
-            <span className="work-hero__count tabular-num">
-              {workHeroContent.countLabel}
-            </span>
-          </div>
+      <section
+        ref={heroRef}
+        className="work-hero"
+        aria-labelledby="work-hero-title"
+      >
+        <div className="work-hero__backdrop" aria-hidden="true" />
+        <div className="work-hero__calm-veil" aria-hidden="true" />
 
-          <div className="work-hero__body">
+        <div className="work-hero__stage">
+          <div className="work-hero__center">
+            <span className="work-hero__eyebrow" data-work-hero-meta>
+              <span className="work-hero__eyebrow-dot" aria-hidden="true" />
+              <span>{hero.eyebrow}</span>
+            </span>
+
             <h1 id="work-hero-title" className="work-hero__title">
-              {workHeroContent.title}
+              {hero.headlineLines.map((line, idx) => {
+                const isLast = idx === hero.headlineLines.length - 1;
+                return (
+                  <span key={line} className="work-hero__line-mask">
+                    <span className="work-hero__line" data-work-hero-line>
+                      {line}
+                      {isLast ? (
+                        <span className="work-hero__period" aria-hidden="true">
+                          .
+                        </span>
+                      ) : (
+                        ' '
+                      )}
+                    </span>
+                  </span>
+                );
+              })}
             </h1>
-            <p className="lead-text work-hero__lead">{workHeroContent.description}</p>
+
+            <p className="work-hero__lead" data-work-hero-desc>
+              {hero.description}
+            </p>
+
+            {(hero.primaryCta || hero.secondaryCta) && (
+              <div className="work-hero__actions" data-work-hero-actions>
+                {hero.primaryCta && (
+                  <a
+                    href={hero.primaryCta.href}
+                    onClick={handleExploreClick}
+                    className="btn btn--dark work-hero__cta-primary"
+                  >
+                    <span>{hero.primaryCta.label}</span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                )}
+
+                {hero.secondaryCta && (
+                  <Link
+                    to={hero.secondaryCta.href}
+                    className="btn btn--outline work-hero__cta-secondary"
+                  >
+                    <span>{hero.secondaryCta.label}</span>
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="work-hero__props">
+            <div className="work-hero__left-wrap">
+              <WorkHeroLeftVisual />
+            </div>
+            <div className="work-hero__right-wrap">
+              <WorkHeroRightVisual />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="work-showcase" aria-label="Selected client projects">
-        {firstProject && <LeadProjectSection project={firstProject} />}
-        {secondProject && <SplitProjectSection project={secondProject} />}
-      </section>
+      <div id="work-showcase" ref={showcaseRef}>
+        <ProjectShowcase projects={projects} />
+      </div>
 
-      <section className="work-cta" aria-labelledby="work-cta-title">
-        <div className="container work-cta__inner" data-reveal="true">
-          <div className="work-cta__copy">
-            <span className="eyebrow eyebrow--on-dark">{workClosingContent.eyebrow}</span>
-            <h2 id="work-cta-title" className="display-h2">
-              {workClosingContent.title}
-            </h2>
-            <p className="work-cta__lead">{workClosingContent.description}</p>
-          </div>
-
-          <div className="work-cta__actions">
-            <MagneticButton
-              as={Link}
-              to={workClosingContent.ctaHref}
-              className="btn btn--primary"
-            >
-              <span>{workClosingContent.ctaLabel}</span>
-              <ArrowRight size={17} aria-hidden="true" />
-            </MagneticButton>
-          </div>
-        </div>
-      </section>
+      <WorkClosingCta content={closing} />
     </div>
   );
 }

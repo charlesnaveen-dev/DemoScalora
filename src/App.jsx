@@ -12,9 +12,7 @@ const ServiceDetailPage = lazy(() =>
   import('./pages/ServiceDetail/ServiceDetailPage')
 );
 const WorkPage = lazy(() => import('./pages/Work/WorkPage'));
-const ProjectDetailPage = lazy(() =>
-  import('./pages/Work/ProjectDetailPage')
-);
+const CaseStudyPage = lazy(() => import('./pages/Work/CaseStudyPage'));
 const ContactPage = lazy(() => import('./pages/Contact/ContactPage'));
 const HeroExplorationPage = lazy(() =>
   import('./pages/HeroExploration/HeroExplorationPage')
@@ -156,7 +154,7 @@ export default function App() {
               <Route path="/services/:slug" element={<ServiceDetailPage />} />
               <Route path="/work" element={<WorkPage />} />
               <Route path="/projects" element={<WorkPage />} />
-              <Route path="/work/:slug" element={<ProjectDetailPage />} />
+              <Route path="/work/:slug" element={<CaseStudyPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/exploration/hero" element={<HeroExplorationPage />} />
               <Route

@@ -1,0 +1,344 @@
+/* ==========================================================================
+   SCALAROW — Realistic Smartphone Device Mockups & Multi-Device Stages
+   ========================================================================== */
+
+.cs-device {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  inline-size: var(--device-width, clamp(200px, 22vw, 265px));
+  max-inline-size: 100%;
+  flex-shrink: 0;
+}
+
+.cs-device--sm {
+  --device-width: clamp(140px, 16vw, 190px);
+}
+
+.cs-device--md {
+  --device-width: clamp(195px, 21vw, 255px);
+}
+
+.cs-device--lg {
+  --device-width: clamp(220px, 24vw, 288px);
+}
+
+.cs-device--xl {
+  --device-width: clamp(250px, 28vw, 330px);
+}
+
+.cs-device__chassis {
+  position: relative;
+  inline-size: 100%;
+  padding: 22px 9px 9px;
+  border-radius: 38px;
+  background: linear-gradient(155deg, #252B36 0%, #0E1116 48%, #1C222B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 28px 60px -18px rgba(14, 17, 22, 0.34),
+    0 12px 24px -10px rgba(14, 17, 22, 0.18),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.06);
+  transition: transform 0.55s var(--ease-out-expo), box-shadow 0.45s ease;
+}
+
+.cs-device--sm .cs-device__chassis {
+  padding: 17px 6px 6px;
+  border-radius: 28px;
+}
+
+/* Subtle anodized side buttons */
+.cs-device__chassis::before,
+.cs-device__chassis::after {
+  content: "";
+  position: absolute;
+  inline-size: 2.5px;
+  border-radius: 2px;
+  background-color: #2A313D;
+}
+
+.cs-device__chassis::before {
+  inset-inline-start: -3px;
+  inset-block-start: 22%;
+  block-size: 38px;
+}
+
+.cs-device__chassis::after {
+  inset-inline-end: -3px;
+  inset-block-start: 28%;
+  block-size: 52px;
+}
+
+.cs-device--silver .cs-device__chassis {
+  background: linear-gradient(155deg, #2C333F 0%, #171B22 50%, #242A35 100%);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 32px 68px -16px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.12);
+}
+
+.cs-device__island {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  inline-size: 24%;
+  block-size: 6px;
+  border-radius: 9999px;
+  background-color: #07090C;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.cs-device--sm .cs-device__island {
+  inset-block-start: 6px;
+  block-size: 5px;
+}
+
+.cs-device__screen {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 26px;
+  background-color: #0E1116;
+  overflow: clip;
+}
+
+.cs-device--sm .cs-device__screen {
+  border-radius: 20px;
+}
+
+.cs-device__picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.cs-device__img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.cs-device__caption {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Controlled Angled & 3D Perspectives (Desktop & Tablet) */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .cs-device--angle-hero-left .cs-device__chassis {
+    transform: rotate(-10deg);
+  }
+
+  .cs-device--angle-hero-right .cs-device__chassis {
+    transform: rotate(-10deg);
+  }
+
+  .cs-device--angle-tilt-left .cs-device__chassis {
+    transform: perspective(1100px) rotateY(10deg) rotateX(4deg) rotateZ(-4deg);
+  }
+
+  .cs-device--angle-tilt-right .cs-device__chassis {
+    transform: perspective(1100px) rotateY(-10deg) rotateX(4deg) rotateZ(5deg);
+  }
+
+  .cs-device--angle-pedestal .cs-device__chassis {
+    transform: perspective(1100px) rotateY(-13deg) rotateX(6deg) rotateZ(3deg);
+  }
+
+  .cs-device--angle-pedestal:hover .cs-device__chassis {
+    transform: perspective(1100px) rotateY(-8deg) rotateX(3deg) rotateZ(2deg) translateY(-4px);
+  }
+}
+
+.cs-device--cropped {
+  margin-block-end: -2.25rem;
+}
+
+.cs-device--cropped .cs-device__chassis {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  padding-block-end: 0;
+}
+
+.cs-device--cropped .cs-device__screen {
+  aspect-ratio: 9 / 14.5;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* ==========================================================================
+   Multi-Device Art-Directed Stages
+   ========================================================================== */
+.cs-device-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.cs-device-stage__halo {
+  position: absolute;
+  inline-size: clamp(230px, 28vw, 350px);
+  block-size: clamp(230px, 28vw, 350px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--bg-aqua) 0%,
+    var(--bg-aqua-soft) 64%,
+    transparent 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cs-device-stage__halo--subtle {
+  inline-size: clamp(240px, 30vw, 380px);
+  block-size: clamp(240px, 30vw, 380px);
+  opacity: 0.72;
+}
+
+/* Scalarow 3-step diagonal geometric aura behind Dual Hero phones */
+.cs-device-stage__triad-geo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cs-device-stage__triad-geo span {
+  position: absolute;
+  border-radius: 22px;
+  border: 1px solid rgba(14, 17, 22, 0.08);
+}
+
+.cs-device-stage__triad-geo span:nth-child(1) {
+  inline-size: clamp(140px, 17vw, 220px);
+  block-size: clamp(140px, 17vw, 220px);
+  background-color: rgba(203, 243, 240, 0.45);
+  transform: translate(-28%, 22%) rotate(-10deg);
+}
+
+.cs-device-stage__triad-geo span:nth-child(2) {
+  inline-size: clamp(160px, 19vw, 250px);
+  block-size: clamp(160px, 19vw, 250px);
+  background-color: rgba(255, 191, 105, 0.18);
+  border-color: rgba(255, 159, 28, 0.25);
+  transform: translate(12%, -4%) rotate(-10deg);
+}
+
+.cs-device-stage__triad-geo span:nth-child(3) {
+  inline-size: clamp(120px, 14vw, 185px);
+  block-size: clamp(120px, 14vw, 185px);
+  background-color: rgba(14, 17, 22, 0.04);
+  transform: translate(34%, -28%) rotate(-10deg);
+}
+
+/* Dual-Hero Staggered Diagonal Pair */
+.cs-device-stage--dual-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+@media (min-width: 768px) {
+  .cs-device-stage--dual-hero {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    gap: 0;
+  }
+
+  .cs-device-stage__hero-front {
+    transform: translate(14%, 10%);
+    z-index: 2;
+  }
+
+  .cs-device-stage__hero-back {
+    transform: translate(-12%, -10%);
+    z-index: 1;
+  }
+}
+
+/* Paired-Angle Layering */
+.cs-device-stage--paired {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .cs-device-stage--paired {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 0;
+  }
+
+  .cs-device-stage__paired-front {
+    grid-column: 1;
+    grid-row: 1;
+    transform: translate(-12%, 4%);
+    z-index: 2;
+  }
+
+  .cs-device-stage__paired-back {
+    grid-column: 2;
+    grid-row: 1;
+    transform: translate(8%, -8%) scale(0.94);
+    z-index: 1;
+  }
+}
+
+/* Dark Banner Breakout Overlap */
+.cs-device-stage--banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .cs-device-stage--banner {
+    flex-wrap: nowrap;
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+
+  .cs-device-stage__banner-item--lead {
+    transform: translateY(-2.5rem);
+  }
+
+  .cs-device-stage__banner-item--offset {
+    transform: translateY(2.5rem);
+  }
+}
+
+/* Pedestal Spotlight */
+.cs-device-stage--pedestal {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Cropped Bottom Bleed */
+.cs-device-stage--bleed {
+  align-self: end;
+  padding-block-start: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-device__chassis {
+    transition: none;
+  }
+}

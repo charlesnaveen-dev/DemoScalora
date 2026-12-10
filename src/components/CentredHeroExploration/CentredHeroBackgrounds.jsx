@@ -230,7 +230,7 @@ function ParametricHorizonBg() {
     },
     14: {
       stroke: `url(#${orangeCurrentId})`,
-      width: 1.75,
+      width: 2.05,
       dash: '165 1235',
       start: 165,
       end: -1235,
@@ -239,16 +239,16 @@ function ParametricHorizonBg() {
     },
     15: {
       stroke: `url(#${orangeCurrentId})`,
-      width: 2.55,
-      dash: '210 1290',
-      start: 210,
-      end: -1290,
+      width: 3.35,
+      dash: '230 1270',
+      start: 230,
+      end: -1270,
       duration: '18s',
       delay: '-1s',
     },
     18: {
       stroke: `url(#${charcoalCurrentId})`,
-      width: 1.6,
+      width: 1.55,
       dash: '160 1340',
       start: 160,
       end: -1340,
@@ -257,29 +257,39 @@ function ParametricHorizonBg() {
     },
   };
 
+  // Shift the horizon ribbon ~88 SVG units upward so it frames the hero headline cleanly
+  const yShift = -88;
+
   const curves = Array.from({ length: 22 }, (_, i) => {
     const t = i / 21;
-    // Balanced left-to-right distribution across full hero height and outer edges
-    const yStart = 615 - t * 440;
-    const yEnd = 115 + t * 480;
-    const cy1 = 90 + Math.sin(t * Math.PI * 1.1) * 215;
-    const cy2 = 625 - Math.cos(t * Math.PI * 0.88) * 210;
+    // Balanced left-to-right distribution across upper-to-mid hero height and outer edges
+    const yStart = 615 + yShift - t * 440;
+    const yEnd = 115 + yShift + t * 480;
+    const cy1 = 90 + yShift + Math.sin(t * Math.PI * 1.1) * 215;
+    const cy2 = 625 + yShift - Math.cos(t * Math.PI * 0.88) * 210;
 
     let stroke = `url(#${i % 2 === 0 ? charcoalCrispId : charcoalSoftId})`;
-    let strokeWidth = i % 2 === 0 ? 1.4 : 1.05;
+    let strokeWidth = i % 2 === 0 ? 1.3 : 1.0;
     let group = i % 2 === 0 ? (i < 10 ? 'crisp-a' : 'crisp-b') : (i % 4 === 1 ? 'soft-a' : 'soft-b');
 
     if (i === 15) {
+      // Primary dominant orange hero curve guiding eye travel across the canvas
       stroke = `url(#${orangePrimaryId})`;
-      strokeWidth = 2.25;
+      strokeWidth = 3.1;
       group = 'orange-primary';
     } else if (i === 14) {
+      // Secondary brighter supporting orange companion curve
+      stroke = `url(#${orangeSoftId})`;
+      strokeWidth = 1.95;
+      group = 'orange-soft';
+    } else if (i === 16) {
+      // Delicate secondary orange harmonic companion curve
       stroke = `url(#${orangeSoftId})`;
       strokeWidth = 1.45;
       group = 'orange-soft';
     } else if (i >= 7 && i <= 11) {
       stroke = `url(#${tealId})`;
-      strokeWidth = i === 9 ? 1.85 : 1.5;
+      strokeWidth = i === 9 ? 1.7 : 1.4;
       group = i % 2 === 1 ? 'teal-a' : 'teal-b';
     }
 
@@ -374,11 +384,11 @@ function ParametricHorizonBg() {
           y2="0"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#F28E1C" stopOpacity="0.78" />
-          <stop offset="25%" stopColor="#F28E1C" stopOpacity="0.68" />
-          <stop offset="50%" stopColor="#F28E1C" stopOpacity="0.44" />
-          <stop offset="78%" stopColor="#F28E1C" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#E67E0D" stopOpacity="0.86" />
+          <stop offset="0%" stopColor="#FF9A18" stopOpacity="0.96" />
+          <stop offset="22%" stopColor="#F58D14" stopOpacity="0.88" />
+          <stop offset="50%" stopColor="#F28E1C" stopOpacity="0.48" />
+          <stop offset="78%" stopColor="#F58D14" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#EA7E09" stopOpacity="0.98" />
         </linearGradient>
 
         <linearGradient
@@ -389,11 +399,11 @@ function ParametricHorizonBg() {
           y2="0"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#FF9F1C" stopOpacity="0.45" />
-          <stop offset="25%" stopColor="#FF9F1C" stopOpacity="0.36" />
-          <stop offset="50%" stopColor="#FF9F1C" stopOpacity="0.2" />
-          <stop offset="78%" stopColor="#FF9F1C" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#FF9F1C" stopOpacity="0.52" />
+          <stop offset="0%" stopColor="#FF9F1C" stopOpacity="0.62" />
+          <stop offset="24%" stopColor="#FF9F1C" stopOpacity="0.52" />
+          <stop offset="50%" stopColor="#FF9F1C" stopOpacity="0.24" />
+          <stop offset="76%" stopColor="#FF9F1C" stopOpacity="0.56" />
+          <stop offset="100%" stopColor="#FF9F1C" stopOpacity="0.68" />
         </linearGradient>
 
         {/* Whisper-soft flowing digital current gradients (calm across center heading zone) */}

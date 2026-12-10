@@ -308,7 +308,7 @@ export default function Navbar() {
             to="/contact"
             className="btn btn--primary navbar-cta"
           >
-            <span>Let&apos;s Talk</span>
+            <span>Book a Call</span>
             <ArrowRight size={16} aria-hidden="true" />
           </MagneticButton>
 
@@ -433,7 +433,7 @@ export default function Navbar() {
 
           <div className="mobile-drawer__footer">
             <Link to="/contact" className="btn btn--primary mobile-drawer__cta">
-              <span>Let&apos;s Talk</span>
+              <span>Book a Call</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>

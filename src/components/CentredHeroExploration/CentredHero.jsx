@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowRight } from 'lucide-react';
@@ -12,18 +12,38 @@ export default function CentredHero({
   previewMode = 'responsive',
 }) {
   const sectionRef = useRef(null);
+  const [reducedMotion, setReducedMotion] = useState(() => prefersReducedMotion());
+  const [tabHidden, setTabHidden] = useState(
+    () => typeof document !== 'undefined' && document.hidden
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onMqChange = (e) => setReducedMotion(e.matches);
+    const onVisibilityChange = () => setTabHidden(document.hidden);
+
+    mq.addEventListener('change', onMqChange);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      mq.removeEventListener('change', onMqChange);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
 
   // Subtle text entrance that preserves immediate readability
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || prefersReducedMotion()) return undefined;
+    if (!el || reducedMotion) return undefined;
 
+    let tl;
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl = gsap.timeline({ defaults: { ease: 'power3.out', force3D: false } });
 
       tl.from('[data-ch-eyebrow]', {
-        y: 10,
-        duration: 0.5,
+        y: 8,
+        duration: 0.4,
         clearProps: 'transform',
       })
         .from(
@@ -53,16 +73,37 @@ export default function CentredHero({
             clearProps: 'transform',
           },
           '-=0.35'
+        )
+        .from(
+          '[data-ch-trust]',
+          {
+            y: 8,
+            duration: 0.45,
+            clearProps: 'transform',
+          },
+          '-=0.32'
         );
+
+      if (document.hidden) tl.pause();
     }, el);
 
-    return () => ctx.revert();
-  }, [bgVariant]);
+    const onVisChange = () => {
+      if (!tl) return;
+      if (document.hidden) tl.pause();
+      else tl.resume();
+    };
+    document.addEventListener('visibilitychange', onVisChange);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisChange);
+      ctx.revert();
+    };
+  }, [bgVariant, reducedMotion]);
 
   // Restrained pointer parallax for background depth
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || previewMode === 'mobile' || prefersReducedMotion()) return undefined;
+    if (!el || previewMode === 'mobile' || reducedMotion) return undefined;
 
     const finePointer =
       typeof window !== 'undefined' &&
@@ -77,6 +118,11 @@ export default function CentredHero({
     let rafId = null;
 
     const step = () => {
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
+
       cx += (tx - cx) * 0.08;
       cy += (ty - cy) * 0.08;
       el.style.setProperty('--ch-px', cx.toFixed(4));
@@ -90,11 +136,11 @@ export default function CentredHero({
     };
 
     const schedule = () => {
-      if (!rafId) rafId = requestAnimationFrame(step);
+      if (!rafId && !document.hidden) rafId = requestAnimationFrame(step);
     };
 
     const onPointerMove = (e) => {
-      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch' || document.hidden) return;
       const rect = el.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       tx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
@@ -116,23 +162,29 @@ export default function CentredHero({
       el.removeEventListener('pointerleave', onPointerLeave);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [previewMode]);
+  }, [previewMode, reducedMotion]);
 
   const isMobilePreview = previewMode === 'mobile';
+  const isMotionPaused = tabHidden || reducedMotion;
 
   return (
     <section
       ref={sectionRef}
-      className={`centred-hero${
-        isMobilePreview ? ' centred-hero--preview-mobile' : ''
-      }`}
+      className={[
+        'centred-hero',
+        isMobilePreview ? 'centred-hero--preview-mobile' : '',
+        isMotionPaused ? 'centred-hero--motion-paused' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
       aria-labelledby={`centred-hero-heading-${bgVariant}`}
     >
-      <div className="centred-hero__bg">
+      <div className={`centred-hero__bg centred-hero__bg--${bgVariant}`}>
         <CentredHeroBackground key={bgVariant} variant={bgVariant} />
       </div>
 
       <div className="centred-hero__calm-veil" aria-hidden="true" />
+      <div className="centred-hero__grain" aria-hidden="true" />
 
       <div className="centred-hero__container">
         <div className="centred-hero__stack">
@@ -169,6 +221,13 @@ export default function CentredHero({
               <span>{homeContent.hero.secondaryCta.label}</span>
             </Link>
           </div>
+
+          {homeContent.hero.trustLine && (
+            <p className="centred-hero__trust" data-ch-trust>
+              <span className="centred-hero__trust-dot" aria-hidden="true" />
+              <span>{homeContent.hero.trustLine}</span>
+            </p>
+          )}
         </div>
       </div>
     </section>

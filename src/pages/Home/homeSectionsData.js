@@ -11,51 +11,39 @@ export const processBlueprintContent = {
   eyebrow: '03 / HOW WE WORK',
   heading: 'From unclear bottlenecks to dependable production.',
   subtext:
-    'Every engagement moves through four connected stages—eliminating handoff friction between strategy, visual design, engineering, and ongoing optimisation.',
+    'We bring strategy, design and engineering into one connected process — turning business requirements into digital products and systems that work in practice.',
   steps: [
     {
-      id: 'diagnose',
+      id: 'discover',
       num: '01',
-      title: 'Frame the real problem',
-      summary:
-        'Before sketching screens or picking tools, we map where leads drop, where manual admin stalls, and what the website or system must clarify in seconds.',
-      artifact: 'System & Journey Map',
-      focus: 'Bottlenecks, user intent & business constraints',
-      nodeTitle: 'Diagnose',
-      nodeSub: 'Scope & intent',
+      stage: 'DISCOVER',
+      title: 'Understand the real problem',
+      description:
+        'Before choosing a technology or designing a screen, we understand your business, users and existing workflows. We identify what needs fixing, what needs building and what success should look like.',
     },
     {
-      id: 'architect',
+      id: 'define',
       num: '02',
-      title: 'Design the interface and architecture together',
-      summary:
-        'Visual hierarchy, responsive flows, data models, and integrations are designed side by side—preventing pretty concepts that break once connected to real workflows.',
-      artifact: 'Editorial Design System & Data Flow',
-      focus: 'UX clarity paired with technical feasibility',
-      nodeTitle: 'Architect',
-      nodeSub: 'UI + data system',
+      stage: 'DEFINE',
+      title: 'Shape the right solution',
+      description:
+        'We map the user journey, define features, plan the interface and establish the technical architecture. Every decision has a purpose before development begins.',
     },
     {
-      id: 'engineer',
+      id: 'build',
       num: '03',
-      title: 'Engineer for speed, reliability, and handoff',
-      summary:
-        'We build custom websites, web or mobile applications, and automated workflows in visible weekly milestones—with clean code, accessible markup, and zero agency bloat.',
-      artifact: 'Production Web, App or Automation Build',
-      focus: 'Lean performance & predictable maintenance',
-      nodeTitle: 'Engineer',
-      nodeSub: 'Build & connect',
+      stage: 'BUILD',
+      title: 'Turn the plan into a working product',
+      description:
+        'Design and engineering move together. We develop websites, applications and business systems, connecting the interfaces, data and integrations needed for real-world use.',
     },
     {
       id: 'evolve',
       num: '04',
-      title: 'Measure, refine, and compound value',
-      summary:
-        'Launch is where durability gets tested. We keep search structure clean, monitor performance, refine conversion paths, and adapt the system as your business scales.',
-      artifact: 'SEO, Performance & Support Loop',
-      focus: 'Long-term clarity & operational leverage',
-      nodeTitle: 'Evolve',
-      nodeSub: 'Optimise & grow',
+      stage: 'EVOLVE',
+      title: 'Launch, learn and improve',
+      description:
+        'We test the finished solution, prepare it for deployment and help it move into everyday use. Where ongoing support is included, we use feedback and performance to guide improvements.',
     },
   ],
 };

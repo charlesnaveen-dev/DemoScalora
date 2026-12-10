@@ -730,9 +730,11 @@ export const homeContent = {
     eyebrow: 'CREATIVE TECHNOLOGY STUDIO',
     headline: "Building What's Next.",
     subheadline:
-      'We design and engineer fast websites, custom software, and intelligent automation systems that help growing teams operate without friction.',
-    primaryCta: { label: 'Explore Our Work', href: '/work' },
-    secondaryCta: { label: "Let's Talk", href: '/contact' },
+      'Websites, software and automation for teams that want to grow without the busywork.',
+    primaryCta: { label: 'See Our Work', href: '/work' },
+    secondaryCta: { label: 'Start a Project', href: '/contact' },
+    trustLine:
+      'Now booking projects for January 2027 · Founder-led · Replies within 24 hours',
   },
   intro: {
     eyebrow: '01 / THE STUDIO',

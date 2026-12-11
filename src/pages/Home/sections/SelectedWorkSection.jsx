@@ -1,104 +1,80 @@
-import { useId, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { workProjects } from '../../Work/workData';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import MediaPicture from '../../../components/work/MediaPicture';
+import { prefersReducedMotion } from '../../../utils/motion';
 import { studioWorkSectionContent } from '../homeSectionsData';
+import { selectedWorkShowcase } from './selectedWorkData';
+import './SelectedWorkSection.css';
 
-function InteractiveProjectStage({ project, inverted = false }) {
-  const shots = [project.primaryShot, ...project.supportingShots];
-  const [selectedShotIndex, setSelectedShotIndex] = useState(0);
-  const activeShot = shots[selectedShotIndex] || project.primaryShot;
+function ProjectSlide({ project, index, total, isOffscreen }) {
+  const titleId = useId();
 
   return (
     <article
-      className={`home-work-case${inverted ? ' is-inverted' : ''}`}
-      aria-labelledby={`home-project-${project.id}`}
+      className={`sw-slide sw-slide--${project.theme}`}
+      role="group"
+      aria-roledescription="slide"
+      aria-label={`${index + 1} of ${total}: ${project.name}`}
+      aria-labelledby={titleId}
     >
-      <div className="home-work-case__editorial">
-        <div className="home-work-case__meta">
-          <span className="tabular-num home-work-case__num">{project.number}</span>
-          <span className="home-work-case__slash" aria-hidden="true">
-            /
-          </span>
-          <span className="home-work-case__cat">{project.category}</span>
-        </div>
+      <div className="sw-slide__grid-bg" aria-hidden="true" />
 
-        <h3 id={`home-project-${project.id}`} className="home-work-case__title">
-          {project.title}
-        </h3>
-
-        <p className="home-work-case__desc">{project.description}</p>
-
-        <ul className="home-work-case__services" aria-label={`Services delivered for ${project.title}`}>
-          {project.services.map((service) => (
-            <li key={service}>{service}</li>
-          ))}
-        </ul>
-
-        <div className="home-work-case__switcher" role="group" aria-label={`${project.title} page previews`}>
-          <span className="home-work-case__switcher-label">Preview Screen</span>
-          <div className="home-work-case__tabs">
-            {shots.map((shot, idx) => {
-              const isSelected = idx === selectedShotIndex;
-              return (
-                <button
-                  key={shot.urlLabel}
-                  type="button"
-                  className={`home-work-case__tab${isSelected ? ' is-selected' : ''}`}
-                  aria-pressed={isSelected}
-                  onClick={() => setSelectedShotIndex(idx)}
-                >
-                  {shot.pageLabel}
-                </button>
-              );
-            })}
+      <div className="sw-slide__layout">
+        <div className="sw-slide__editorial">
+          <div className="sw-slide__meta">
+            <span className="tabular-num sw-slide__index">{project.number}</span>
+            <span className="sw-slide__category">{project.category}</span>
+            {project.projectType && (
+              <>
+                <span className="sw-slide__meta-sep" aria-hidden="true">
+                  ·
+                </span>
+                <span className="sw-slide__type">{project.projectType}</span>
+              </>
+            )}
           </div>
-        </div>
 
-        <div className="home-work-case__actions">
+          <h3 id={titleId} className="sw-slide__title">
+            {project.name}
+          </h3>
+
+          <p className="sw-slide__desc">{project.description}</p>
+
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="home-work-case__live"
+            className="sw-slide__cta"
+            aria-label={`Explore ${project.name} website (opens in a new tab)`}
           >
-            <span>Visit Live Website</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
+            <span>Explore Website</span>
+            <ArrowUpRight size={17} aria-hidden="true" className="sw-slide__cta-icon" />
           </a>
-          <Link to="/work" className="home-work-case__case-link">
-            <span>View Full Presentation</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
         </div>
-      </div>
 
-      <div className="home-work-case__showcase">
-        <figure className="home-work-frame">
-          <div className="home-work-frame__bar" aria-hidden="true">
-            <span className="home-work-frame__dots">
-              <span />
-              <span />
-              <span />
-            </span>
-            <span className="home-work-frame__url">{activeShot.urlLabel}</span>
-            <span className="home-work-frame__page">{activeShot.pageLabel}</span>
-          </div>
+        <div className="sw-slide__visual">
+          <figure className="sw-browser">
+            <div className="sw-browser__bar" aria-hidden="true">
+              <span className="sw-browser__dots">
+                <span />
+                <span />
+                <span />
+              </span>
+              <span className="sw-browser__url">{project.screenshot.urlLabel}</span>
+            </div>
 
-          <div className="home-work-frame__viewport">
-            <picture key={activeShot.urlLabel} className="home-work-frame__picture">
-              <source srcSet={activeShot.webp} type="image/webp" />
-              <img
-                src={activeShot.fallback}
-                alt={activeShot.alt}
-                width={activeShot.width}
-                height={activeShot.height}
-                loading="lazy"
-                decoding="async"
-                className="home-work-frame__img"
+            <div className="sw-browser__viewport">
+              <MediaPicture
+                media={project.screenshot}
+                eager
+                lowPriority={isOffscreen}
+                sizes="(max-width: 959px) 92vw, 680px"
+                pictureClassName="sw-browser__picture"
+                className="sw-browser__img"
               />
-            </picture>
-          </div>
-        </figure>
+            </div>
+          </figure>
+        </div>
       </div>
     </article>
   );
@@ -106,34 +82,301 @@ function InteractiveProjectStage({ project, inverted = false }) {
 
 export default function SelectedWorkSection({ id = 'selected-work' }) {
   const headingId = useId();
-  const [hutomate, bexley] = workProjects;
+  const trackRef = useRef(null);
+  const pendingTargetRef = useRef(null);
+  const settledIndexRef = useRef(0);
+  const rafScrollRef = useRef(null);
+  const scrollSettleTimerRef = useRef(null);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [statusAnnouncement, setStatusAnnouncement] = useState('');
+
+  const projects = selectedWorkShowcase;
+  const total = projects.length;
+  const activeProject = projects[activeIndex] || projects[0];
+
+  const getSlideLeftOffset = useCallback((idx) => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const target = track.children[idx];
+    if (!target) return 0;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    return Math.min(maxScroll, Math.max(0, Math.round(target.offsetLeft)));
+  }, []);
+
+  const getNearestSlideIndex = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const slides = Array.from(track.children);
+    if (slides.length === 0) return 0;
+
+    const currentScroll = track.scrollLeft;
+    let closestIdx = 0;
+    let minDistance = Number.POSITIVE_INFINITY;
+
+    slides.forEach((slide, idx) => {
+      const dist = Math.abs(slide.offsetLeft - currentScroll);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIdx = idx;
+      }
+    });
+
+    return closestIdx;
+  }, []);
+
+  const handleSettled = useCallback(() => {
+    window.clearTimeout(scrollSettleTimerRef.current);
+    const nearest = getNearestSlideIndex();
+    const pending = pendingTargetRef.current;
+
+    if (pending !== null && nearest !== pending) {
+      const track = trackRef.current;
+      const expectedLeft = getSlideLeftOffset(pending);
+      if (track && Math.abs(track.scrollLeft - expectedLeft) > 8) {
+        return;
+      }
+    }
+
+    pendingTargetRef.current = null;
+    setActiveIndex(nearest);
+
+    if (settledIndexRef.current !== nearest) {
+      settledIndexRef.current = nearest;
+      const proj = projects[nearest];
+      if (proj) {
+        setStatusAnnouncement(`Showing ${nearest + 1} of ${total}: ${proj.name}`);
+      }
+    }
+  }, [getNearestSlideIndex, getSlideLeftOffset, projects, total]);
+
+  const scrollToSlide = useCallback(
+    (targetIdx) => {
+      const track = trackRef.current;
+      if (!track || total === 0) return;
+
+      const normalizedIdx = ((targetIdx % total) + total) % total;
+      const targetLeft = getSlideLeftOffset(normalizedIdx);
+      const reduced = prefersReducedMotion();
+
+      pendingTargetRef.current = normalizedIdx;
+      setActiveIndex(normalizedIdx);
+
+      if (Math.abs(track.scrollLeft - targetLeft) < 2 || reduced) {
+        track.scrollTo({ left: targetLeft, behavior: 'auto' });
+        handleSettled();
+        return;
+      }
+
+      track.scrollTo({
+        left: targetLeft,
+        behavior: 'smooth',
+      });
+
+      window.clearTimeout(scrollSettleTimerRef.current);
+      scrollSettleTimerRef.current = window.setTimeout(handleSettled, 650);
+    },
+    [getSlideLeftOffset, handleSettled, total]
+  );
+
+  const handlePrev = useCallback(() => {
+    const baseIdx =
+      pendingTargetRef.current !== null
+        ? pendingTargetRef.current
+        : getNearestSlideIndex();
+    scrollToSlide(baseIdx - 1);
+  }, [getNearestSlideIndex, scrollToSlide]);
+
+  const handleNext = useCallback(() => {
+    const baseIdx =
+      pendingTargetRef.current !== null
+        ? pendingTargetRef.current
+        : getNearestSlideIndex();
+    scrollToSlide(baseIdx + 1);
+  }, [getNearestSlideIndex, scrollToSlide]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+
+    const onScroll = () => {
+      if (pendingTargetRef.current === null) {
+        if (!rafScrollRef.current) {
+          rafScrollRef.current = window.requestAnimationFrame(() => {
+            rafScrollRef.current = null;
+            const nearest = getNearestSlideIndex();
+            setActiveIndex((prev) => (prev !== nearest ? nearest : prev));
+          });
+        }
+      }
+
+      window.clearTimeout(scrollSettleTimerRef.current);
+      scrollSettleTimerRef.current = window.setTimeout(handleSettled, 160);
+    };
+
+    track.addEventListener('scroll', onScroll, { passive: true });
+    track.addEventListener('scrollend', handleSettled);
+
+    return () => {
+      track.removeEventListener('scroll', onScroll);
+      track.removeEventListener('scrollend', handleSettled);
+      if (rafScrollRef.current) {
+        window.cancelAnimationFrame(rafScrollRef.current);
+      }
+      window.clearTimeout(scrollSettleTimerRef.current);
+    };
+  }, [getNearestSlideIndex, handleSettled]);
+
+  const handleCarouselKeyDown = (event) => {
+    if (event.target.closest('a, input, textarea, select')) return;
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      handleNext();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      handlePrev();
+    }
+  };
 
   return (
-    <section id={id} className="home-selected-work" aria-labelledby={headingId}>
-      <div className="container">
-        <header className="home-selected-work__header" data-reveal>
-          <div className="home-selected-work__title-col">
-            <span className="home-eyebrow home-eyebrow--on-dark">
-              <span className="home-eyebrow__dot home-eyebrow__dot--teal" aria-hidden="true" />
-              <span>{studioWorkSectionContent.eyebrow}</span>
-            </span>
-            <h2 id={headingId} className="home-selected-work__heading">
-              {studioWorkSectionContent.heading}
-            </h2>
-            <p className="home-selected-work__subtext">
-              {studioWorkSectionContent.subtext}
-            </p>
-          </div>
+    <section
+      id={id}
+      className="sw-section"
+      aria-labelledby={headingId}
+    >
+      <div className="sw-section__inner">
+        <header className="sw-header" data-reveal>
+          <span className="home-eyebrow home-eyebrow--on-dark sw-header__eyebrow">
+            <span className="home-eyebrow__dot" aria-hidden="true" />
+            <span>{studioWorkSectionContent.eyebrow}</span>
+          </span>
 
-          <Link to={studioWorkSectionContent.ctaHref} className="btn btn--outline-dark">
-            <span>{studioWorkSectionContent.ctaLabel}</span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <h2 id={headingId} className="sw-header__heading">
+            <span className="sw-header__lead">
+              {studioWorkSectionContent.headingLead}
+            </span>{' '}
+            <span className="sw-header__highlight">
+              <span>{studioWorkSectionContent.headingHighlight}</span>
+              <svg
+                className="sw-header__underline"
+                viewBox="0 0 260 14"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 10.5 Q130 2 258 9"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+
+          <p className="sw-header__subtext">
+            {studioWorkSectionContent.subtext}
+          </p>
         </header>
 
-        <div className="home-selected-work__cases">
-          {hutomate && <InteractiveProjectStage project={hutomate} inverted={false} />}
-          {bexley && <InteractiveProjectStage project={bexley} inverted />}
+        <div
+          className={`sw-carousel sw-carousel--theme-${activeProject.theme}`}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Selected websites showcase"
+          onKeyDown={handleCarouselKeyDown}
+        >
+          {/* Previous / Next Controls placed before track in DOM order */}
+          <div className="sw-carousel__edge-controls">
+            <button
+              type="button"
+              className="sw-carousel__arrow sw-carousel__arrow--prev"
+              onClick={handlePrev}
+              aria-label="Previous project"
+            >
+              <ChevronLeft size={20} strokeWidth={2} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className="sw-carousel__arrow sw-carousel__arrow--next"
+              onClick={handleNext}
+              aria-label="Next project"
+            >
+              <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="sw-carousel__frame">
+            <div
+              ref={trackRef}
+              className="sw-carousel__track"
+              tabIndex={0}
+              role="group"
+              aria-label="Project slides"
+            >
+              {projects.map((project, idx) => (
+                <ProjectSlide
+                  key={project.id}
+                  project={project}
+                  index={idx}
+                  total={total}
+                  isOffscreen={idx !== 0}
+                />
+              ))}
+            </div>
+          </div>
+
+          <p className="visually-hidden" role="status" aria-live="polite">
+            {statusAnnouncement}
+          </p>
+
+          <div className="sw-carousel__indicator-bar">
+            <button
+              type="button"
+              className="sw-carousel__arrow sw-carousel__arrow--compact"
+              onClick={handlePrev}
+              aria-label="Previous project"
+            >
+              <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" />
+            </button>
+
+            <nav
+              className="sw-carousel__dots"
+              aria-label="Select project slide"
+            >
+              {projects.map((project, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    className={`sw-carousel__dot${isSelected ? ' is-active' : ''}`}
+                    aria-current={isSelected ? 'true' : undefined}
+                    aria-label={`Project ${idx + 1} of ${total}: ${project.name}`}
+                    onClick={() => scrollToSlide(idx)}
+                  />
+                );
+              })}
+            </nav>
+
+            <span className="tabular-num sw-carousel__counter" aria-hidden="true">
+              <span className="sw-carousel__counter-current">
+                {activeProject.number}
+              </span>
+              <span className="sw-carousel__counter-sep">/</span>
+              <span>{String(total).padStart(2, '0')}</span>
+            </span>
+
+            <button
+              type="button"
+              className="sw-carousel__arrow sw-carousel__arrow--compact"
+              onClick={handleNext}
+              aria-label="Next project"
+            >
+              <ChevronRight size={18} strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

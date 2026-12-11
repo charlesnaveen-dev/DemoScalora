@@ -1,0 +1,647 @@
+/* ==========================================================================
+   SelectedWorkSection — Simplified, Restrained Two-Project Showcase
+   Pyramidions-inspired proportions with Scalarow technical linework & restraint
+   ========================================================================== */
+
+.sw-section {
+  scroll-margin-top: var(--header-height);
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding-block: clamp(3rem, 5.2vw, 4.75rem);
+  overflow-x: clip;
+}
+
+.sw-section__inner {
+  inline-size: 100%;
+  max-inline-size: 1380px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --------------------------------------------------------------------------
+   01. Compact Centred Editorial Introduction
+   -------------------------------------------------------------------------- */
+.sw-header {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  max-inline-size: 46rem;
+  margin-inline: auto;
+  margin-block-end: clamp(1.5rem, 2.8vw, 2.35rem);
+}
+
+.sw-header__heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.35rem + 2.3vw, 3.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink-on-dark);
+  text-wrap: balance;
+}
+
+.sw-header__lead {
+  font-weight: 700;
+}
+
+.sw-header__highlight {
+  position: relative;
+  display: inline-block;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  padding-block-end: 0.18em;
+}
+
+.sw-header__underline {
+  position: absolute;
+  inset-inline: -0.02em;
+  inset-block-end: 0;
+  inline-size: calc(100% + 0.04em);
+  block-size: 0.22em;
+  color: var(--brand-orange);
+  pointer-events: none;
+}
+
+.sw-header__subtext {
+  font-size: clamp(0.96rem, 0.92rem + 0.16vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 50ch;
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   02. Carousel Frame & Simple Flanking Controls
+   -------------------------------------------------------------------------- */
+.sw-carousel {
+  position: relative;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.sw-carousel__edge-controls {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .sw-carousel {
+    padding-inline: 3.5rem;
+  }
+
+  .sw-carousel__edge-controls {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(50% - 1.25rem);
+    transform: translateY(-50%);
+    z-index: 6;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+}
+
+.sw-carousel__arrow {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: #171c24;
+  color: #ffffff;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.22s var(--ease-out-expo);
+}
+
+.sw-carousel__arrow:hover {
+  background-color: var(--brand-orange);
+  border-color: var(--brand-orange);
+  color: #0e1116;
+  transform: scale(1.05);
+}
+
+.sw-carousel__arrow:active {
+  transform: scale(0.96);
+}
+
+.sw-carousel__arrow:focus-visible,
+.sw-carousel__dot:focus-visible,
+.sw-carousel__track:focus-visible,
+.sw-slide__cta:focus-visible {
+  outline: 2.5px solid var(--brand-orange);
+  outline-offset: 3px;
+}
+
+/* Clean Outer Showcase Shell */
+.sw-carousel__frame {
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #0c161d;
+  overflow: hidden;
+  transition: border-color 0.35s ease;
+}
+
+.sw-carousel--theme-bexley .sw-carousel__frame {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.sw-carousel__track {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sw-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-carousel__track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   03. Slides — Restrained Branding + Fine Geometric Technical Grid
+   -------------------------------------------------------------------------- */
+.sw-slide {
+  position: relative;
+  flex: 0 0 100%;
+  inline-size: 100%;
+  min-inline-size: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  padding: clamp(1.5rem, 3.2vw, 2.85rem);
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* Subtle Scalarow Signature Geometric Technical Grid */
+.sw-slide__grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--sw-grid-stroke) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sw-grid-stroke) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* 01 — Hutomate: Restrained dark teal / deep charcoal */
+.sw-slide--hutomate {
+  --sw-grid-stroke: rgba(255, 255, 255, 0.036);
+  background: linear-gradient(135deg, #071923 0%, #0b262e 56%, #091d24 100%);
+  color: #ffffff;
+}
+
+/* 02 — Bexley LifeScience: Restrained clinical light treatment */
+.sw-slide--bexley {
+  --sw-grid-stroke: rgba(10, 37, 64, 0.04);
+  background-color: #f3f8f6;
+  color: #0a2540;
+}
+
+/* 03 — D-Wings: Warm editorial espresso / contemporary fashion treatment */
+.sw-slide--dwings {
+  --sw-grid-stroke: rgba(255, 244, 232, 0.04);
+  background: linear-gradient(135deg, #171312 0%, #231b18 56%, #14100f 100%);
+  color: #ffffff;
+}
+
+/* Split Layout */
+.sw-slide__layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3.2vw, 3rem);
+  align-items: center;
+}
+
+@media (min-width: 920px) {
+  .sw-slide__layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   04. Left Side — Orange Index, Category, Title, Description, 1 Primary CTA
+   -------------------------------------------------------------------------- */
+.sw-slide__editorial {
+  display: grid;
+  gap: clamp(0.85rem, 1.4vw, 1.15rem);
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+.sw-slide__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sw-slide__index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  color: var(--brand-orange);
+}
+
+.sw-slide__index::after {
+  content: '';
+  inline-size: 16px;
+  block-size: 1.5px;
+  background-color: var(--brand-orange);
+}
+
+/* Deepen orange on light Bexley canvas for WCAG >= 4.5:1 contrast */
+.sw-slide--bexley .sw-slide__index {
+  color: #b45309;
+}
+
+.sw-slide--bexley .sw-slide__index::after {
+  background-color: var(--brand-orange);
+}
+
+.sw-slide--hutomate .sw-slide__category {
+  color: #a9c5ca;
+}
+
+.sw-slide--bexley .sw-slide__category {
+  color: #365066;
+}
+
+.sw-slide--dwings .sw-slide__category {
+  color: #cfc4b9;
+}
+
+.sw-slide__meta-sep {
+  opacity: 0.45;
+}
+
+.sw-slide__type {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  color: #e6c697;
+  background-color: rgba(255, 191, 105, 0.1);
+  border: 1px solid rgba(255, 191, 105, 0.26);
+}
+
+.sw-slide__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.45rem + 1.85vw, 3rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.sw-slide--hutomate .sw-slide__title {
+  color: #ffffff;
+}
+
+.sw-slide--bexley .sw-slide__title {
+  color: #0a2540;
+}
+
+.sw-slide--dwings .sw-slide__title {
+  color: #ffffff;
+}
+
+.sw-slide__desc {
+  font-size: clamp(0.97rem, 0.94rem + 0.15vw, 1.0625rem);
+  line-height: 1.62;
+  max-inline-size: 40ch;
+  text-wrap: pretty;
+}
+
+.sw-slide--hutomate .sw-slide__desc {
+  color: #c5d9dd;
+}
+
+.sw-slide--bexley .sw-slide__desc {
+  color: #33495e;
+}
+
+.sw-slide--dwings .sw-slide__desc {
+  color: #ded5cc;
+}
+
+/* Single Primary CTA */
+.sw-slide__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 46px;
+  padding: 0.72rem 1.45rem;
+  margin-block-start: 0.35rem;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.9125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.24s var(--ease-out-expo);
+}
+
+.sw-slide__cta:active {
+  transform: scale(0.97);
+}
+
+.sw-slide--hutomate .sw-slide__cta {
+  background-color: var(--brand-orange);
+  color: #0e1116;
+}
+
+.sw-slide--hutomate .sw-slide__cta:hover {
+  background-color: var(--brand-orange-warm);
+  transform: translateY(-1px);
+}
+
+.sw-slide--bexley .sw-slide__cta {
+  background-color: #0a2540;
+  color: #ffffff;
+}
+
+.sw-slide--bexley .sw-slide__cta-icon {
+  color: #34d399;
+}
+
+.sw-slide--bexley .sw-slide__cta:hover {
+  background-color: #10355b;
+  transform: translateY(-1px);
+}
+
+.sw-slide--dwings .sw-slide__cta {
+  background-color: var(--brand-orange);
+  color: #0e1116;
+}
+
+.sw-slide--dwings .sw-slide__cta:hover {
+  background-color: var(--brand-orange-warm);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   05. Right Side — Single Clean Dominant Browser Frame
+   -------------------------------------------------------------------------- */
+.sw-slide__visual {
+  min-inline-size: 0;
+}
+
+.sw-browser {
+  margin: 0;
+  border-radius: 14px;
+  overflow: clip;
+}
+
+.sw-slide--hutomate .sw-browser {
+  background-color: #0d161e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.65);
+}
+
+.sw-slide--bexley .sw-browser {
+  background-color: #ffffff;
+  border: 1px solid rgba(10, 37, 64, 0.13);
+  box-shadow: 0 22px 48px -18px rgba(10, 37, 64, 0.16);
+}
+
+.sw-slide--dwings .sw-browser {
+  background-color: #14100f;
+  border: 1px solid rgba(255, 244, 232, 0.14);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.65);
+}
+
+.sw-browser__bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  block-size: 32px;
+  padding-inline: 12px;
+}
+
+.sw-slide--hutomate .sw-browser__bar {
+  background-color: #131f28;
+  border-block-end: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sw-slide--bexley .sw-browser__bar {
+  background-color: #f1f5f9;
+  border-block-end: 1px solid rgba(10, 37, 64, 0.08);
+}
+
+.sw-slide--dwings .sw-browser__bar {
+  background-color: #1c1614;
+  border-block-end: 1px solid rgba(255, 244, 232, 0.08);
+}
+
+.sw-browser__dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.sw-browser__dots span {
+  inline-size: 6.5px;
+  block-size: 6.5px;
+  border-radius: 50%;
+}
+
+.sw-slide--hutomate .sw-browser__dots span {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.sw-slide--bexley .sw-browser__dots span {
+  background-color: rgba(10, 37, 64, 0.2);
+}
+
+.sw-slide--dwings .sw-browser__dots span {
+  background-color: rgba(255, 244, 232, 0.24);
+}
+
+.sw-browser__url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sw-slide--hutomate .sw-browser__url {
+  color: #a9c1c7;
+}
+
+.sw-slide--bexley .sw-browser__url {
+  color: #475569;
+}
+
+.sw-slide--dwings .sw-browser__url {
+  color: #c4b7aa;
+}
+
+/* Balance center alignment against left dots */
+.sw-browser__bar::after {
+  content: '';
+  inline-size: 28px;
+}
+
+.sw-browser__viewport {
+  aspect-ratio: 16 / 10;
+  inline-size: 100%;
+  overflow: clip;
+}
+
+.sw-browser__picture,
+.sw-browser__img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* --------------------------------------------------------------------------
+   06. Understated Project Indicator Bar Below Showcase
+   -------------------------------------------------------------------------- */
+.sw-carousel__indicator-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.sw-carousel__arrow--compact {
+  inline-size: 38px;
+  block-size: 38px;
+}
+
+@media (min-width: 1080px) {
+  .sw-carousel__arrow--compact {
+    display: none;
+  }
+}
+
+.sw-carousel__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sw-carousel__dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sw-carousel__dot::after {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.28);
+  transition: inline-size 0.26s var(--ease-out-expo), background-color 0.2s ease;
+}
+
+.sw-carousel__dot:hover::after {
+  background-color: rgba(255, 255, 255, 0.58);
+}
+
+.sw-carousel__dot.is-active::after {
+  inline-size: 24px;
+  background-color: var(--brand-orange);
+}
+
+.sw-carousel__counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-on-dark-muted);
+}
+
+.sw-carousel__counter-current {
+  color: var(--brand-orange);
+}
+
+.sw-carousel__counter-sep {
+  opacity: 0.45;
+}
+
+/* --------------------------------------------------------------------------
+   07. Mobile & Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  .sw-carousel__frame {
+    border-radius: 18px;
+  }
+
+  .sw-slide {
+    padding: 1.25rem;
+  }
+
+  .sw-slide__cta {
+    inline-size: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-carousel__frame,
+  .sw-carousel__arrow,
+  .sw-carousel__dot::after,
+  .sw-slide__cta {
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .sw-carousel__arrow:hover,
+  .sw-carousel__arrow:active,
+  .sw-slide__cta:hover,
+  .sw-slide__cta:active {
+    transform: none;
+  }
+}

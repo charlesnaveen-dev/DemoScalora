@@ -5,9 +5,118 @@ import Lenis from 'lenis';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 let activeLenis = null;
+let scrollTriggerRefreshFrame = null;
+
+/**
+ * Syncs Lenis cached document dimensions immediately after dynamic layout changes.
+ */
+export function syncLenisDimensions() {
+  if (activeLenis?.resize) {
+    activeLenis.resize();
+  } else if (activeLenis?.dimensions?.resize) {
+    activeLenis.dimensions.resize();
+  }
+}
+
+/**
+ * Stops active Lenis momentum when Lenis is easing downward so an immediate
+ * upward scroll reversal responds cleanly instead of fighting stale inertia.
+ */
+export function stopDownwardLenisMomentum() {
+  if (!activeLenis) return;
+  const isMovingDown =
+    (activeLenis.animate?.isRunning &&
+      activeLenis.animate.to > activeLenis.animatedScroll) ||
+    activeLenis.targetScroll > activeLenis.animatedScroll;
+
+  if (isMovingDown) {
+    activeLenis.reset();
+  }
+}
+
+/**
+ * Immediately moves the scroll position to `targetY` using the documented
+ * Lenis API (or instant native window.scrollTo fallback) without triggering
+ * smooth-scroll animation or stale inertia fights.
+ *
+ * @param {number} targetY - Target scrollY offset in pixels.
+ * @param {object} [options] - Optional behavior overrides.
+ * @param {boolean} [options.preserveDownwardMomentum=false] - Continues remaining downward smooth-scroll distance after the instant anchor shift.
+ */
+export function jumpScrollImmediate(targetY, options = {}) {
+  if (typeof window === 'undefined' || !Number.isFinite(targetY)) return;
+  const { preserveDownwardMomentum = false } = options;
+
+  if (activeLenis) {
+    const remainingDown =
+      preserveDownwardMomentum && activeLenis.animate?.isRunning
+        ? Math.max(0, activeLenis.targetScroll - activeLenis.animatedScroll)
+        : 0;
+
+    activeLenis.resize();
+    const limit =
+      typeof activeLenis.limit === 'number'
+        ? activeLenis.limit
+        : Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const clampedTarget = Math.max(0, Math.min(targetY, limit));
+
+    // Always reset first so any running animation toward a pre-collapse scrollY
+    // is stopped and Lenis syncs with browser scroll-anchoring adjustments even
+    // when exactDelta === 0.
+    activeLenis.reset();
+
+    if (Math.abs(activeLenis.actualScroll - clampedTarget) > 0.5) {
+      activeLenis.scrollTo(clampedTarget, { immediate: true, force: true });
+    }
+
+    if (remainingDown > 4) {
+      const nextTarget = Math.max(
+        0,
+        Math.min(clampedTarget + remainingDown, limit)
+      );
+      if (nextTarget > clampedTarget + 2) {
+        activeLenis.scrollTo(nextTarget, { duration: 0.42, force: true });
+      }
+    }
+    return;
+  }
+
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: 'instant',
+  });
+}
+
+/**
+ * Shifts the current scroll position by `delta` pixels without triggering a
+ * visual jump when off-screen layout height is collapsed or expanded.
+ *
+ * @param {number} delta - Pixel offset to apply to the current scroll position.
+ */
+export function shiftScrollPosition(delta) {
+  if (typeof window === 'undefined' || !delta) return;
+  const baseY = activeLenis ? activeLenis.scroll : window.scrollY;
+  jumpScrollImmediate(baseY + delta, { preserveDownwardMomentum: delta < 0 });
+}
+
+/**
+ * Coalesces layout-driven ScrollTrigger refreshes scheduled in the same frame.
+ */
+export function scheduleScrollTriggerRefresh() {
+  if (typeof window === 'undefined' || scrollTriggerRefreshFrame !== null) {
+    return;
+  }
+
+  scrollTriggerRefreshFrame = window.requestAnimationFrame(() => {
+    scrollTriggerRefreshFrame = null;
+    ScrollTrigger.refresh();
+    syncLenisDimensions();
+  });
+}
 
 /**
  * Returns true when the user has enabled reduced motion at the OS/browser level.
@@ -23,11 +132,11 @@ export function prefersReducedMotion() {
 export function scrollToTop(immediate = false) {
   if (typeof window === 'undefined') return;
   if (activeLenis) {
-    activeLenis.scrollTo(0, { immediate: immediate || prefersReducedMotion() });
+    activeLenis.scrollTo(0, { immediate: immediate || prefersReducedMotion(), force: true });
   } else {
     window.scrollTo({
       top: 0,
-      behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth',
+      behavior: immediate || prefersReducedMotion() ? 'instant' : 'smooth',
     });
   }
 }
@@ -36,11 +145,11 @@ export function scrollToTop(immediate = false) {
  * Scrolls smoothly to a target element or pixel Y position, respecting Lenis and reduced motion.
  *
  * @param {HTMLElement | number} target - Target DOM element or numeric Y offset.
- * @param {object} [options] - Optional offset and immediacy overrides.
+ * @param {object} [options] - Optional offset, duration, and immediacy overrides.
  */
 export function scrollToTarget(target, options = {}) {
   if (typeof window === 'undefined' || target == null) return;
-  const { offset = 0, immediate = false } = options;
+  const { offset = 0, immediate = false, duration } = options;
   const isImmediate = immediate || prefersReducedMotion();
 
   const rawTop =
@@ -50,13 +159,16 @@ export function scrollToTarget(target, options = {}) {
   const destination = Math.max(0, Math.round(rawTop + offset));
 
   if (activeLenis) {
-    activeLenis.scrollTo(destination, { immediate: isImmediate });
+    activeLenis.scrollTo(destination, {
+      immediate: isImmediate,
+      ...(typeof duration === 'number' ? { duration } : {}),
+    });
     return;
   }
 
   window.scrollTo({
     top: destination,
-    behavior: isImmediate ? 'auto' : 'smooth',
+    behavior: isImmediate ? 'instant' : 'smooth',
   });
 }
 

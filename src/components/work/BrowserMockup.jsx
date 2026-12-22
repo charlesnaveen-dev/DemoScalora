@@ -18,6 +18,7 @@ export default function BrowserMockup({
   revealItem = false,
   parallaxDepth,
   showCaption = true,
+  showTag = true,
 }) {
   if (!media) return null;
 
@@ -49,7 +50,7 @@ export default function BrowserMockup({
           {media.urlLabel && (
             <span className="cs-browser__address">{media.urlLabel}</span>
           )}
-          {media.pageLabel ? (
+          {showTag && media.pageLabel ? (
             <span className="cs-browser__tag">{media.pageLabel}</span>
           ) : (
             <span className="cs-browser__spacer" />

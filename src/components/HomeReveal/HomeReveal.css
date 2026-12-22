@@ -1,0 +1,41 @@
+.home-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.home-reveal__canvas {
+  position: absolute;
+  inset: 0;
+  background-color: #FAFAF8;
+}
+
+.home-reveal__black {
+  position: absolute;
+  inset: 0;
+  background-color: #0B0C0E;
+  border-radius: 0;
+  clip-path: inset(50% 34% 50% 34%);
+  will-change: clip-path;
+}
+
+@media (max-width: 1023px) {
+  .home-reveal__black {
+    clip-path: inset(50% 26% 50% 26%);
+  }
+}
+
+@media (max-width: 767px) {
+  .home-reveal__black {
+    clip-path: inset(50% 16% 50% 16%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-reveal {
+    display: none !important;
+    pointer-events: none !important;
+  }
+}

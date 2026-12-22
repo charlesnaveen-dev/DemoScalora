@@ -1,10 +1,16 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import MediaPicture from '../../../components/work/MediaPicture';
 import { prefersReducedMotion } from '../../../utils/motion';
 import { studioWorkSectionContent } from '../homeSectionsData';
 import { selectedWorkShowcase } from './selectedWorkData';
 import './SelectedWorkSection.css';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 function ProjectSlide({ project, index, total, isOffscreen }) {
   const titleId = useId();
@@ -82,6 +88,9 @@ function ProjectSlide({ project, index, total, isOffscreen }) {
 
 export default function SelectedWorkSection({ id = 'selected-work' }) {
   const headingId = useId();
+  const sectionRef = useRef(null);
+  const headerRef = useRef(null);
+  const carouselRef = useRef(null);
   const trackRef = useRef(null);
   const pendingTargetRef = useRef(null);
   const settledIndexRef = useRef(0);
@@ -94,6 +103,46 @@ export default function SelectedWorkSection({ id = 'selected-work' }) {
   const projects = selectedWorkShowcase;
   const total = projects.length;
   const activeProject = projects[activeIndex] || projects[0];
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const header = headerRef.current;
+    const carousel = carouselRef.current;
+    if (!section || !header || !carousel || prefersReducedMotion()) {
+      return undefined;
+    }
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          end: 'top 38%',
+          scrub: true,
+          refreshPriority: -1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      tl.fromTo(
+        header,
+        { y: 22, opacity: 0.72 },
+        { y: 0, opacity: 1, duration: 0.8, ease: 'none' },
+        0
+      );
+
+      tl.fromTo(
+        carousel,
+        { y: 24, opacity: 0.92 },
+        { y: 0, opacity: 1, duration: 0.9, ease: 'none' },
+        0.1
+      );
+    }, section);
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
 
   const getSlideLeftOffset = useCallback((idx) => {
     const track = trackRef.current;
@@ -241,37 +290,14 @@ export default function SelectedWorkSection({ id = 'selected-work' }) {
   return (
     <section
       id={id}
+      ref={sectionRef}
       className="sw-section"
       aria-labelledby={headingId}
     >
       <div className="sw-section__inner">
-        <header className="sw-header" data-reveal>
-          <span className="home-eyebrow home-eyebrow--on-dark sw-header__eyebrow">
-            <span className="home-eyebrow__dot" aria-hidden="true" />
-            <span>{studioWorkSectionContent.eyebrow}</span>
-          </span>
-
+        <header ref={headerRef} className="sw-header">
           <h2 id={headingId} className="sw-header__heading">
-            <span className="sw-header__lead">
-              {studioWorkSectionContent.headingLead}
-            </span>{' '}
-            <span className="sw-header__highlight">
-              <span>{studioWorkSectionContent.headingHighlight}</span>
-              <svg
-                className="sw-header__underline"
-                viewBox="0 0 260 14"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 10.5 Q130 2 258 9"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            {`${studioWorkSectionContent.headingLead} ${studioWorkSectionContent.headingHighlight}`}
           </h2>
 
           <p className="sw-header__subtext">
@@ -280,6 +306,7 @@ export default function SelectedWorkSection({ id = 'selected-work' }) {
         </header>
 
         <div
+          ref={carouselRef}
           className={`sw-carousel sw-carousel--theme-${activeProject.theme}`}
           role="region"
           aria-roledescription="carousel"

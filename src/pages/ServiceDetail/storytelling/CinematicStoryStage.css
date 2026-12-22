@@ -1,0 +1,578 @@
+/* ==========================================================================
+   SCALAROW — CINEMATIC BUSINESS PROBLEM STORYTELLING STAGE
+   Shared editorial framing, controls, domino strip, and responsive layout
+   for all six individual service pages.
+   ========================================================================== */
+
+.cine-section {
+  position: relative;
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding-block: clamp(3.25rem, 6vw, 5.25rem);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.08);
+  scroll-margin-top: calc(var(--header-height) + 12px);
+  overflow-x: clip;
+}
+
+.cine-container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+/* Editorial Header */
+.cine-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .cine-header {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+.cine-header__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-inline-size: 46rem;
+}
+
+.cine-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+  color: var(--brand-orange-warm);
+}
+
+.cine-title {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(1.9rem, 1.25rem + 2.25vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  color: var(--ink-on-dark);
+  text-wrap: balance;
+}
+
+.cine-desc {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.58;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 56ch;
+  text-wrap: pretty;
+}
+
+/* Quiet Editorial Transport Controls */
+.cine-controls-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 900px) {
+  .cine-controls-wrap {
+    align-items: flex-end;
+    padding-block-end: 0.2rem;
+  }
+}
+
+.cine-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cine-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 38px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-on-dark);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.cine-ctrl-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.cine-ctrl-btn--icon {
+  padding-inline: 0.7rem;
+}
+
+.cine-ctrl-status {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.56);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   CINEMA STAGE FRAME
+   ========================================================================== */
+.cine-stage {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background-color: #11151B;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top hairline film strip metadata */
+.cine-stage__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.15rem;
+  border-block-end: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #0D1015;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.cine-stage__scene-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+.cine-stage__scene-num {
+  color: var(--brand-orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.cine-stage__divider {
+  color: rgba(255, 255, 255, 0.24);
+}
+
+.cine-stage__act-label {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 500;
+}
+
+.cine-stage__timecode {
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Main viewport holding directed scene */
+.cine-viewport {
+  position: relative;
+  inline-size: 100%;
+  block-size: clamp(380px, 56svh, 520px);
+  background-color: #14181F;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle architectural grid texture inside stage (restrained, editorial) */
+.cine-viewport::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle registration corner ticks (minimal filmmaking discipline) */
+.cine-tick {
+  position: absolute;
+  inline-size: 10px;
+  block-size: 10px;
+  border-color: rgba(255, 255, 255, 0.16);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cine-tick--tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
+.cine-tick--tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
+.cine-tick--bl { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
+.cine-tick--br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+
+/* Inner scene mount */
+.cine-viewport__inner {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ending Overlay Title Card (shared editorial finish across all 6 films) */
+.cine-ending {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  background-color: rgba(14, 17, 22, 0.975);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cine-ending.is-visible {
+  pointer-events: auto;
+}
+
+.cine-ending__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-teal);
+  margin-block-end: 1.15rem;
+}
+
+.cine-ending__headline {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(1.45rem, 1.05rem + 1.85vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  max-inline-size: 24ch;
+  text-wrap: balance;
+}
+
+.cine-ending__note {
+  margin-block-start: 1.15rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.0625rem);
+  line-height: 1.6;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 52ch;
+  text-wrap: pretty;
+}
+
+.cine-ending__actions {
+  margin-block-start: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.cine-ending__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 42px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-teal);
+  color: #0E1116;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: background-color 0.18s ease;
+}
+
+.cine-ending__cta:hover {
+  background-color: #4AD4C7;
+}
+
+.cine-ending__replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 42px;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.cine-ending__replay:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Subtitle / Editorial Caption Band */
+.cine-caption-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background-color: #0D1015;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .cine-caption-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    padding: 1.05rem 1.5rem;
+  }
+}
+
+.cine-caption-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  min-block-size: 1.6em;
+}
+
+.cine-caption-num {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--brand-orange);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.cine-caption-num.is-ending {
+  color: var(--brand-teal);
+}
+
+.cine-caption-copy {
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* Minimal Domino Effect Cause-and-Effect Chain */
+.cine-domino {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cine-domino__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.32);
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.cine-domino__step.is-passed {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.cine-domino__step.is-current {
+  color: var(--brand-orange-warm);
+  font-weight: 700;
+}
+
+.cine-domino__step.is-ending.is-current,
+.cine-domino__step.is-last.is-ending {
+  color: var(--brand-orange);
+}
+
+.cine-domino__arrow {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   SCRUBBER / CHAPTER RAIL (Below stage)
+   ========================================================================== */
+.cine-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cine-progress-track {
+  position: relative;
+  inline-size: 100%;
+  block-size: 2px;
+  background-color: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.cine-progress-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--brand-orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.cine-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .cine-chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cine-chapters {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.cine-chapter-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+  padding: 0.55rem 0.15rem;
+  background: transparent;
+  border: 0;
+  border-block-start: 2px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.44);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.cine-chapter-btn:hover {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cine-chapter-btn.is-passed {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cine-chapter-btn.is-active {
+  color: #FFFFFF;
+  border-block-start-color: var(--brand-orange);
+}
+
+.cine-chapter-btn.is-active.is-ending {
+  border-block-start-color: var(--brand-teal);
+}
+
+.cine-chapter-btn__idx {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.cine-chapter-btn.is-active .cine-chapter-btn__idx {
+  color: var(--brand-orange-warm);
+}
+
+.cine-chapter-btn.is-active.is-ending .cine-chapter-btn__idx {
+  color: var(--brand-teal);
+}
+
+.cine-chapter-btn__label {
+  font-family: var(--font-display);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   RESPONSIVE STAGE PROPORTIONS
+   ========================================================================== */
+@media (max-width: 900px) {
+  .cine-viewport {
+    block-size: clamp(380px, 56svh, 460px);
+  }
+}
+
+@media (max-width: 640px) {
+  .cine-section {
+    padding-block: 3rem;
+  }
+
+  .cine-viewport {
+    block-size: 420px;
+  }
+
+  .cine-stage__topbar {
+    padding: 0.65rem 0.9rem;
+  }
+
+  .cine-domino {
+    display: none;
+  }
+
+  .cine-ending {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/* Reduced Motion: clean static keyframe presentation */
+@media (prefers-reduced-motion: reduce) {
+  .cine-ctrl-btn,
+  .cine-chapter-btn,
+  .cine-domino__step,
+  .cine-ending__cta,
+  .cine-ending__replay {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+}

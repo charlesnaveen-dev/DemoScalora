@@ -1,765 +1,1202 @@
 /**
- * Bespoke Section 01 (Hero), Section 02 (What We Build), and Section 03 (Business Problem Scrollytelling)
- * content for all six individual SCALAROW service pages.
+ * Standardized content for all six individual SCALAROW service pages.
  *
- * Strictly uses verified capabilities and relatable everyday business problems without
- * technical jargon, exaggerated marketing claims, or invented metrics.
+ * Follows the finalized section sequence on every service page:
+ *   Hero -> 01 What We Offer -> 02 Problem Storytelling (storytellingData.js)
+ *   -> 03 What You Get -> 04 How We Deliver -> 05 Our Work
+ *   -> 06 Frequently Asked Questions (6 items) -> Final Call to Action
+ *
+ * Written for business owners and decision-makers: plain language, realistic
+ * timelines, honest project labels, zero technical jargon, and no unsupported
+ * promises or fabricated metrics.
  */
 
 export const SERVICE_DETAIL_CONTENT = {
   'web-development': {
     pillarSlug: 'build',
     pillarLabel: 'Build',
-    heroVisualVariant: 'web-grid',
-    hero: {
-      headlineLines: ['Fast, custom websites', 'built for clarity', 'and conversion'],
+    seo: {
+      title: 'Web Development — Websites Built for Your Business | SCALAROW',
       description:
-        'We design and engineer brand websites, landing pages, and storefronts that load cleanly, rank properly, and stay easy for your team to update.',
+        'Custom business websites, landing pages, and online stores designed to look clear, load quickly, work on every device, and turn visits into enquiries.',
     },
-    whatWeBuild: {
-      eyebrow: '01 / WHAT WE BUILD',
-      heading: 'Web experiences built around your business',
+    hero: {
+      headline: 'Websites designed around your business, not the other way around.',
       description:
-        'Every build pairs considered visual craft with semantic markup, responsive behaviour, and publishing workflows your team controls.',
+        'We take the time to understand your business, your customers, and what you need from your website. From business websites and landing pages to online stores, we build clear, dependable sites that make it easy for people to trust you and get in touch.',
+    },
+    whatWeOffer: {
+      introduction:
+        'Every website has a different job to do. Here are the main types of web projects we plan, design, and build for businesses.',
       items: [
         {
           id: 'business-websites',
-          number: '01',
           title: 'Business Websites',
           description:
-            'Brand-led company sites structured to explain what you do clearly and guide qualified visitors toward enquiries.',
-          visualKey: 'web-business',
-          tone: 'teal',
+            'Multi-page websites that introduce your company, clearly explain your services, and give prospective clients confidence to reach out.',
         },
         {
           id: 'landing-pages',
-          number: '02',
           title: 'Landing Pages',
           description:
-            'Focused service and campaign pages built around clear messaging hierarchy and low-friction enquiry paths.',
-          visualKey: 'web-landing',
-          tone: 'orange',
+            'Focused pages built around a single service, campaign, or offer so visitors understand the value quickly and know the next step.',
         },
         {
-          id: 'ecommerce-storefronts',
-          number: '03',
-          title: 'E-commerce Storefronts',
+          id: 'ecommerce-websites',
+          title: 'Online Stores',
           description:
-            'Custom online stores with fast product discovery, clear pricing tiers, and streamlined checkout flows.',
-          visualKey: 'web-ecommerce',
-          tone: 'dark',
+            'E-commerce websites designed for clear product browsing, straightforward checkout, and easier order management for your team.',
         },
         {
-          id: 'responsive-development',
-          number: '04',
-          title: 'Responsive Development',
+          id: 'product-catalogs',
+          title: 'Service & Product Catalogs',
           description:
-            'Fluid layouts tested across desktop, tablet, and mobile viewports so navigation and readability hold up everywhere.',
-          visualKey: 'web-responsive',
-          tone: 'teal',
+            'Structured websites for distributors, clinics, and B2B suppliers who need organised product listings paired with direct enquiry options.',
         },
         {
-          id: 'performance-optimisation',
-          number: '05',
-          title: 'Performance Optimisation',
+          id: 'website-redesigns',
+          title: 'Website Redesigns',
           description:
-            'Lean frontend bundles, image pipelines, and clean script loading engineered for crisp Core Web Vitals.',
-          visualKey: 'web-performance',
-          tone: 'orange',
+            'Refreshing outdated or hard-to-use websites with clearer messaging, simpler navigation, and a layout that works smoothly on phones.',
         },
         {
-          id: 'website-maintenance',
-          number: '06',
-          title: 'Website Maintenance',
+          id: 'ongoing-updates',
+          title: 'Website Care & Updates',
           description:
-            'Ongoing dependency care, accessibility reviews, uptime checks, and modular additions as your business evolves.',
-          visualKey: 'web-maintenance',
-          tone: 'dark',
+            'Practical ongoing improvements, content changes, and technical upkeep to keep your site reliable as your business evolves.',
         },
       ],
     },
-    problemStory: {
-      eyebrow: '02 / WHERE WEBSITES FALL SHORT',
-      openingStatement:
-        'Most business websites look fine on launch day—then quietly lose potential customers every week.',
-      closingEyebrow: 'THE SCALAROW STANDARD',
-      closingStatement:
-        'A clear, fast website helps visitors grasp what you offer in seconds and makes getting in touch effortless.',
-      closingSubtext:
-        'Designed for desktop and mobile readability, simple navigation, and confident everyday enquiries.',
-      visualType: 'web',
-      problems: [
+    whatYouGet: {
+      heading: 'What you get',
+      intro:
+        'Every website project includes the practical essentials needed to launch with confidence and manage your site comfortably.',
+      items: [
         {
-          id: 'first-impressions',
-          number: '01',
-          tag: 'FIRST IMPRESSIONS',
-          statement: 'Visitors leave when your homepage fails to explain what you offer.',
-          highlight: 'fails to explain what you offer',
-          impact:
-            'If someone lands on your site and cannot quickly see what you do or how you help, they close the tab and move on.',
-          visualCaption: 'Vague headline and crowded menu leave visitors unsure where to click',
+          title: 'A website built around your goals',
+          description:
+            'Custom page layouts and clear messaging shaped around what your customers look for, rather than a generic template.',
         },
         {
-          id: 'mobile-experience',
-          number: '02',
-          tag: 'MOBILE EXPERIENCE',
-          statement: 'A website that breaks on phones turns ready customers away.',
-          highlight: 'breaks on phones',
-          impact:
-            'Most people check your business from their phone first. Clipped buttons, overlapping text, and awkward scrolling cost enquiries before you know they visited.',
-          visualCaption: 'Desktop layout crowding and clipping content on smaller screens',
+          title: 'Smooth experience on every device',
+          description:
+            'Pages are designed and checked carefully for mobile phones, tablets, and desktop screens so nothing feels cramped or broken.',
         },
         {
-          id: 'customer-enquiries',
-          number: '03',
-          tag: 'CUSTOMER ENQUIRIES',
-          statement: 'Interested visitors give up when contacting you feels hidden.',
-          highlight: 'contacting you feels hidden',
-          impact:
-            'Buried phone or email details and overly demanding contact forms stop keen prospects right when they are ready to reach out.',
-          visualCaption: 'Unclear enquiry path and excessive form fields stalling contact',
+          title: 'Fast loading and easy navigation',
+          description:
+            'Images, layout, and menus are trimmed down and checked before launch so visitors can move through your site without frustration.',
         },
         {
-          id: 'website-performance',
-          number: '04',
-          tag: 'WEBSITE SPEED',
-          statement: 'Slow-loading pages cost trust before a customer reads a line.',
-          highlight: 'cost trust',
-          impact:
-            'Waiting for heavy pages, blank image slots, and jumping banners to settle makes a capable business feel outdated.',
-          visualCaption: 'Delayed page loading and shifting blocks interrupting first impressions',
+          title: 'Easy content updates',
+          description:
+            'Where your team needs to edit text, images, or new pages regularly, we set up a straightforward way to update them safely.',
+        },
+        {
+          title: 'Search-engine-ready foundations',
+          description:
+            'Clean page titles, descriptions, clear headings, and basic site setup so search engines can understand and list your business properly.',
+        },
+        {
+          title: 'Testing, launch support, and handover',
+          description:
+            'We check forms, links, and browser display before launch, help take the site live, and hand over full ownership and guidance.',
         },
       ],
+    },
+    deliveryProcess: {
+      heading: 'How we deliver',
+      intro:
+        'A straightforward five-step process so you always know what is happening next and what we need from you.',
+      steps: [
+        {
+          step: '01',
+          timeline: '1–2 days',
+          title: 'Discovery & Planning',
+          description:
+            'We learn about your business, audience, goals, and pages needed, then agree on a clear sitemap and scope.',
+        },
+        {
+          step: '02',
+          timeline: '3–5 days',
+          title: 'Design & Direction',
+          description:
+            'We shape the visual style, page layouts, and key sections so you can review how the website will look and read.',
+        },
+        {
+          step: '03',
+          timeline: '1–2 weeks',
+          title: 'Development',
+          description:
+            'We build the responsive pages, enquiry forms, navigation, and any editing tools or integrations included in scope.',
+        },
+        {
+          step: '04',
+          timeline: '2–3 days',
+          title: 'Testing & Refinement',
+          description:
+            'We check mobile and desktop display, loading performance, links, and forms, then polish details based on your feedback.',
+        },
+        {
+          step: '05',
+          timeline: '1–2 days',
+          title: 'Launch & Handover',
+          description:
+            'We publish the website on your domain, verify everything works live, and walk you through managing it going forward.',
+        },
+      ],
+      note: 'Timelines are typical estimates and vary depending on page count, custom features, and how quickly content and feedback are ready.',
+    },
+    ourWork: {
+      heading: 'Recent web projects & concepts',
+      intro:
+        'Real websites and concept demonstrations showing how we organise messaging, product discovery, and enquiries.',
+      items: [
+        {
+          source: 'project',
+          slug: 'bexley-lifescience',
+          label: 'Client Project',
+          highlights: ['Business Website', 'Product Catalog', 'WhatsApp Enquiries'],
+        },
+        {
+          source: 'project',
+          slug: 'hutomate',
+          label: 'Independent Brand & Digital Experience',
+          highlights: ['Multi-Page Site', 'Brand Direction', 'Interactive Flows'],
+        },
+        {
+          source: 'project',
+          slug: 'd-wings',
+          label: 'Concept Project',
+          highlights: ['Online Storefront Concept', 'Editorial Layout', 'Visual Framing'],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'What does a web development project include?',
+        answer:
+          'A typical project covers planning your page structure, visual design, building responsive pages for mobile and desktop, setting up contact forms and basic search setup, testing before launch, and handing over the live website with full ownership.',
+      },
+      {
+        question: 'How much does a website cost?',
+        answer:
+          'Cost depends on the number of pages, design needs, whether you need online selling or content editing tools, and any extra integrations. After a short discovery call, we share a clear fixed quote before any work begins.',
+      },
+      {
+        question: 'How long does a website project take?',
+        answer:
+          'A focused business website or landing page usually takes around 2 to 4 weeks from kickoff to launch. Larger multi-page sites or online stores can take longer depending on features and when copy and images are ready.',
+      },
+      {
+        question: 'Can I request changes during development?',
+        answer:
+          'Yes. You review the structure, design, and working website at each stage, with room for feedback and revisions before launch. If a new feature falls outside the agreed scope, we explain the impact clearly before adding it.',
+      },
+      {
+        question: 'Do you provide support after launch?',
+        answer:
+          'Yes. We stay available after launch to help with any immediate tweaks, and we can also support ongoing content updates, new pages, or improvements whenever your business needs them.',
+      },
+      {
+        question: 'What do you need from me to get started?',
+        answer:
+          'Just a brief idea of your business, the services or products you want to highlight, your goals for the site, and any existing branding, photos, or copy you already have. We can help organize and refine the rest together.',
+      },
+    ],
+    cta: {
+      headline: 'Ready to build a website that works for your business?',
+      description:
+        'Tell us about what you need to launch or improve. We will reply with practical next steps, a realistic timeline, and a clear estimate.',
+      primaryLabel: 'Discuss Your Website',
     },
   },
 
   'application-development': {
     pillarSlug: 'build',
     pillarLabel: 'Build',
-    heroVisualVariant: 'app-frames',
-    hero: {
-      headlineLines: ['Web and mobile apps', 'shaped around how', 'people work'],
+    seo: {
+      title: 'Application Development — Web & Mobile Apps | SCALAROW',
       description:
-        'We design and build iOS, Android, and browser applications with intuitive interfaces, dependable APIs, and clear user permissions.',
+        'Customer portals, web platforms, and mobile apps designed around real everyday tasks for your customers and team.',
     },
-    whatWeBuild: {
-      eyebrow: '01 / WHAT WE BUILD',
-      heading: 'Applications built for daily real-world use',
+    hero: {
+      headline: 'Applications built around how your customers and teams actually work.',
       description:
-        'From customer portals and SaaS products to mobile apps, we unify product design, frontend engineering, and backend data architecture.',
+        'Whether you need a customer portal, a web platform, or a mobile app, we design around the way you deliver your services. The result is an intuitive product that makes everyday tasks easier for people to access, complete, and manage.',
+    },
+    whatWeOffer: {
+      introduction:
+        'Different teams and customers need different tools. We design and build web and mobile applications suited to how people actually use them day to day.',
       items: [
         {
-          id: 'ios-applications',
-          number: '01',
-          title: 'iOS Applications',
+          id: 'customer-portals',
+          title: 'Customer & Client Portals',
           description:
-            'Smooth iPhone and iPad experiences tuned for native gestures, device ergonomics, and reliable App Store releases.',
-          visualKey: 'app-ios',
-          tone: 'teal',
+            'Dedicated spaces where clients can log in, check order or project status, share files, and manage their requests without waiting on emails.',
         },
         {
-          id: 'android-applications',
-          number: '02',
-          title: 'Android Applications',
+          id: 'web-applications',
+          title: 'Web Applications',
           description:
-            'Responsive Android apps tested across device profiles and screen densities for dependable field and customer use.',
-          visualKey: 'app-android',
-          tone: 'orange',
+            'Browser-based platforms for bookings, team coordination, memberships, or service delivery that work smoothly from any computer or phone.',
         },
         {
-          id: 'cross-platform-apps',
-          number: '03',
-          title: 'Cross-Platform Apps',
+          id: 'mobile-apps',
+          title: 'Mobile Apps (iOS & Android)',
           description:
-            'Shared React Native codebases shipping unified features to iOS and Android without maintaining duplicate logic.',
-          visualKey: 'app-cross',
-          tone: 'dark',
+            'Purpose-built phone and tablet apps for customers or field teams who need quick access and reliable everyday actions on the move.',
         },
         {
-          id: 'ui-ux-design',
-          number: '04',
-          title: 'Product UI/UX',
+          id: 'mvp-builds',
+          title: 'New Product & MVP Builds',
           description:
-            'Clear user flows, interactive prototypes, and state-complete interfaces covering loading, empty, and error paths.',
-          visualKey: 'app-uiux',
-          tone: 'teal',
+            'Turning a validated business or startup idea into a focused first version so you can test with real users before expanding further.',
         },
         {
-          id: 'api-integration',
-          number: '05',
-          title: 'API Integration',
+          id: 'booking-ordering-apps',
+          title: 'Booking & Service Apps',
           description:
-            'Typed REST and GraphQL layers connecting authentication, payments, notifications, and live operational records.',
-          visualKey: 'app-api',
-          tone: 'orange',
+            'Interactive scheduling, request submission, and tracking apps that simplify repeat customer interactions.',
         },
         {
-          id: 'app-maintenance',
-          number: '06',
-          title: 'App Maintenance',
+          id: 'app-improvements',
+          title: 'App Redesigns & Ongoing Care',
           description:
-            'OS compatibility updates, stability monitoring, automated flow testing, and disciplined post-launch iteration.',
-          visualKey: 'app-care',
-          tone: 'dark',
+            'Improving usability in existing apps, keeping them up to date with new phone releases, and adding features as needs grow.',
         },
       ],
     },
-    problemStory: {
-      eyebrow: '02 / WHERE APPS LOSE USERS',
-      openingStatement:
-        'Customers and staff only stick with an app or portal when it makes their day noticeably easier.',
-      closingEyebrow: 'THE SCALAROW STANDARD',
-      closingStatement:
-        'Clean interfaces, dependable saving, and consistent behaviour across web and phone keep people moving confidently.',
-      closingSubtext:
-        'Built around real daily tasks so customers self-serve easily and teams spend less time troubleshooting.',
-      visualType: 'app',
-      problems: [
+    whatYouGet: {
+      heading: 'What you get',
+      intro:
+        'Everything needed to move from an idea or frustrating workflow to a reliable application people genuinely find easy to use.',
+      items: [
         {
-          id: 'clunky-portals',
-          number: '01',
-          tag: 'PORTAL FRUSTRATION',
-          statement: 'Customers abandon portals when simple actions take too many steps.',
-          highlight: 'take too many steps',
-          impact:
-            'If checking an order, downloading an invoice, or updating details feels confusing, clients go straight back to phoning and emailing your staff.',
-          visualCaption: 'Deep nested menus pushing self-service users back to phone support',
+          title: 'A product shaped around real daily tasks',
+          description:
+            'Screens and journeys planned around the fewest clear steps so customers and staff spend less time figuring things out.',
         },
         {
-          id: 'mobile-usability',
-          number: '02',
-          tag: 'MOBILE USABILITY',
-          statement: 'Apps squeezed from desktop screens are awkward to tap on the move.',
-          highlight: 'awkward to tap on the move',
-          impact:
-            'Tiny controls, sideways-scrolling tables, and hidden buttons frustrate customers and field workers trying to finish tasks on a phone.',
-          visualCaption: 'Desktop table layout overflowing inside a handheld phone screen',
+          title: 'Consistent experience across devices',
+          description:
+            'Whether someone opens the app on a phone or a desktop browser, information stays aligned and straightforward to read.',
         },
         {
-          id: 'lost-progress',
-          number: '03',
-          tag: 'WEAK SIGNAL',
-          statement: 'Losing entered details on patchy signal breaks user trust.',
-          highlight: 'breaks user trust',
-          impact:
-            'When a form freezes or wipes progress during a brief signal drop, people stop relying on the app for important daily updates.',
-          visualCaption: 'Connection warning wiping unsaved checklist progress mid-entry',
+          title: 'Secure sign-in and user access',
+          description:
+            'Practical account access controls so customers, staff, and managers only see the information meant for them.',
         },
         {
-          id: 'mismatched-devices',
-          number: '04',
-          tag: 'OUT OF SYNC',
-          statement: 'When phone and web apps disagree, nobody trusts the numbers.',
-          highlight: 'nobody trusts the numbers',
-          impact:
-            'Seeing one status on mobile and another in the office portal forces customers and staff to double-check everything manually.',
-          visualCaption: 'Web portal and mobile app displaying conflicting account statuses',
+          title: 'Reliable saving and clear feedback',
+          description:
+            'Clear loading, confirmation, and error messages so users know their actions went through without losing entered details.',
+        },
+        {
+          title: 'Tested core journeys before launch',
+          description:
+            'We walk through key customer and staff actions across real devices and screen sizes before releasing to users.',
+        },
+        {
+          title: 'Rollout support and clear ownership',
+          description:
+            'We help deploy your application, guide your team through using it, and hand over full ownership of the finished product.',
         },
       ],
+    },
+    deliveryProcess: {
+      heading: 'How we deliver',
+      intro:
+        'Building an application works best in visible stages, so you can click through designs and working builds early.',
+      steps: [
+        {
+          step: '01',
+          timeline: '3–5 days',
+          title: 'Scoping & Planning',
+          description:
+            'We map user roles, must-have features for the first release, and any connected services or tools required.',
+        },
+        {
+          step: '02',
+          timeline: '1–2 weeks',
+          title: 'Screen & Flow Design',
+          description:
+            'We design the key screens and clickable flows so you can experience the journey before full build begins.',
+        },
+        {
+          step: '03',
+          timeline: '3–6 weeks',
+          title: 'App Development',
+          description:
+            'We build the app in regular milestones, sharing working progress so you can test real flows as they come together.',
+        },
+        {
+          step: '04',
+          timeline: '1 week',
+          title: 'Testing & Refinement',
+          description:
+            'We test everyday scenarios, permissions, and device layouts, fixing issues and tightening rough edges before launch.',
+        },
+        {
+          step: '05',
+          timeline: '3–5 days',
+          title: 'Launch & Handover',
+          description:
+            'We release the app for your users, check stability during initial rollout, and provide clear handover guidance.',
+        },
+      ],
+      note: 'Timelines depend on the number of user roles, screens, mobile platforms, and third-party services involved. Larger apps are planned in clear phases.',
+    },
+    ourWork: {
+      heading: 'Relevant application concept',
+      intro:
+        'We do not yet list a published client app here, so we are sharing an honestly labelled concept demonstration built to show our approach to practical web and mobile workflows.',
+      items: [
+        {
+          source: 'concept',
+          slug: 'fieldpulse-operations-app',
+          title: 'FieldPulse — Field Inspection & Dispatch App',
+          label: 'Concept Project',
+          summary:
+            'A concept mobile and web application showing how field teams can complete checklists on low signal and keep office dispatch automatically updated.',
+          highlights: ['Mobile App Concept', 'Web Dispatch View', 'Offline Saving'],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'What does application development include?',
+        answer:
+          'It covers planning the user journeys and first-release scope, designing the interface, building the web or mobile app, setting up user accounts and data storage, testing key flows, and supporting launch with full ownership handover.',
+      },
+      {
+        question: 'How much does an application cost?',
+        answer:
+          'Application costs vary widely based on whether you need a web portal, mobile apps for one or both platforms, user roles, payments, or external connections. After scoping your core features, we provide a clear estimate before work starts.',
+      },
+      {
+        question: 'How long does an application project take?',
+        answer:
+          'A focused customer portal or first-version web app often takes 5 to 8 weeks. More complex web and mobile applications typically take longer and are delivered in planned milestones so you see working progress throughout.',
+      },
+      {
+        question: 'Can I request changes during development?',
+        answer:
+          'Yes. Because we share working progress at milestones, you can test flows and suggest refinements along the way. If a request changes the core scope, we talk through time and cost clearly before proceeding.',
+      },
+      {
+        question: 'Do you provide support after delivery?',
+        answer:
+          'Yes. We support you through initial user rollout and offer ongoing care for bug fixes, platform updates, and new features as your users give feedback.',
+      },
+      {
+        question: 'What do you need from me to get started?',
+        answer:
+          'An outline of the problem the app should solve, who will use it, and the key actions they need to complete. Sketches or notes are helpful, though we can shape the flow together from a short conversation.',
+      },
+    ],
+    cta: {
+      headline: 'Planning an app or portal for your customers or team?',
+      description:
+        'Share what you want people to be able to do. We will help you narrow the right first release and outline realistic timelines.',
+      primaryLabel: 'Discuss Your App Idea',
     },
   },
 
   'software-development': {
     pillarSlug: 'build',
     pillarLabel: 'Build',
-    heroVisualVariant: 'software-lattice',
-    hero: {
-      headlineLines: ['Custom software for', 'operations standard', 'tools cannot fit'],
+    seo: {
+      title: 'Software Development — Custom Business Systems | SCALAROW',
       description:
-        'We engineer bespoke internal platforms, management systems, and API integrations shaped around your exact business rules and data.',
+        'Custom internal tools, management platforms, and connected business systems tailored around how your team operates.',
     },
-    whatWeBuild: {
-      eyebrow: '01 / WHAT WE BUILD',
-      heading: 'Dependable systems tailored to your operations',
+    hero: {
+      headline: 'Custom software shaped around the way your business operates.',
       description:
-        'When off-the-shelf SaaS forces manual workarounds, we build unified software structured around how your teams actually operate.',
+        'When standard tools force your team into awkward workarounds, we build software around your specific workflows, rules, and reporting needs. Having the right system in place helps you coordinate work clearly and manage day-to-day operations more effectively.',
+    },
+    whatWeOffer: {
+      introduction:
+        'When off-the-shelf software stops fitting your business, tailored systems give your team one dependable place to manage daily operations.',
       items: [
         {
-          id: 'custom-software',
-          number: '01',
-          title: 'Custom Software',
-          description:
-            'Bespoke platforms and backend engines encoding your exact pricing logic, approvals, and operational workflows.',
-          visualKey: 'sw-custom',
-          tone: 'teal',
-        },
-        {
           id: 'management-systems',
-          number: '02',
           title: 'Business Management Systems',
           description:
-            'Centralised tools coordinating scheduling, stock, job tracking, and multi-department operations under one roof.',
-          visualKey: 'sw-bms',
-          tone: 'orange',
+            'Central platforms that coordinate scheduling, job tracking, stock, approvals, and team handoffs under one roof.',
         },
         {
-          id: 'crm-platforms',
-          number: '03',
-          title: 'CRM Platforms',
+          id: 'custom-crm',
+          title: 'Custom CRM & Sales Tools',
           description:
-            'Tailored client, account, and pipeline platforms built around your actual sales and delivery lifecycle.',
-          visualKey: 'sw-crm',
-          tone: 'dark',
+            'Client, enquiry, and quote management systems designed around your actual sales steps and follow-up process.',
         },
         {
-          id: 'dashboards',
-          number: '04',
-          title: 'Operational Dashboards',
+          id: 'internal-dashboards',
+          title: 'Operations Dashboards',
           description:
-            'Real-time visibility across queues, bottlenecks, and departmental status without manual CSV exports.',
-          visualKey: 'sw-dash',
-          tone: 'teal',
+            'Clear live overviews showing active work, pending approvals, and department progress without manual spreadsheet reporting.',
         },
         {
-          id: 'database-solutions',
-          number: '05',
-          title: 'Database Solutions',
+          id: 'spreadsheet-replacement',
+          title: 'Spreadsheet-to-System Upgrades',
           description:
-            'Clean relational schemas, structured migrations from legacy files, indexing, and automated backup strategies.',
-          visualKey: 'sw-db',
-          tone: 'orange',
+            'Moving fragile shared spreadsheets into a structured, reliable business tool with proper access and cleaner records.',
         },
         {
-          id: 'system-integration',
-          number: '06',
-          title: 'System Integration',
+          id: 'billing-and-records',
+          title: 'Record & Workflow Platforms',
           description:
-            'Resilient API and webhook bridges linking ERP, billing, logistics, and cloud software cleanly.',
-          visualKey: 'sw-integration',
-          tone: 'dark',
+            'Organised systems for storing client files, tracking service history, preparing quotes, and keeping accurate records.',
+        },
+        {
+          id: 'tool-connections',
+          title: 'System Integrations',
+          description:
+            'Connecting existing accounting, inventory, messaging, or customer tools so information stays aligned instead of re-typed.',
         },
       ],
     },
-    problemStory: {
-      eyebrow: '02 / WHERE SYSTEMS HOLD TEAMS BACK',
-      openingStatement:
-        'Growing businesses rarely run short on effort—they get slowed down by scattered files and rigid tools.',
-      closingEyebrow: 'THE SCALAROW STANDARD',
-      closingStatement:
-        'Custom software brings quoting, scheduling, approvals, and records into one dependable system built for your team.',
-      closingSubtext:
-        'Clear permissions, accurate numbers across departments, and zero spreadsheet guesswork.',
-      visualType: 'software',
-      problems: [
+    whatYouGet: {
+      heading: 'What you get',
+      intro:
+        'Practical outcomes designed to replace scattered files and give your team clearer control over everyday operations.',
+      items: [
         {
-          id: 'spreadsheet-mistakes',
-          number: '01',
-          tag: 'SPREADSHEET RISK',
-          statement: 'Running core operations on shared spreadsheets invites costly mistakes.',
-          highlight: 'invites costly mistakes',
-          impact:
-            'One accidental edit, conflicting file copy, or broken formula can throw off quoting, stock, or delivery schedules without anyone noticing.',
-          visualCaption: 'Conflicting spreadsheet copies with broken formulas and manual edits',
+          title: 'A system built around your exact process',
+          description:
+            'Screens, steps, and rules reflect how your team genuinely works—without forcing people through menus you never need.',
         },
         {
-          id: 'rigid-software',
-          number: '02',
-          tag: 'GENERIC BLOAT',
-          statement: 'Off-the-shelf software makes teams work around screens they never use.',
-          highlight: 'work around screens',
-          impact:
-            'Paying for oversized suites while staff still manage special pricing or approvals in side notes wastes both budget and time.',
-          visualCaption: 'Cluttered generic software burying the core daily workflow',
+          title: 'One reliable place for business records',
+          description:
+            'Sales, operations, and management work from the same up-to-date information instead of competing spreadsheet copies.',
         },
         {
-          id: 'disconnected-tools',
-          number: '03',
-          tag: 'DISCONNECTED TEAMS',
-          statement: 'Separate department tools leave teams re-typing the same records.',
-          highlight: 're-typing the same records',
-          impact:
-            'When sales, operations, and accounts cannot see the same live information, hours disappear into exporting files and chasing figures.',
-          visualCaption: 'Sales, jobs, and billing screens showing mismatched numbers',
+          title: 'Appropriate access for each role',
+          description:
+            'Staff, managers, and administrators get the right views and controls for their responsibilities, with clear activity history.',
         },
         {
-          id: 'missing-visibility',
-          number: '04',
-          tag: 'CLEAR OVERSIGHT',
-          statement: 'Without one live overview, problems only surface after delays happen.',
-          highlight: 'surface after delays happen',
-          impact:
-            'When approvals and job statuses sit buried in email threads and folders, getting a straight answer requires chasing three people.',
-          visualCaption: 'Approval status stuck across scattered email threads',
+          title: 'Cleaner reporting and visibility',
+          description:
+            'See open tasks, delays, and key totals quickly without waiting for someone to combine exported files.',
+        },
+        {
+          title: 'Tested with real business scenarios',
+          description:
+            'We verify everyday workflows, edge cases, and imported records carefully before your team switches over.',
+        },
+        {
+          title: 'Team training and clear handover',
+          description:
+            'Practical walkthroughs, documentation, and rollout support so your staff feel comfortable using the new system from day one.',
         },
       ],
+    },
+    deliveryProcess: {
+      heading: 'How we deliver',
+      intro:
+        'Custom software is rolled out carefully in clear stages so daily operations stay steady while your new system comes together.',
+      steps: [
+        {
+          step: '01',
+          timeline: '3–5 days',
+          title: 'Workflow Review',
+          description:
+            'We walk through your current tools, spreadsheets, rules, and bottlenecks so nothing important gets overlooked.',
+        },
+        {
+          step: '02',
+          timeline: '1–2 weeks',
+          title: 'System Planning & Design',
+          description:
+            'We agree on the screens, user roles, records, and connections needed before development begins.',
+        },
+        {
+          step: '03',
+          timeline: '4–8 weeks',
+          title: 'Software Build',
+          description:
+            'We build the system in clear stages, sharing progress regularly so your team can review and test real workflows.',
+        },
+        {
+          step: '04',
+          timeline: '1–2 weeks',
+          title: 'Testing & Data Checks',
+          description:
+            'We test day-to-day scenarios, check migrated records for accuracy, and fix edge cases before switching over.',
+        },
+        {
+          step: '05',
+          timeline: '1 week',
+          title: 'Rollout & Handover',
+          description:
+            'We launch in a calm, planned handover, train your team, and stay close to resolve any early questions.',
+        },
+      ],
+      note: 'Estimated timelines depend on system complexity, data migration needs, and connected tools. We often recommend replacing the biggest bottleneck first.',
+    },
+    ourWork: {
+      heading: 'Relevant software concepts',
+      intro:
+        'These honestly labelled concept demonstrations illustrate how we structure custom operations platforms and connected internal pipelines.',
+      items: [
+        {
+          source: 'concept',
+          slug: 'fieldpulse-operations-app',
+          title: 'FieldPulse — Operations & Dispatch Platform',
+          label: 'Concept Project',
+          summary:
+            'A concept platform coordinating field job checklists, scheduling, and central office reporting inside one connected system.',
+          highlights: ['Operations Platform', 'Scheduling & Tracking', 'Central Records'],
+        },
+        {
+          source: 'concept',
+          slug: 'ledgerflow-ops-automation',
+          title: 'LedgerFlow — Client Intake & Billing Pipeline',
+          label: 'Concept Project',
+          summary:
+            'A concept system connecting client approvals, project setup, and invoice drafting so teams stop copying records across tools.',
+          highlights: ['Tool Connections', 'Onboarding Workflow', 'Billing Coordination'],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'What does custom software development include?',
+        answer:
+          'It includes reviewing your current process, planning the screens and user roles, building the software and any required tool connections, checking data migration if needed, testing real workflows, and training your team during handover.',
+      },
+      {
+        question: 'How much does custom software cost?',
+        answer:
+          'Because custom software varies from focused internal tools to multi-department platforms, pricing depends on scope and integrations. After reviewing your workflow, we outline phased options with transparent pricing.',
+      },
+      {
+        question: 'How long does a software project take?',
+        answer:
+          'Focused internal tools often take 6 to 10 weeks, while larger multi-role platforms take longer. Starting with a clear first phase helps you get practical value sooner without disrupting everything at once.',
+      },
+      {
+        question: 'Can I request changes during development?',
+        answer:
+          'Yes. Regular check-ins let you review working screens and refine details as your team tests them. Larger scope additions are discussed clearly upfront so timelines and budgets stay predictable.',
+      },
+      {
+        question: 'Do you provide support after delivery?',
+        answer:
+          'Yes. We support your team through rollout and remain available for fixes, improvements, and future phases as your business grows or processes change.',
+      },
+      {
+        question: 'What do you need from me to get started?',
+        answer:
+          'A walkthrough of how your team handles the process today—including any spreadsheets, tools, or examples you rely on—and a clear sense of what currently takes the most time or causes mistakes.',
+      },
+    ],
+    cta: {
+      headline: 'Outgrowing spreadsheets and rigid software?',
+      description:
+        'Tell us which part of your operations feels hardest to manage. We will help map a practical first step tailored to your team.',
+      primaryLabel: 'Discuss Your System',
     },
   },
 
   'business-automation': {
     pillarSlug: 'automate',
     pillarLabel: 'Automate',
-    heroVisualVariant: 'automation-relay',
-    hero: {
-      headlineLines: ['Connected workflows', 'that run operations', 'without manual work'],
+    seo: {
+      title: 'Business Automation — Streamline Repetitive Work | SCALAROW',
       description:
-        'We connect your CRM, inbox, forms, and billing tools into reliable automated pipelines with retry guardrails and full visibility.',
+        'Connect your enquiry forms, CRM, emails, and billing into dependable workflows that reduce manual admin and missed follow-ups.',
     },
-    whatWeBuild: {
-      eyebrow: '01 / WHAT WE BUILD',
-      heading: 'Practical automation built not to break quietly',
+    hero: {
+      headline: 'Connected processes that take repetitive admin off your team’s plate.',
       description:
-        'We pair workflow platforms like n8n or Make with custom TypeScript and Python middleware wherever reliability and control demand it.',
+        'We map out your everyday tasks and connect the tools your business already relies on, from enquiries and CRM updates to billing and follow-ups. Automating routine handoffs reduces manual work, keeps details consistent, and makes operations easier to oversee.',
+    },
+    whatWeOffer: {
+      introduction:
+        'We focus on practical, dependable workflows that connect the software your business already uses every day.',
       items: [
         {
-          id: 'workflow-automation',
-          number: '01',
-          title: 'Workflow Automation',
+          id: 'lead-enquiry-routing',
+          title: 'Enquiry & Lead Routing',
           description:
-            'Multi-step background pipelines linking web forms, Slack or Teams, internal trackers, and cloud storage cleanly.',
-          visualKey: 'auto-workflow',
-          tone: 'teal',
+            'Automatically logging new enquiries from forms or email, sending quick acknowledgements, and assigning them to the right person.',
         },
         {
-          id: 'crm-automation',
-          number: '02',
-          title: 'CRM Automation',
+          id: 'crm-sales-updates',
+          title: 'CRM & Pipeline Automation',
           description:
-            'Automated deal creation, stage transitions, task assignment, and lifecycle updates without manual CRM upkeep.',
-          visualKey: 'auto-crm',
-          tone: 'orange',
+            'Keeping customer records, deal stages, and follow-up reminders updated without staff copying notes by hand.',
         },
         {
-          id: 'lead-management',
-          number: '03',
-          title: 'Lead Management',
+          id: 'client-onboarding',
+          title: 'Client Onboarding Workflows',
           description:
-            'Instant enquiry validation, enrichment, deduplication, and service-based routing to the right team member.',
-          visualKey: 'auto-leads',
-          tone: 'dark',
+            'Setting up welcome messages, shared folders, checklists, and team notifications automatically when a new client says yes.',
         },
         {
-          id: 'email-automation',
-          number: '04',
-          title: 'Email Automation',
+          id: 'email-followups',
+          title: 'Follow-Up & Notification Flows',
           description:
-            'Event-driven client onboarding messages, internal status digests, and structured operational notifications.',
-          visualKey: 'auto-email',
-          tone: 'teal',
+            'Timely reminders, internal status digests, and routine client emails triggered directly by real actions in your workflow.',
         },
         {
-          id: 'data-synchronisation',
-          number: '05',
-          title: 'Data Synchronisation',
+          id: 'billing-admin',
+          title: 'Quote & Billing Admin',
           description:
-            'Reliable one-way and two-way syncing between CRM, billing, accounting, and project delivery workspaces.',
-          visualKey: 'auto-sync',
-          tone: 'orange',
+            'Passing approved job details straight into draft invoices or payment reminders to cut down on repetitive accounting admin.',
         },
         {
-          id: 'process-automation',
-          number: '06',
-          title: 'Process Automation',
+          id: 'tool-syncing',
+          title: 'Keeping Business Tools in Sync',
           description:
-            'Automated proposal-to-invoice drafting, folder provisioning, and approval handoffs across finance and ops.',
-          visualKey: 'auto-process',
-          tone: 'dark',
+            'Linking spreadsheets, CRMs, chat tools, and trackers so details entered once appear accurately everywhere they are needed.',
         },
       ],
     },
-    problemStory: {
-      eyebrow: '02 / WHERE TIME QUIETLY DISAPPEARS',
-      openingStatement:
-        'Repetitive manual admin rarely feels like an emergency—yet it drains the best hours of every week.',
-      closingEyebrow: 'THE SCALAROW STANDARD',
-      closingStatement:
-        'Reliable automation keeps your tools updated automatically and alerts your team right away if anything needs attention.',
-      closingSubtext:
-        'Faster replies, consistent client onboarding, and hours freed for meaningful work.',
-      visualType: 'automation',
-      problems: [
+    whatYouGet: {
+      heading: 'What you get',
+      intro:
+        'Automations built to run reliably in the background—and keep your team informed instead of leaving surprises.',
+      items: [
         {
-          id: 'manual-copying',
-          number: '01',
-          tag: 'REPETITIVE ADMIN',
-          statement: 'Your staff waste hours copying identical details across four apps.',
-          highlight: 'copying identical details',
-          impact:
-            'Typing new enquiries by hand from email into spreadsheets, CRM, and billing slows turnaround and introduces easy-to-miss typos.',
-          visualCaption: 'Customer details manually copied across inbox, sheet, CRM, and invoice',
+          title: 'Less manual copying across tools',
+          description:
+            'Routine data moves between your existing apps automatically, freeing staff to focus on customers and higher-value work.',
         },
         {
-          id: 'missed-followups',
-          number: '02',
-          tag: 'LEAD FOLLOW-UP',
-          statement: 'Fresh enquiries cool down when nobody picks them up in time.',
-          highlight: 'nobody picks them up',
-          impact:
-            'Without instant routing and follow-up reminders, good prospects wait unread in a shared inbox while competitors respond first.',
-          visualCaption: 'Shared inbox showing unassigned customer enquiries sitting unread',
+          title: 'Faster, more consistent responses',
+          description:
+            'Enquiries and onboarding steps trigger promptly every time instead of waiting unnoticed in a shared inbox.',
         },
         {
-          id: 'uneven-onboarding',
-          number: '03',
-          tag: 'CLIENT ONBOARDING',
-          statement: 'Important client steps get missed when handoffs rely on memory.',
-          highlight: 'rely on memory',
-          impact:
-            'Forgetting a welcome email, project folder, or deposit invoice leaves new customers waiting right after they agree to work with you.',
-          visualCaption: 'Post-sale onboarding checklist showing missed welcome and billing steps',
+          title: 'Cleaner, more accurate records',
+          description:
+            'Fewer typos, duplicate entries, and mismatched customer details across your sales, operations, and billing tools.',
         },
         {
-          id: 'silent-breaks',
-          number: '04',
-          tag: 'SILENT FAILURES',
-          statement: 'Patchwork automations fail quietly without warning your team.',
-          highlight: 'fail quietly',
-          impact:
-            'A minor hiccup between two connected apps can drop incoming leads or orders for days before anyone realises something broke.',
-          visualCaption: 'Failed background sync dropping customer orders with zero alert',
+          title: 'Built-in checks and failure alerts',
+          description:
+            'If a connected tool has an issue or unexpected input arrives, your team is alerted promptly rather than losing requests silently.',
+        },
+        {
+          title: 'Thorough testing on real examples',
+          description:
+            'We test workflows with everyday cases and awkward exceptions before turning them on for live customer data.',
+        },
+        {
+          title: 'Simple guide and clear handover',
+          description:
+            'You receive a clear plain-language map of what runs automatically, what triggers each step, and how to manage it.',
         },
       ],
+    },
+    deliveryProcess: {
+      heading: 'How we deliver',
+      intro:
+        'Most business automations can be planned, built, and safely tested without disrupting how your team currently works.',
+      steps: [
+        {
+          step: '01',
+          timeline: '1–2 days',
+          title: 'Process Mapping',
+          description:
+            'We walk through the exact repetitive tasks your team does today and spot where time or details get lost.',
+        },
+        {
+          step: '02',
+          timeline: '2–3 days',
+          title: 'Workflow Planning',
+          description:
+            'We simplify messy steps, agree on the rules, and outline which tools will connect and what happens on exceptions.',
+        },
+        {
+          step: '03',
+          timeline: '1–2 weeks',
+          title: 'Setup & Connections',
+          description:
+            'We connect your tools, build the automated steps, and add safeguards and clear alerts for unexpected issues.',
+        },
+        {
+          step: '04',
+          timeline: '2–4 days',
+          title: 'Testing & Edge Cases',
+          description:
+            'We test with sample and real-world scenarios—including missing fields or failed steps—to verify dependable behaviour.',
+        },
+        {
+          step: '05',
+          timeline: '1–2 days',
+          title: 'Go-Live & Handover',
+          description:
+            'We switch the workflows on smoothly, monitor initial runs, and hand over a clear guide for your team.',
+        },
+      ],
+      note: 'Timelines are typical estimates based on the number of tools connected and workflow complexity. We always prioritise the biggest time-saver first.',
+    },
+    ourWork: {
+      heading: 'Related automation work & concepts',
+      intro:
+        'An existing digital experience focused on automation workflows alongside an honestly labelled operational pipeline concept.',
+      items: [
+        {
+          source: 'project',
+          slug: 'hutomate',
+          label: 'Independent Brand & Digital Experience',
+          summary:
+            'An independent digital experience presenting practical workflow automation, lead capture, and multi-tool coordination across business sectors.',
+          highlights: ['Workflow Framing', 'Lead to Execution', 'Process Clarity'],
+        },
+        {
+          source: 'concept',
+          slug: 'ledgerflow-ops-automation',
+          title: 'LedgerFlow — Automated Intake & Billing Pipeline',
+          label: 'Concept Project',
+          summary:
+            'A concept workflow linking enquiry approval, workspace setup, team alerts, and draft invoicing with clear error monitoring.',
+          highlights: ['Client Onboarding', 'Billing Handoff', 'Failure Alerts'],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'What does business automation include?',
+        answer:
+          'It includes mapping your repetitive manual steps, simplifying the process, connecting the tools you already use, building safeguards and alerts, testing with real examples, and handing over a clear guide explaining how everything runs.',
+      },
+      {
+        question: 'How much does business automation cost?',
+        answer:
+          'Cost depends on how many workflows you want automated, the tools involved, and how complex the rules are. After a brief review of your current steps, we give you a clear quote focused on the highest-impact workflows first.',
+      },
+      {
+        question: 'How long does an automation project take?',
+        answer:
+          'Focused automations such as lead routing or onboarding setup typically take 1 to 3 weeks from review to go-live. Multi-department workflows involving several tools take longer and are launched step by step.',
+      },
+      {
+        question: 'Can I request changes during development?',
+        answer:
+          'Yes. We review the mapped workflow together before building and adjust rules, messages, or routing as you test the working steps before go-live.',
+      },
+      {
+        question: 'Do you provide support after delivery?',
+        answer:
+          'Yes. We check early live runs with you and can help update or expand your workflows whenever your tools, pricing, or team processes change.',
+      },
+      {
+        question: 'What do you need from me to get started?',
+        answer:
+          'A list of the tools you currently use and a quick walkthrough of the repetitive task that slows your team down most. You do not need technical documentation to begin.',
+      },
+    ],
+    cta: {
+      headline: 'Ready to stop copying the same details by hand?',
+      description:
+        'Show us one workflow that drains your week. We will outline how it can run smoothly in the background and what it takes to set up.',
+      primaryLabel: 'Discuss Your Workflow',
     },
   },
 
   'ai-solutions': {
     pillarSlug: 'automate',
     pillarLabel: 'Automate',
-    heroVisualVariant: 'ai-prism',
-    hero: {
-      headlineLines: ['Practical AI systems', 'grounded in your', 'verified business data'],
+    seo: {
+      title: 'AI Solutions — Practical AI for Everyday Business | SCALAROW',
       description:
-        'We build focused AI agents, voice assistants, and document pipelines with strict schema guardrails, citations, and human review.',
+        'Practical AI assistants, enquiry sorting, and document tools grounded in your real business information with human oversight.',
     },
-    whatWeBuild: {
-      eyebrow: '01 / WHAT WE BUILD',
-      heading: 'Focused AI built with real operational guardrails',
+    hero: {
+      headline: 'Practical AI built to solve real problems across your business.',
       description:
-        'Never novelty wrappers—we build practical AI tools anchored in your documents, structured validation, and access controls.',
+        'Instead of adding AI for show, we focus on areas where it makes a measurable difference to your team and customers. From answering routine enquiries and sorting incoming requests to surfacing information from your own records, our tools help you work faster with confidence.',
+    },
+    whatWeOffer: {
+      introduction:
+        'We focus on sensible, bounded uses of AI that save time on repetitive reading, searching, and routine replies—always tailored to your business.',
       items: [
         {
-          id: 'ai-agents',
-          number: '01',
-          title: 'AI Agents',
+          id: 'internal-knowledge-assistant',
+          title: 'Internal Knowledge Assistants',
           description:
-            'Bounded workflow agents that triage incoming requests, verify context, and execute approved tool actions safely.',
-          visualKey: 'ai-agents',
-          tone: 'teal',
+            'Private search-and-answer tools trained on your guides, policies, and manuals so staff find accurate answers quickly.',
         },
         {
-          id: 'voice-ai',
-          number: '02',
-          title: 'Voice AI',
+          id: 'customer-support-assistants',
+          title: 'Customer Enquiry Assistants',
           description:
-            'Responsive voice workflows handling appointment triage, caller intake qualification, and structured call summaries.',
-          visualKey: 'ai-voice',
-          tone: 'orange',
+            'Guided website or messaging assistants that answer common approved questions and pass complex enquiries smoothly to your team.',
         },
         {
-          id: 'ai-assistants',
-          number: '03',
-          title: 'AI Assistants',
+          id: 'document-reading',
+          title: 'Document Summaries & Extraction',
           description:
-            'Private RAG workspaces enabling staff to query SOPs, vendor policies, and technical manuals with source citations.',
-          visualKey: 'ai-assistants',
-          tone: 'dark',
+            'Tools that pull key details out of incoming PDFs, emails, and forms so staff review clean summaries instead of reading everything line by line.',
         },
         {
-          id: 'intelligent-chatbots',
-          number: '04',
-          title: 'Intelligent Chatbots',
+          id: 'request-sorting',
+          title: 'Enquiry & Request Sorting',
           description:
-            'Grounded customer-facing assistants that answer verified product questions and hand off cleanly to human teams.',
-          visualKey: 'ai-chatbots',
-          tone: 'teal',
+            'Automatically categorising incoming emails or tickets and drafting suggested responses for your team to check and send.',
         },
         {
-          id: 'ai-integration',
-          number: '05',
-          title: 'AI Integration',
+          id: 'voice-intake',
+          title: 'Voice Call Summaries & Intake',
           description:
-            'Document parsing, email classification, and structured JSON extraction embedded directly into your existing stack.',
-          visualKey: 'ai-integration',
-          tone: 'orange',
+            'Practical call triage and structured summary tools that capture caller needs cleanly and log follow-up details.',
         },
         {
-          id: 'custom-ai-solutions',
-          number: '06',
-          title: 'Custom AI Solutions',
+          id: 'custom-ai-tools',
+          title: 'Tailored AI Workflows',
           description:
-            'Tailored retrieval pipelines, evaluation harnesses, cost guardrails, and human-in-the-loop approval interfaces.',
-          visualKey: 'ai-custom',
-          tone: 'dark',
+            'Custom combinations of your documents, rules, and review steps built around a specific operational bottleneck.',
         },
       ],
     },
-    problemStory: {
-      eyebrow: '02 / WHERE TEAMS GET BOGGED DOWN',
-      openingStatement:
-        'Your team should not spend every week repeating basic answers or reading long attachments by hand.',
-      closingEyebrow: 'THE SCALAROW STANDARD',
-      closingStatement:
-        'Practical AI answers strictly from your approved business facts, sorts routine intake cleanly, and leaves your team in charge.',
-      closingSubtext:
-        'Verified source links on every reply, private data handling, and human review where judgement counts.',
-      visualType: 'ai',
-      problems: [
+    whatYouGet: {
+      heading: 'What you get',
+      intro:
+        'Every AI tool is built to be trustworthy, practical, and firmly under your team’s control.',
+      items: [
         {
-          id: 'repetitive-enquiries',
-          number: '01',
-          tag: 'CUSTOMER SUPPORT',
-          statement: 'Routine questions consume hours your team needs for real client care.',
-          highlight: 'consume hours',
-          impact:
-            'Answering the same questions about pricing, hours, or document steps slows down response times for complex enquiries that genuinely need people.',
-          visualCaption: 'Support queue filled with repeated everyday questions burying urgent tickets',
+          title: 'Answers grounded in your approved facts',
+          description:
+            'Tools work strictly from the guides, policies, and records you provide—not guesswork pulled from the open web.',
         },
         {
-          id: 'buried-answers',
-          number: '02',
-          tag: 'COMPANY KNOWLEDGE',
-          statement: 'Staff lose time searching folders, PDFs, and old messages for rules.',
-          highlight: 'searching folders, PDFs',
-          impact:
-            'When guides and pricing rules live across scattered files, team members interrupt colleagues just to confirm simple policy details.',
-          visualCaption: 'Shared folder search turning up conflicting document versions',
+          title: 'Clear source references to double-check',
+          description:
+            'Where answers come from your documents, staff can see which file or section they came from before acting on them.',
         },
         {
-          id: 'document-backlogs',
-          number: '03',
-          tag: 'DOCUMENT INTAKE',
-          statement: 'Pulling details from incoming forms and vendor PDFs creates backlogs.',
-          highlight: 'creates backlogs',
-          impact:
-            'Reading long emails and attachments line by line to type key figures into your system slows quoting and customer onboarding.',
-          visualCaption: 'Incoming PDF quotes waiting for manual line-by-line entry',
+          title: 'Human control where judgement matters',
+          description:
+            'Routine sorting and drafts save time while sensitive replies, approvals, and customer decisions stay with your team.',
         },
         {
-          id: 'unchecked-ai',
-          number: '04',
-          tag: 'ACCURACY & TRUST',
-          statement: 'Generic chatbots make confident guesses outside your real policies.',
-          highlight: 'make confident guesses',
-          impact:
-            'Unchecked AI tools that invent timelines or terms create avoidable risk when placed in front of paying customers.',
-          visualCaption: 'Generic chat response stating an unverified return policy',
+          title: 'Thoughtful data privacy setup',
+          description:
+            'Access controls ensure people only see information meant for their role, using business-grade settings that keep your data private.',
+        },
+        {
+          title: 'Tested on real questions and files',
+          description:
+            'We check accuracy and edge cases against genuine examples from your business before putting anything in front of staff or clients.',
+        },
+        {
+          title: 'Simple guidance and smooth handover',
+          description:
+            'Clear instructions on updating source documents, reviewing results, and knowing when to adjust rules over time.',
         },
       ],
+    },
+    deliveryProcess: {
+      heading: 'How we deliver',
+      intro:
+        'Practical AI succeeds when you start with one clear problem, test against real examples, and roll out carefully.',
+      steps: [
+        {
+          step: '01',
+          timeline: '2–3 days',
+          title: 'Use-Case Review',
+          description:
+            'We look at where your team loses time and confirm honestly where AI helps—and where simpler tools are a better fit.',
+        },
+        {
+          step: '02',
+          timeline: '3–5 days',
+          title: 'Content & Guardrail Setup',
+          description:
+            'We organise the approved documents, access rules, tone, and handoff boundaries the tool must follow.',
+        },
+        {
+          step: '03',
+          timeline: '1–3 weeks',
+          title: 'Assistant & Tool Build',
+          description:
+            'We build the interface, connect your documents or inbox, and set up clear source links and review steps.',
+        },
+        {
+          step: '04',
+          timeline: '3–5 days',
+          title: 'Accuracy & Safety Testing',
+          description:
+            'We test against realistic questions, tricky edge cases, and out-of-scope requests to confirm dependable behaviour.',
+        },
+        {
+          step: '05',
+          timeline: '2–3 days',
+          title: 'Launch & Handover',
+          description:
+            'We roll out carefully with usage limits, show your team how to keep documents current, and stay close for early feedback.',
+        },
+      ],
+      note: 'Estimated timelines depend on the volume and cleanliness of your source documents and how many existing tools the solution connects with.',
+    },
+    ourWork: {
+      heading: 'Related AI work & concepts',
+      intro:
+        'An existing digital experience focused on applied AI systems alongside an honestly labelled internal assistant concept.',
+      items: [
+        {
+          source: 'project',
+          slug: 'hutomate',
+          label: 'Independent Brand & Digital Experience',
+          summary:
+            'An independent brand and digital experience showcasing AI assistants, Voice AI intake, and governed workflow execution.',
+          highlights: ['AI Assistants', 'Voice Intake', 'Human Oversight'],
+        },
+        {
+          source: 'concept',
+          slug: 'documind-knowledge-assistant',
+          title: 'DocuMind — Internal Document & Q&A Assistant',
+          label: 'Concept Project',
+          summary:
+            'A concept workspace letting operations staff ask everyday questions across company guides and vendor documents with page references.',
+          highlights: ['Document Search', 'Source Citations', 'Private Access'],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'What does an AI solutions project include?',
+        answer:
+          'It includes confirming the right use case, organizing your approved documents and safety boundaries, building the assistant or document workflow, testing it on real examples, and handing over clear instructions for managing it.',
+      },
+      {
+        question: 'How much does an AI solution cost?',
+        answer:
+          'Cost depends on the complexity of the task, how many documents or systems are connected, and ongoing usage needs. We start with a focused, practical scope and share a clear quote before building.',
+      },
+      {
+        question: 'How long does an AI project take?',
+        answer:
+          'A focused internal knowledge assistant or document-summary workflow typically takes 2 to 5 weeks from review to launch, depending on document readiness and testing needs.',
+      },
+      {
+        question: 'Can I request changes during development?',
+        answer:
+          'Yes. During testing you can review sample answers, refine tone, tighten what the tool should or should not answer, and adjust handoff steps before your team or customers start using it.',
+      },
+      {
+        question: 'Do you provide support after delivery?',
+        answer:
+          'Yes. We can help review real-world results after launch, update rules as your policies change, and refine responses whenever your team notices gaps.',
+      },
+      {
+        question: 'What do you need from me to get started?',
+        answer:
+          'A clear example of the repetitive question, search, or document task you want to speed up, plus sample files or guides. You do not need a large dataset to begin.',
+      },
+    ],
+    cta: {
+      headline: 'Curious where AI can genuinely help your team?',
+      description:
+        'Share one time-consuming task involving documents, enquiries, or internal answers. We will give you an honest view on whether AI is the right fit.',
+      primaryLabel: 'Discuss an AI Use Case',
     },
   },
 
   'digital-growth': {
     pillarSlug: 'grow',
     pillarLabel: 'Grow',
-    heroVisualVariant: 'growth-axis',
-    hero: {
-      headlineLines: ['Search visibility', 'and site performance', 'built to compound'],
+    seo: {
+      title: 'Digital Growth — Search Visibility & Better Conversions | SCALAROW',
       description:
-        'We resolve technical SEO blockers, speed up slow pages, clean up analytics, and refine user paths so existing traffic turns into pipeline.',
+        'Search readiness, faster page experience, clear tracking, and landing page improvements that help the right customers find and contact you.',
     },
-    whatWeBuild: {
-      eyebrow: '01 / WHAT WE BUILD',
-      heading: 'Engineering-led growth foundations that compound',
+    hero: {
+      headline: 'Help the right customers find your business and take action.',
       description:
-        'Rather than temporary tricks, we fix the technical architecture, page speed, measurement, and conversion clarity underneath your funnel.',
+        'A strong online presence depends on being easy to discover and effortless to use once visitors arrive. By combining clear search foundations, smoother website performance, and practical conversion improvements, we help you attract relevant visitors and turn more visits into enquiries.',
+    },
+    whatWeOffer: {
+      introduction:
+        'We focus on the practical foundations beneath your website that help search engines understand you and help visitors feel ready to get in touch.',
       items: [
         {
-          id: 'technical-seo',
-          number: '01',
-          title: 'Technical SEO',
+          id: 'search-foundations',
+          title: 'Search Visibility Setup',
           description:
-            'Clean crawl architecture, XML sitemaps, canonical tags, redirect hygiene, and structured JSON-LD schema.',
-          visualKey: 'grow-techseo',
-          tone: 'teal',
+            'Fixing page titles, descriptions, headings, and site structure so search engines can clearly match your pages to what customers search for.',
         },
         {
-          id: 'onpage-seo',
-          number: '02',
-          title: 'On-Page SEO',
+          id: 'service-page-structure',
+          title: 'Service & Location Pages',
           description:
-            'Semantic heading structure, clear internal linking, clean metadata, and search-aligned service page architecture.',
-          visualKey: 'grow-onpage',
-          tone: 'orange',
+            'Structuring clear, helpful pages around the specific services and areas you serve so prospective buyers find relevant answers right away.',
         },
         {
-          id: 'search-visibility',
-          number: '03',
-          title: 'Search Visibility',
+          id: 'speed-usability-improvements',
+          title: 'Site Speed & Usability Tuning',
           description:
-            'Dedicated landing architecture built around real commercial buyer intent without duplicate or thin pages.',
-          visualKey: 'grow-visibility',
-          tone: 'dark',
+            'Identifying slow images, cluttered layouts, and awkward mobile moments that cause visitors to leave before reading your offer.',
         },
         {
-          id: 'performance-optimisation-growth',
-          number: '04',
-          title: 'Performance Optimisation',
+          id: 'conversion-improvements',
+          title: 'Landing Page & Enquiry Flow Updates',
           description:
-            'Core Web Vitals engineering across LCP, INP, and CLS—trimming render-blocking scripts, fonts, and heavy media.',
-          visualKey: 'grow-perf',
-          tone: 'teal',
+            'Sharpening headlines, calls to action, and contact forms so interested visitors feel confident taking the next step.',
         },
         {
-          id: 'conversion-optimisation',
-          number: '05',
-          title: 'Conversion Optimisation',
+          id: 'tracking-setup',
+          title: 'Enquiry & Analytics Tracking',
           description:
-            'Clearer value hierarchy, purposeful call-to-action placement, and low-friction enquiry forms shaped by real user behaviour.',
-          visualKey: 'grow-cro',
-          tone: 'orange',
+            'Setting up dependable tracking for form submissions, button clicks, and key pages so you can see what actually brings leads.',
         },
         {
-          id: 'analytics',
-          number: '06',
-          title: 'Analytics & Attribution',
+          id: 'ongoing-review',
+          title: 'Growth Audits & Action Plans',
           description:
-            'Trustworthy conversion event tracking and clean reporting grounded in real actions rather than vanity impressions.',
-          visualKey: 'grow-analytics',
-          tone: 'dark',
+            'Clear, prioritized recommendations showing what to fix first on your existing site—without guesswork or bloated reports.',
         },
       ],
     },
-    problemStory: {
-      eyebrow: '02 / WHY TRAFFIC DOESN’T CONVERT',
-      openingStatement:
-        'Even strong businesses stay invisible—or lose hard-earned visits—when search clarity and page flow fall behind.',
-      closingEyebrow: 'THE SCALAROW STANDARD',
-      closingStatement:
-        'Clear search structure, fast pages, honest tracking, and focused landing paths turn existing demand into steady enquiries.',
-      closingSubtext:
-        'Measured by qualified search visibility and real enquiries rather than vanity clicks.',
-      visualType: 'growth',
-      problems: [
+    whatYouGet: {
+      heading: 'What you get',
+      intro:
+        'Clear, measurable improvements to how people discover your website, experience it, and reach out to your team.',
+      items: [
         {
-          id: 'low-visibility',
-          number: '01',
-          tag: 'SEARCH VISIBILITY',
-          statement: 'Buyers search for what you do and find competitors first.',
-          highlight: 'find competitors first',
-          impact:
-            'Unclear page titles, missing service pages, and messy site structure stop search engines from matching your business to high-intent searches.',
-          visualCaption: 'Search results placing competitors above an unclear site listing',
+          title: 'A website search engines can read clearly',
+          description:
+            'Organised page structure, clear titles, and clean links that remove avoidable barriers to showing up in search results.',
         },
         {
-          id: 'bouncing-visits',
-          number: '02',
-          tag: 'FIRST-CLICK DROP-OFF',
-          statement: 'Slow, cluttered landing pages waste clicks before visitors read.',
-          highlight: 'waste clicks',
-          impact:
-            'Spending time or budget to bring visitors in achieves little when sluggish pages and popups push people right back out.',
-          visualCaption: 'Ad and search visitors exiting a slow, popup-blocked landing page',
+          title: 'Faster, smoother browsing for visitors',
+          description:
+            'Heavy assets and sluggish sections are cleaned up and checked before handover so mobile and desktop visits feel comfortable.',
         },
         {
-          id: 'unclear-tracking',
-          number: '03',
-          tag: 'MEASUREMENT GAPS',
-          statement: 'Missing tracking leaves you guessing which pages bring real leads.',
-          highlight: 'guessing which pages',
-          impact:
-            'When form submissions go unrecorded, businesses keep investing in channels that deliver traffic without genuine customer enquiries.',
-          visualCaption: 'Analytics dashboard showing visits with unconfigured conversion goals',
+          title: 'Clearer paths to get in touch',
+          description:
+            'Improved page hierarchy, straightforward messaging, and simpler enquiry steps that reduce friction for interested buyers.',
         },
         {
-          id: 'weak-conversion',
-          number: '04',
-          tag: 'ENQUIRY PATH',
-          statement: 'Pages attract attention—then leave visitors unsure how to start.',
-          highlight: 'unsure how to start',
-          impact:
-            'Vague calls to action and awkward enquiry steps let interested buyers drift away instead of booking a conversation.',
-          visualCaption: 'Service page trailing off without a clear, reassuring next step',
+          title: 'Honest tracking you can actually use',
+          description:
+            'Clear visibility into which pages and sources bring real enquiries, rather than vanity click counts.',
+        },
+        {
+          title: 'Prioritized next-step roadmap',
+          description:
+            'A plain-language list of completed improvements and recommended next actions ranked by practical business impact.',
+        },
+        {
+          title: 'Before-and-after review & handover',
+          description:
+            'We verify tracking and live updates after publishing and walk you through what changed and what to watch over time.',
         },
       ],
+    },
+    deliveryProcess: {
+      heading: 'How we deliver',
+      intro:
+        'We start with a clear picture of what is holding your site back today, fix the essentials first, and track real outcomes.',
+      steps: [
+        {
+          step: '01',
+          timeline: '2–4 days',
+          title: 'Site & Search Audit',
+          description:
+            'We review search readiness, page speed, mobile usability, enquiry paths, and tracking on your existing website.',
+        },
+        {
+          step: '02',
+          timeline: '2–3 days',
+          title: 'Priority Action Plan',
+          description:
+            'We share a plain-language plan showing the highest-impact fixes first and any pages that need clearer structure.',
+        },
+        {
+          step: '03',
+          timeline: '1–3 weeks',
+          title: 'Improvements & Updates',
+          description:
+            'We carry out the agreed search, speed, landing page, and tracking improvements cleanly on your site.',
+        },
+        {
+          step: '04',
+          timeline: '3–5 days',
+          title: 'Checks & Measurement',
+          description:
+            'We verify forms, links, loading behaviour, and live tracking events so every enquiry is recorded properly.',
+        },
+        {
+          step: '05',
+          timeline: '1–2 days',
+          title: 'Review & Next Steps',
+          description:
+            'We walk you through what changed and outline practical options if you want ongoing improvements over time.',
+        },
+      ],
+      note: 'Timelines depend on website size and current setup. Search visibility builds gradually over time, so we focus on lasting foundations rather than instant promises.',
+    },
+    ourWork: {
+      heading: 'Related growth work & concepts',
+      intro:
+        'A real website structured around clear product discovery alongside an honestly labelled search and conversion concept.',
+      items: [
+        {
+          source: 'concept',
+          slug: 'meridian-search-conversion',
+          title: 'Meridian Advisory — Search & Enquiry Overhaul',
+          label: 'Concept Project',
+          summary:
+            'A concept rebuild showing how clearer service pages, smoother loading, and a simpler enquiry form remove friction for business buyers.',
+          highlights: ['Search Structure', 'Enquiry Flow', 'Tracking Setup'],
+        },
+        {
+          source: 'project',
+          slug: 'bexley-lifescience',
+          label: 'Client Project',
+          summary:
+            'A live distribution website organised with dedicated product pages, clear regional messaging, and direct B2B enquiry access.',
+          highlights: ['Dedicated Product Pages', 'Mobile Clarity', 'Direct Enquiries'],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'What does digital growth include?',
+        answer:
+          'It includes reviewing how easily customers find and use your website, improving search foundations and page speed, refining landing pages and enquiry paths, setting up trustworthy tracking, and sharing a clear plan for next steps.',
+      },
+      {
+        question: 'How much does it cost?',
+        answer:
+          'Cost depends on whether you need a one-time audit and cleanup or ongoing monthly improvements across more pages. We review your site first and propose a clear scope and price with no guesswork.',
+      },
+      {
+        question: 'How long does it take to complete and see results?',
+        answer:
+          'Most initial audits and website improvements take 2 to 4 weeks to implement. Usability and tracking improvements take effect straight away, while search visibility naturally builds over the following weeks and months.',
+      },
+      {
+        question: 'Can I request changes during the project?',
+        answer:
+          'Yes. You review our priority action plan before we make changes, and we share updated page copy and layouts for feedback before publishing live.',
+      },
+      {
+        question: 'Do you provide support after delivery?',
+        answer:
+          'Yes. After the initial improvements are live, we can review performance with you periodically and help build out new pages or refinements as your business goals shift.',
+      },
+      {
+        question: 'What do you need from me to get started?',
+        answer:
+          'Your website address, the services or customers you most want to attract, and access to any existing analytics or search tools you already use. We guide you through everything else.',
+      },
+    ],
+    cta: {
+      headline: 'Want more of the right visitors to get in touch?',
+      description:
+        'Send us your website link and tell us what you want to improve. We will point out practical next steps clearly and honestly.',
+      primaryLabel: 'Discuss Your Website',
     },
   },
 };

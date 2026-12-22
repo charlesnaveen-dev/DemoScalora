@@ -1,0 +1,220 @@
+/* ==========================================================================
+   WHY SCALAROW -> WHAT WE BUILD — CINEMATIC COLOUR TRANSITION
+   Seamless architectural portal & typographic bridge between WhyChooseUsSection
+   and WhatWeDoSection.
+   ========================================================================== */
+
+.wtb-stage {
+  position: relative;
+  z-index: 3;
+  margin-block-start: -1px;
+  background-color: transparent;
+}
+
+.wtb-stage__pin {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Layer 1: Seamless Orange Field Curtain */
+.wtb-orange-plane {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    172deg,
+    #E88202 0%,
+    #F38F0E 48%,
+    #E67E00 100%
+  );
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity;
+}
+
+/* Architectural coordinate hairlines on the orange field */
+.wtb-orange-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.wtb-axis-line {
+  inline-size: min(88vw, var(--container-max));
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 17, 22, 0) 0%,
+    rgba(14, 17, 22, 0.24) 20%,
+    rgba(14, 17, 22, 0.24) 80%,
+    rgba(14, 17, 22, 0) 100%
+  );
+  transform-origin: center center;
+}
+
+/* Outgoing Oversized Editorial Typography ("WHY?") */
+.wtb-bridge-out {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: clamp(0.5rem, 1.5vh, 1rem);
+  padding-block-end: clamp(2rem, 6vh, 4.5rem);
+  will-change: transform, opacity;
+}
+
+.wtb-bridge-word-mask {
+  overflow: hidden;
+  padding-inline: 0.08em;
+  padding-block-end: 0.08em;
+  margin-block-end: -0.08em;
+}
+
+.wtb-bridge-word--why {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.75rem, 2.2rem + 13vw, 13.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  color: #FFFFFF;
+  user-select: none;
+  will-change: transform;
+}
+
+.wtb-bridge-q {
+  color: #0E1116;
+  margin-inline-start: 0.02em;
+}
+
+/* Layer 2: Expanding Off-White Architectural Portal (#F7FAFA) */
+.wtb-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-color: var(--bg-subtle);
+  display: grid;
+  place-items: center;
+  clip-path: inset(48.5% 36% 48.5% 36% round 22px);
+  will-change: clip-path;
+}
+
+/* Incoming Oversized Editorial Typography ("what we build") */
+.wtb-bridge-in {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  will-change: transform, opacity;
+}
+
+.wtb-bridge-in__headline {
+  display: grid;
+  justify-items: center;
+  gap: 0.04em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 1.4rem + 8vw, 8.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+  color: var(--ink-primary);
+}
+
+.wtb-line-mask {
+  overflow: hidden;
+  padding-block-end: 0.1em;
+  margin-block-end: -0.1em;
+  padding-inline: 0.05em;
+}
+
+.wtb-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  will-change: transform;
+}
+
+.wtb-line--accent {
+  color: var(--brand-orange);
+}
+
+.wtb-line__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: clamp(42px, 5.2vw, 76px);
+  block-size: clamp(42px, 5.2vw, 76px);
+  border-radius: 50%;
+  background-color: var(--ink-primary);
+  color: #FFFFFF;
+  flex-shrink: 0;
+  margin-inline-start: 0.08em;
+}
+
+.wtb-line__badge svg {
+  inline-size: 46%;
+  block-size: 46%;
+}
+
+/* ==========================================================================
+   TABLET & MOBILE ADAPTATIONS (< 960px)
+   ========================================================================== */
+@media (max-width: 959px) {
+  .wtb-bridge-word--why {
+    font-size: clamp(4.1rem, 22vw, 7.5rem);
+  }
+
+  .wtb-portal {
+    clip-path: inset(88% 4% 0% 4% round 26px);
+  }
+
+  .wtb-bridge-in__headline {
+    font-size: clamp(2.65rem, 11.5vw, 5.25rem);
+    line-height: 0.96;
+  }
+
+  .wtb-line__badge {
+    inline-size: clamp(34px, 9.5vw, 52px);
+    block-size: clamp(34px, 9.5vw, 52px);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .wtb-stage__pin {
+    block-size: auto;
+    min-block-size: 42vh;
+  }
+
+  .wtb-orange-plane {
+    display: none;
+  }
+
+  .wtb-portal {
+    position: relative;
+    clip-path: none !important;
+    padding-block: 4rem;
+    border-block-start: 2px solid var(--brand-orange);
+  }
+
+  .wtb-line,
+  .wtb-bridge-word--why {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

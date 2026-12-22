@@ -31,10 +31,10 @@
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: var(--ink-secondary);
 }
 
@@ -48,9 +48,9 @@
 
 .tp-header__cue {
   font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
   color: var(--accent-teal-text);
 }
 
@@ -68,18 +68,21 @@
 }
 
 .tp-header__heading {
-  font-family: 'General Sans', 'Satoshi', var(--font-display), system-ui, sans-serif;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
   font-size: clamp(1.95rem, 1.25rem + 2.25vw, 3.35rem);
-  line-height: 1.07;
-  letter-spacing: -0.032em;
+  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
+  text-transform: lowercase;
   color: var(--ink-primary);
   text-wrap: balance;
 }
 
 .tp-header__description {
-  font-size: clamp(0.98rem, 0.94rem + 0.22vw, 1.1rem);
-  line-height: 1.62;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.94rem + 0.22vw, 1.125rem);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
   color: var(--ink-secondary);
   max-inline-size: 46ch;
 }
@@ -245,10 +248,10 @@
   align-items: center;
   gap: 0.35rem;
   font-family: var(--font-display);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-cta);
+  text-transform: lowercase;
   color: var(--ink-secondary);
 }
 
@@ -285,18 +288,20 @@
 }
 
 .tp-card__name {
-  font-family: 'General Sans', var(--font-display), sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.05rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.028em;
+  font-weight: var(--weight-display);
+  line-height: 1.03;
+  letter-spacing: var(--tracking-heading);
+  text-transform: lowercase;
   color: var(--ink-primary);
 }
 
 .tp-card__front-desc {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.45;
+  font-family: var(--font-body);
+  font-size: 0.96875rem;
+  font-weight: var(--weight-body);
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
@@ -315,10 +320,10 @@
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-display);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: var(--ink-muted);
 }
 
@@ -338,17 +343,20 @@
 }
 
 .tp-back__heading {
-  font-family: 'General Sans', var(--font-display), sans-serif;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.24;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-cta);
+  text-transform: lowercase;
   color: var(--ink-primary);
 }
 
 .tp-back__lead {
-  font-size: 0.8125rem;
-  line-height: 1.48;
+  font-family: var(--font-body);
+  font-size: 0.84375rem;
+  font-weight: var(--weight-body);
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
@@ -459,10 +467,10 @@
 
 .tp-supporting__label {
   font-family: var(--font-display);
-  font-size: 0.675rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: var(--ink-muted);
 }
 

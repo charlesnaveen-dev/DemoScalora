@@ -728,13 +728,24 @@ export const conceptProjects = [
 export const homeContent = {
   hero: {
     eyebrow: 'CREATIVE TECHNOLOGY STUDIO',
-    headline: "Building What's Next.",
+    headline: 'Building solutions that move business forward.',
     subheadline:
       'Websites, software and automation for teams that want to grow without the busywork.',
     primaryCta: { label: 'See Our Work', href: '/work' },
     secondaryCta: { label: 'Start a Project', href: '/contact' },
     trustLine:
       'Now booking projects for January 2027 · Founder-led · Replies within 24 hours',
+    servicesStrip: {
+      label: 'What we build',
+      items: [
+        { label: 'Web Development', href: '/services/web-development' },
+        { label: 'Application Development', href: '/services/application-development' },
+        { label: 'Software Development', href: '/services/software-development' },
+        { label: 'Business Automation', href: '/services/business-automation' },
+        { label: 'AI Solutions', href: '/services/ai-solutions' },
+        { label: 'Digital Growth', href: '/services/digital-growth' },
+      ],
+    },
   },
   intro: {
     eyebrow: '01 / THE STUDIO',

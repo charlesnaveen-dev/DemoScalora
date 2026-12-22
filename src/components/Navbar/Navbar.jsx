@@ -5,23 +5,8 @@ import { pillars } from '../../data/siteData';
 import MagneticButton from '../MagneticButton/MagneticButton';
 import './Navbar.css';
 
-function ScalarowMark() {
-  return (
-    <svg
-      className="navbar-mark"
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <rect width="32" height="32" rx="7" fill="#0E1116" />
-      <rect x="6" y="19" width="8" height="7" rx="1.5" fill="#2EC4B6" />
-      <rect x="12" y="12.5" width="8" height="7" rx="1.5" fill="#CBF3F0" />
-      <rect x="18" y="6" width="8" height="7" rx="1.5" fill="#FF9F1C" />
-    </svg>
-  );
+function ScalarowLogo() {
+  return <span className="navbar-wordmark">SCALAROW</span>;
 }
 
 const PILLAR_ACCENT_CLASS = {
@@ -40,6 +25,7 @@ export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
 
   const hoverPreviewRef = useRef(false);
   const dropdownRef = useRef(null);
@@ -49,6 +35,11 @@ export default function Navbar() {
   const mobileToggleRef = useRef(null);
 
   const isServicesActive = location.pathname.startsWith('/services');
+  const isWorkActive =
+    location.pathname === '/work' ||
+    location.pathname.startsWith('/work/') ||
+    location.pathname === '/projects' ||
+    location.pathname.startsWith('/projects/');
 
   const closeServicesDropdown = useCallback((restoreFocus = false) => {
     setServicesOpen(false);
@@ -89,15 +80,60 @@ export default function Navbar() {
     setMobileServicesOpen(false);
   }, [location.pathname]);
 
-  // Track subtle scroll elevation
+  // Track scroll elevation and navbar visibility without reacting to tiny movements.
   useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let accumulatedDelta = 0;
+    const scrollThreshold = 10;
+
     const onScroll = () => {
-      setScrolled(window.scrollY > 12);
+      const currentScrollY = window.scrollY;
+      const delta = currentScrollY - lastScrollY;
+
+      setScrolled(currentScrollY > 12);
+
+      if (currentScrollY <= 12 || servicesOpen || drawerOpen) {
+        setNavHidden(false);
+        accumulatedDelta = 0;
+      } else if (delta !== 0) {
+        if (Math.sign(delta) !== Math.sign(accumulatedDelta)) {
+          accumulatedDelta = delta;
+        } else {
+          accumulatedDelta += delta;
+        }
+
+        if (accumulatedDelta >= scrollThreshold) {
+          setNavHidden(true);
+        } else if (accumulatedDelta <= -scrollThreshold) {
+          setNavHidden(false);
+        }
+      }
+
+      lastScrollY = currentScrollY;
     };
+
+    const onPointerMove = (event) => {
+      const supportsDesktopHover = window.matchMedia(
+        '(hover: hover) and (pointer: fine) and (min-width: 960px)'
+      ).matches;
+
+      if (
+        event.pointerType === 'mouse' &&
+        supportsDesktopHover &&
+        event.clientY <= 16
+      ) {
+        setNavHidden(false);
+      }
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pointermove', onPointerMove);
+    };
+  }, [drawerOpen, servicesOpen]);
 
   // Close mobile drawer if viewport expands to desktop
   useEffect(() => {
@@ -194,11 +230,15 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-      <div className="container site-header__inner">
+    <header
+      className={`site-header${scrolled ? ' is-scrolled' : ''}${
+        navHidden ? ' is-hidden' : ''
+      }`}
+      onFocusCapture={() => setNavHidden(false)}
+    >
+      <div className="site-header__inner">
         <Link to="/" className="navbar-brand">
-          <ScalarowMark />
-          <span className="navbar-wordmark">SCALAROW</span>
+          <ScalarowLogo />
         </Link>
 
         <nav className="navbar-desktop" aria-label="Primary navigation">
@@ -290,7 +330,10 @@ export default function Navbar() {
               )}
             </li>
             <li>
-              <NavLink to="/work" className="navbar-link">
+              <NavLink
+                to="/work"
+                className={`navbar-link${isWorkActive ? ' is-active-parent' : ''}`}
+              >
                 Work
               </NavLink>
             </li>
@@ -306,7 +349,7 @@ export default function Navbar() {
           <MagneticButton
             as={Link}
             to="/contact"
-            className="btn btn--primary navbar-cta"
+            className="btn navbar-cta"
           >
             <span>Book a Call</span>
             <ArrowRight size={16} aria-hidden="true" />
@@ -341,8 +384,7 @@ export default function Navbar() {
         <div ref={drawerSheetRef} className="mobile-drawer__sheet">
           <div className="mobile-drawer__header">
             <Link to="/" className="navbar-brand" onClick={closeDrawer}>
-              <ScalarowMark />
-              <span className="navbar-wordmark">SCALAROW</span>
+              <ScalarowLogo />
             </Link>
             <button
               type="button"
@@ -419,7 +461,10 @@ export default function Navbar() {
                 </div>
               </li>
               <li>
-                <NavLink to="/work" className="mobile-drawer__link">
+                <NavLink
+                  to="/work"
+                  className={`mobile-drawer__link${isWorkActive ? ' is-active-parent' : ''}`}
+                >
                   Work
                 </NavLink>
               </li>
@@ -432,7 +477,7 @@ export default function Navbar() {
           </nav>
 
           <div className="mobile-drawer__footer">
-            <Link to="/contact" className="btn btn--primary mobile-drawer__cta">
+            <Link to="/contact" className="btn navbar-cta mobile-drawer__cta">
               <span>Book a Call</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>

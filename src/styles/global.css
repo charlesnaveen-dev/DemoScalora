@@ -6,13 +6,20 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
@@ -21,7 +28,9 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  line-height: 1.6;
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -45,6 +54,8 @@ textarea {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
   margin: 0;
   color: inherit;
 }
@@ -116,9 +127,9 @@ ul, ol {
   gap: 0.5rem;
   font-family: var(--font-display);
   font-size: var(--text-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: var(--accent-teal-text);
 }
 
@@ -132,35 +143,41 @@ ul, ol {
 
 .display-hero {
   font-size: var(--text-hero);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: lowercase;
 }
 
 .display-h1 {
   font-size: var(--text-h1);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-weight: var(--weight-display);
+  line-height: 1.03;
+  letter-spacing: var(--tracking-display);
+  text-transform: lowercase;
 }
 
 .display-h2 {
   font-size: var(--text-h2);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-transform: lowercase;
 }
 
 .display-h3 {
   font-size: var(--text-h3);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.025em;
 }
 
 .lead-text {
+  font-family: var(--font-body);
   font-size: var(--text-lead);
+  font-weight: var(--weight-body);
   line-height: 1.55;
+  letter-spacing: var(--tracking-body);
   color: var(--ink-secondary);
 }
 
@@ -179,9 +196,10 @@ ul, ol {
   padding: 0.8rem 1.65rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 0.95rem;
+  font-weight: var(--weight-cta);
+  letter-spacing: var(--tracking-cta);
+  text-transform: lowercase;
   border: 1.5px solid transparent;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-out-expo), box-shadow 0.2s ease;

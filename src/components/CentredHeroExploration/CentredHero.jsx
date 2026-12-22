@@ -1,15 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import CentredHeroBackground from './CentredHeroBackgrounds';
+import HeroEditorialVisual from './HeroEditorialVisual';
 import { homeContent } from '../../data/siteData';
-import { prefersReducedMotion } from '../../utils/motion';
+import { prefersReducedMotion, scrollToTarget } from '../../utils/motion';
 import './CentredHero.css';
 
 export default function CentredHero({
   bgVariant = 'triad',
   previewMode = 'responsive',
+  showEditorialVisual = false,
+  deferEntrance = false,
+  showEyebrow = true,
+  showTrustLine = true,
+  showServicesStrip = false,
+  showScrollIndicator = false,
+  scrollTargetId = 'selected-work',
 }) {
   const sectionRef = useRef(null);
   const [reducedMotion, setReducedMotion] = useState(() => prefersReducedMotion());
@@ -35,27 +43,32 @@ export default function CentredHero({
   // Subtle text entrance that preserves immediate readability
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || reducedMotion) return undefined;
+    if (!el || reducedMotion || deferEntrance) return undefined;
 
     let tl;
     const ctx = gsap.context(() => {
       tl = gsap.timeline({ defaults: { ease: 'power3.out', force3D: false } });
 
-      tl.from('[data-ch-eyebrow]', {
-        y: 8,
-        duration: 0.4,
-        clearProps: 'transform',
-      })
-        .from(
-          '[data-ch-line]',
-          {
-            y: 16,
-            duration: 0.65,
-            stagger: 0.08,
-            clearProps: 'transform',
-          },
-          '-=0.3'
-        )
+      const hasEyebrow = Boolean(el.querySelector('[data-ch-eyebrow]'));
+
+      if (hasEyebrow) {
+        tl.from('[data-ch-eyebrow]', {
+          y: 8,
+          duration: 0.4,
+          clearProps: 'transform',
+        });
+      }
+
+      tl.from(
+        '[data-ch-line]',
+        {
+          y: 16,
+          duration: 0.65,
+          stagger: 0.08,
+          clearProps: 'transform',
+        },
+        hasEyebrow ? '-=0.3' : 0
+      )
         .from(
           '[data-ch-sub]',
           {
@@ -73,8 +86,10 @@ export default function CentredHero({
             clearProps: 'transform',
           },
           '-=0.35'
-        )
-        .from(
+        );
+
+      if (el.querySelector('[data-ch-trust]')) {
+        tl.from(
           '[data-ch-trust]',
           {
             y: 8,
@@ -83,6 +98,31 @@ export default function CentredHero({
           },
           '-=0.32'
         );
+      }
+
+      if (el.querySelector('[data-ch-visual]')) {
+        tl.from(
+          '[data-ch-visual]',
+          {
+            y: 18,
+            duration: 0.75,
+            clearProps: 'transform',
+          },
+          0.14
+        );
+      }
+
+      if (el.querySelector('[data-ch-strip]')) {
+        tl.from(
+          '[data-ch-strip]',
+          {
+            y: 8,
+            duration: 0.45,
+            clearProps: 'transform',
+          },
+          '-=0.35'
+        );
+      }
 
       if (document.hidden) tl.pause();
     }, el);
@@ -98,7 +138,7 @@ export default function CentredHero({
       document.removeEventListener('visibilitychange', onVisChange);
       ctx.revert();
     };
-  }, [bgVariant, reducedMotion]);
+  }, [bgVariant, deferEntrance, reducedMotion]);
 
   // Restrained pointer parallax for background depth
   useEffect(() => {
@@ -166,6 +206,14 @@ export default function CentredHero({
 
   const isMobilePreview = previewMode === 'mobile';
   const isMotionPaused = tabHidden || reducedMotion;
+  const servicesStrip = homeContent.hero.servicesStrip;
+
+  const handleScrollClick = (event) => {
+    const target = document.getElementById(scrollTargetId);
+    if (!target) return;
+    event.preventDefault();
+    scrollToTarget(target);
+  };
 
   return (
     <section
@@ -179,26 +227,34 @@ export default function CentredHero({
         .join(' ')}
       aria-labelledby={`centred-hero-heading-${bgVariant}`}
     >
-      <div className={`centred-hero__bg centred-hero__bg--${bgVariant}`}>
-        <CentredHeroBackground key={bgVariant} variant={bgVariant} />
-      </div>
-
-      <div className="centred-hero__calm-veil" aria-hidden="true" />
+      {bgVariant !== 'none' && bgVariant !== 'horizon' && (
+        <>
+          <div className={`centred-hero__bg centred-hero__bg--${bgVariant}`}>
+            <CentredHeroBackground key={bgVariant} variant={bgVariant} />
+          </div>
+          <div className="centred-hero__calm-veil" aria-hidden="true" />
+        </>
+      )}
       <div className="centred-hero__grain" aria-hidden="true" />
 
       <div className="centred-hero__container">
         <div className="centred-hero__stack">
-          <span className="centred-hero__eyebrow" data-ch-eyebrow>
-            <span className="centred-hero__eyebrow-mark" aria-hidden="true" />
-            <span>{homeContent.hero.eyebrow}</span>
-          </span>
+          {showEyebrow && (
+            <span className="centred-hero__eyebrow" data-ch-eyebrow>
+              <span className="centred-hero__eyebrow-mark" aria-hidden="true" />
+              <span>{homeContent.hero.eyebrow}</span>
+            </span>
+          )}
 
           <h1 id={`centred-hero-heading-${bgVariant}`} className="centred-hero__title">
             <span className="centred-hero__line" data-ch-line>
-              Building
+              Building <span className="centred-hero__accent">solutions</span>
             </span>
             <span className="centred-hero__line" data-ch-line>
-              What&apos;s Next<span className="centred-hero__period">.</span>
+              that move
+            </span>
+            <span className="centred-hero__line" data-ch-line>
+              <span className="centred-hero__accent">business forward.</span>
             </span>
           </h1>
 
@@ -222,14 +278,65 @@ export default function CentredHero({
             </Link>
           </div>
 
-          {homeContent.hero.trustLine && (
+          {showTrustLine && homeContent.hero.trustLine && (
             <p className="centred-hero__trust" data-ch-trust>
               <span className="centred-hero__trust-dot" aria-hidden="true" />
               <span>{homeContent.hero.trustLine}</span>
             </p>
           )}
         </div>
+
+        {showEditorialVisual && (
+          <div className="centred-hero__visual" data-ch-visual>
+            <HeroEditorialVisual />
+          </div>
+        )}
       </div>
+
+      {(showServicesStrip || showScrollIndicator) && (
+        <div className="centred-hero__bottom" data-ch-strip>
+          {showServicesStrip && servicesStrip && (
+            <>
+              <span className="centred-hero__services-label">
+                <span className="centred-hero__services-dot" aria-hidden="true" />
+                <span>{servicesStrip.label}</span>
+              </span>
+
+              <ul
+                className="centred-hero__services-list"
+                aria-label={servicesStrip.label}
+              >
+                {servicesStrip.items.map((item, idx) => (
+                  <li key={item.href} className="centred-hero__services-item">
+                    <Link to={item.href} className="centred-hero__services-link">
+                      {item.label}
+                    </Link>
+                    {idx < servicesStrip.items.length - 1 && (
+                      <span
+                        className="centred-hero__services-sep"
+                        aria-hidden="true"
+                      >
+                        /
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {showScrollIndicator && (
+            <a
+              href={`#${scrollTargetId}`}
+              className="centred-hero__scroll"
+              aria-label="Scroll to selected work"
+              onClick={handleScrollClick}
+            >
+              <ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      )}
     </section>
   );
 }

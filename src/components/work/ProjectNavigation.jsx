@@ -69,21 +69,23 @@ export default function ProjectNavigation({ nextProject }) {
               </div>
             </div>
 
-            <div className="cs-next-nav__preview">
-              {nextProject.type === 'mobile-app' ? (
-                <DeviceMockup
-                  media={nextProject.thumbnail || nextProject.heroVisual?.primary}
-                  size="sm"
-                  angle="tilt-right"
-                />
-              ) : (
-                <BrowserMockup
-                  media={nextProject.thumbnail || nextProject.heroVisual?.primary}
-                  variant="inset"
-                  chrome="light"
-                />
-              )}
-            </div>
+            {(nextProject.thumbnail || nextProject.heroVisual?.primary) && (
+              <div className="cs-next-nav__preview">
+                {nextProject.type === 'mobile-app' ? (
+                  <DeviceMockup
+                    media={nextProject.thumbnail || nextProject.heroVisual?.primary}
+                    size="sm"
+                    angle="tilt-right"
+                  />
+                ) : (
+                  <BrowserMockup
+                    media={nextProject.thumbnail || nextProject.heroVisual?.primary}
+                    variant="inset"
+                    chrome="light"
+                  />
+                )}
+              </div>
+            )}
           </div>
         ) : (
           <div className="cs-next-nav__solo" data-reveal="true">

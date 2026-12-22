@@ -1,0 +1,304 @@
+/* ==========================================================================
+   WhatWeDoSection — Horizontal Scroll Service Showcase ("What We Build")
+   Combines equal-sized structured cards with charcoal-grey active emphasis
+   using Scalarow's existing design tokens and sans-serif typography.
+   ========================================================================== */
+
+.wwd-section {
+  position: relative;
+  scroll-margin-top: var(--header-height);
+  background-color: var(--bg-subtle);
+  border-block-end: 1px solid var(--rule-light);
+}
+
+/* Editorial Integration after WhyToBuildTransition on Homepage */
+.wwd-section--editorial {
+  position: relative;
+  z-index: 5;
+  margin-block-start: -14vh;
+}
+
+.wwd-pin {
+  min-block-size: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2rem, 4.5vh, 3.5rem);
+  padding-block: calc(var(--header-height) + clamp(1.25rem, 3vh, 2.5rem))
+    clamp(2.5rem, 5vh, 4rem);
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+/* Centered Section Heading */
+.wwd-header {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.wwd-heading__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1.35rem + 2.6vw, 3.75rem);
+  font-weight: var(--weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+/* Horizontal Card Track */
+.wwd-viewport {
+  inline-size: 100%;
+  overflow: visible;
+}
+
+@media (min-width: 768px) and (min-height: 520px) and (prefers-reduced-motion: no-preference) {
+  .wwd-viewport {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+
+.wwd-track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+/* Equal-Sized Cards — Desktop (>= 1280px) */
+.wwd-card {
+  flex: 0 0 auto;
+  inline-size: clamp(360px, 29vw, 430px);
+  block-size: clamp(340px, 46vh, 410px);
+}
+
+/* Laptop (960px - 1279px) */
+@media (max-width: 1279px) {
+  .wwd-card {
+    inline-size: clamp(330px, 32vw, 390px);
+    block-size: clamp(320px, 46vh, 375px);
+  }
+}
+
+/* Tablet (768px - 959px) */
+@media (max-width: 959px) and (min-width: 768px) {
+  .wwd-card {
+    inline-size: clamp(300px, 40vw, 355px);
+    block-size: clamp(310px, 43vh, 360px);
+  }
+
+  .wwd-track {
+    gap: 1.25rem;
+  }
+}
+
+/* Guard for shorter laptop screens */
+@media (min-width: 768px) and (max-height: 720px) {
+  .wwd-pin {
+    gap: clamp(1.25rem, 3vh, 2rem);
+    padding-block: calc(var(--header-height) + 1rem) 1.75rem;
+  }
+
+  .wwd-card {
+    block-size: clamp(290px, 46vh, 340px);
+  }
+}
+
+/* Card Surface & Structured Interior */
+.wwd-card__inner {
+  inline-size: 100%;
+  block-size: 100%;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-radius: 12px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--rule-light);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  transition:
+    background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.36s ease;
+}
+
+.wwd-card.is-active .wwd-card__inner {
+  background-color: var(--bg-dark-elevated);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.wwd-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wwd-card__num {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-amber-text);
+  transition: color 0.3s ease;
+}
+
+.wwd-card.is-active .wwd-card__num {
+  color: var(--brand-orange);
+}
+
+.wwd-card__body {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+}
+
+.wwd-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.15rem + 0.72vw, 1.85rem);
+  font-weight: var(--weight-heading);
+  line-height: 1.14;
+  letter-spacing: var(--tracking-heading);
+  color: var(--ink-primary);
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.wwd-card.is-active .wwd-card__title {
+  color: var(--ink-on-dark);
+}
+
+.wwd-card__description {
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1.03125rem);
+  font-weight: var(--weight-body-medium);
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.wwd-card.is-active .wwd-card__description {
+  color: #C7CFD9;
+}
+
+.wwd-card__footer {
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--rule-light);
+  transition: border-color 0.3s ease;
+}
+
+.wwd-card.is-active .wwd-card__footer {
+  border-block-start-color: var(--rule-dark);
+}
+
+.wwd-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: var(--weight-cta);
+  letter-spacing: var(--tracking-cta);
+  color: var(--ink-primary);
+  transition:
+    color 0.25s ease,
+    gap 0.25s var(--ease-out-expo);
+}
+
+.wwd-card.is-active .wwd-card__link {
+  color: var(--ink-on-dark);
+}
+
+.wwd-card__link:hover {
+  gap: 0.75rem;
+  color: var(--accent-amber-text);
+}
+
+.wwd-card.is-active .wwd-card__link:hover {
+  color: var(--brand-orange);
+}
+
+.wwd-card__link:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   MOBILE (< 768px) & COMPACT VIEWPORT HEIGHT (< 520px)
+   Natural horizontal swipe navigation without forced pinning.
+   ========================================================================== */
+@media (max-width: 767px), (max-height: 519px) {
+  .wwd-section--editorial {
+    margin-block-start: -8vh;
+  }
+
+  .wwd-pin {
+    min-block-size: auto;
+    gap: 1.75rem;
+    padding-block: clamp(3.5rem, 8vw, 4.5rem) clamp(4rem, 10vw, 5rem);
+    overflow: visible;
+  }
+
+  .wwd-viewport {
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .wwd-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wwd-track {
+    gap: 1rem;
+  }
+
+  .wwd-card {
+    inline-size: calc(100vw - (2 * var(--gutter)));
+    max-inline-size: 340px;
+    block-size: 310px;
+    scroll-snap-align: center;
+  }
+
+  .wwd-card__inner {
+    padding: 1.65rem;
+    gap: 1rem;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .wwd-section--editorial {
+    margin-block-start: 0;
+  }
+
+  .wwd-pin {
+    min-block-size: auto;
+    padding-block: clamp(4rem, 8vw, 6rem);
+    overflow: visible;
+  }
+
+  .wwd-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-inline: var(--gutter);
+  }
+
+  .wwd-card__inner,
+  .wwd-card__num,
+  .wwd-card__title,
+  .wwd-card__description,
+  .wwd-card__footer,
+  .wwd-card__link {
+    transition: none;
+  }
+}

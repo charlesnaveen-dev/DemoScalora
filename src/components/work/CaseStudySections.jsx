@@ -230,6 +230,7 @@ export function CaseStudyApproach({ approach }) {
 
         {hasVisual && (
           <div className="cs-approach__visual" data-reveal="true">
+            <div className="cs-approach__orb" aria-hidden="true" />
             {visual.mode === 'mobile-pedestal' ? (
               <DeviceStage mode="pedestal" screens={[visual.primary]} />
             ) : visual.mode === 'browser-with-mobile' ? (
@@ -873,6 +874,7 @@ export function CaseStudyOutcome({ outcome }) {
    Section 11: Closing CTA (Shared Work & Case Study Footer Bridge)
    ========================================================================== */
 export function WorkClosingCta({ content }) {
+  const hasEyebrow = content?.eyebrow !== null;
   const eyebrow = content?.eyebrow || 'START A CONVERSATION';
   const title = content?.title || 'Have something worth building?';
   const description =
@@ -882,12 +884,15 @@ export function WorkClosingCta({ content }) {
   const primaryHref = content?.primaryCta?.href || '/contact';
   const secondaryLabel = content?.secondaryCta?.label || 'Explore Services';
   const secondaryHref = content?.secondaryCta?.href || '/services';
+  const secondaryAsLink = content?.secondaryVariant === 'link';
 
   return (
     <section className="work-closing-cta" aria-labelledby="work-closing-cta-title">
       <div className="container work-closing-cta__inner" data-reveal="true">
         <div className="work-closing-cta__copy">
-          <span className="eyebrow eyebrow--on-dark">{eyebrow}</span>
+          {hasEyebrow && (
+            <span className="eyebrow eyebrow--on-dark">{eyebrow}</span>
+          )}
           <h2 id="work-closing-cta-title" className="display-h2 work-closing-cta__title">
             {title}
           </h2>
@@ -904,10 +909,17 @@ export function WorkClosingCta({ content }) {
             <ArrowRight size={17} aria-hidden="true" />
           </MagneticButton>
 
-          <Link to={secondaryHref} className="btn btn--outline-dark">
-            <span>{secondaryLabel}</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+          {secondaryAsLink ? (
+            <Link to={secondaryHref} className="work-closing-cta__link">
+              <span>{secondaryLabel}</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          ) : (
+            <Link to={secondaryHref} className="btn btn--outline-dark">
+              <span>{secondaryLabel}</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
     </section>

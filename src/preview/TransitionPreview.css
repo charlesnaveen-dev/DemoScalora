@@ -1,0 +1,588 @@
+/* ==========================================================================
+   SCALAROW — ISOLATED TRANSITION PREVIEW STYLES
+   Why Scalarow -> Cinematic Colour Transformation -> What We Build
+   Does NOT modify any production CSS, global styles, or design tokens.
+   ========================================================================== */
+
+.ct-preview {
+  position: relative;
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+/* Replicate .home-eyebrow from HomePage.css without importing HomePage.css */
+.ct-preview .home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
+  color: var(--ink-secondary);
+}
+
+/* Preserve exact Why Scalarow appearance while allowing seamless Phase A exit */
+.ct-preview .why-u {
+  padding-block: clamp(5rem, 8.5vw, 7.5rem) clamp(4.5rem, 7vw, 6.5rem);
+  background: linear-gradient(
+    165deg,
+    #EA8505 0%,
+    #F59311 46%,
+    #E88202 100%
+  );
+}
+
+.ct-preview .why-u__horizon-line,
+.ct-preview .why-u__horizon-accent {
+  transform: scaleX(1);
+}
+
+/* Remove the generic bottom gradient fade inside this preview */
+.ct-preview .why-u__bridge-bottom {
+  display: none;
+}
+
+/* ==========================================================================
+   PHASE A / B / C — CINEMATIC TRANSITION STAGE
+   ========================================================================== */
+.ct-stage {
+  position: relative;
+  z-index: 3;
+  margin-block-start: -1px;
+  background-color: transparent;
+}
+
+.ct-stage__pin {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Layer 1: Seamless Orange Field Curtain */
+.ct-orange-plane {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    172deg,
+    #E88202 0%,
+    #F38F0E 48%,
+    #E67E00 100%
+  );
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity;
+}
+
+/* Subtle architectural coordinate lines on the orange field */
+.ct-orange-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.ct-axis-line {
+  inline-size: min(88vw, var(--container-max));
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 17, 22, 0) 0%,
+    rgba(14, 17, 22, 0.24) 20%,
+    rgba(14, 17, 22, 0.24) 80%,
+    rgba(14, 17, 22, 0) 100%
+  );
+  transform-origin: center center;
+}
+
+.ct-axis-tick {
+  position: absolute;
+  inset-block-start: clamp(1.5rem, 4vh, 2.75rem);
+  inset-inline: var(--gutter);
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: rgba(14, 17, 22, 0.62);
+}
+
+/* Outgoing Oversized Editorial Typography ("WHY?") */
+.ct-bridge-out {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: clamp(0.5rem, 1.5vh, 1rem);
+  padding-block-end: clamp(2rem, 6vh, 4.5rem);
+  will-change: transform, opacity;
+}
+
+.ct-bridge-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(14, 17, 22, 0.9);
+  color: var(--ink-on-dark);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
+}
+
+.ct-bridge-kicker__dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 2px;
+  background-color: var(--brand-teal);
+}
+
+.ct-bridge-word-mask {
+  overflow: hidden;
+  padding-inline: 0.08em;
+  padding-block-end: 0.08em;
+  margin-block-end: -0.08em;
+}
+
+.ct-bridge-word--why {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.75rem, 2.2rem + 13vw, 13.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  color: #FFFFFF;
+  user-select: none;
+  will-change: transform;
+}
+
+.ct-bridge-q {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: #0E1116;
+  margin-inline-start: 0.03em;
+}
+
+/* Layer 2: Expanding Off-White Architectural Portal (#F7FAFA) */
+.ct-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-color: var(--bg-subtle);
+  display: grid;
+  place-items: center;
+  clip-path: inset(48% 36% 48% 36% round 22px);
+  will-change: clip-path;
+}
+
+/* Tactile architectural edge rim synced to portal expansion */
+.ct-portal__rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1.5px solid rgba(14, 17, 22, 0.14);
+  border-radius: 22px;
+  z-index: 2;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Incoming Oversized Editorial Typography ("WHAT WE BUILD") */
+.ct-bridge-in {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  will-change: transform, opacity;
+}
+
+.ct-bridge-in__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
+  color: var(--ink-muted);
+}
+
+.ct-bridge-in__dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 2px;
+  background-color: var(--brand-orange);
+}
+
+.ct-bridge-in__headline {
+  display: grid;
+  justify-items: center;
+  gap: 0.04em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 1.4rem + 8vw, 8.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+  color: var(--ink-primary);
+}
+
+.ct-line-mask {
+  overflow: hidden;
+  padding-block-end: 0.1em;
+  margin-block-end: -0.1em;
+  padding-inline: 0.05em;
+}
+
+.ct-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  will-change: transform;
+}
+
+.ct-line--accent {
+  color: var(--brand-orange);
+}
+
+.ct-line__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: clamp(42px, 5.2vw, 76px);
+  block-size: clamp(42px, 5.2vw, 76px);
+  border-radius: 50%;
+  background-color: var(--ink-primary);
+  color: #FFFFFF;
+  flex-shrink: 0;
+  margin-inline-start: 0.08em;
+}
+
+.ct-line__badge svg {
+  inline-size: 46%;
+  block-size: 46%;
+}
+
+/* ==========================================================================
+   PHASE D — WHAT WE BUILD REVEAL ENHANCEMENTS (Preserving exact layout)
+   ========================================================================== */
+.ct-preview .wwd-section {
+  position: relative;
+  z-index: 5;
+  margin-block-start: -20vh;
+  padding-block-start: clamp(2rem, 4vw, 3.25rem);
+  padding-block-end: clamp(5.5rem, 10vw, 9rem);
+  background-color: transparent;
+  border-block-end: none;
+}
+
+.ct-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block-end: 0.14em;
+  margin-block-end: -0.14em;
+}
+
+.ct-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Drawn architectural rules inside What We Build */
+.ct-preview .wwd-services {
+  position: relative;
+  border-block-start: none;
+}
+
+.ct-wwd-top-rule {
+  display: block;
+  inline-size: 100%;
+  block-size: 1px;
+  background-color: var(--rule-strong);
+  transform-origin: left center;
+}
+
+.ct-preview .wwd-service {
+  position: relative;
+  border-block-end: none;
+}
+
+.ct-service-rule {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: 1px;
+  background-color: var(--rule-light);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   MOBILE ADAPTATIONS (< 960px)
+   ========================================================================== */
+@media (max-width: 959px) {
+  .ct-preview .why-u {
+    padding-block: 4rem 3.5rem;
+  }
+
+  .ct-axis-tick {
+    inset-block-start: 1.15rem;
+    font-size: 0.72rem;
+  }
+
+  .ct-bridge-word--why {
+    font-size: clamp(4.1rem, 22vw, 6.5rem);
+  }
+
+  .ct-portal {
+    clip-path: inset(88% 4% 0% 4% round 26px);
+  }
+
+  .ct-bridge-in__headline {
+    font-size: clamp(2.65rem, 12.5vw, 4.4rem);
+    line-height: 0.96;
+  }
+
+  .ct-line__badge {
+    inline-size: clamp(34px, 9.5vw, 48px);
+    block-size: clamp(34px, 9.5vw, 48px);
+  }
+
+  .ct-preview .wwd-section {
+    margin-block-start: -14vh;
+    padding-block-start: clamp(1.75rem, 4vw, 2.75rem);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ct-stage__pin {
+    block-size: auto;
+    min-block-size: 46vh;
+  }
+
+  .ct-orange-plane {
+    display: none;
+  }
+
+  .ct-portal {
+    position: relative;
+    clip-path: none !important;
+    padding-block: 4rem;
+    border-block-start: 2px solid var(--brand-orange);
+  }
+
+  .ct-preview .wwd-section {
+    margin-block-start: 0;
+  }
+
+  .ct-word,
+  .ct-line,
+  .ct-bridge-word--why,
+  .ct-wwd-top-rule,
+  .ct-service-rule {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   FLOATING PREVIEW CONTROLS & MOBILE DEVICE FRAME SHELL
+   ========================================================================== */
+.ct-hud {
+  position: fixed;
+  inset-block-end: 1.1rem;
+  inset-inline-end: 1.1rem;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+}
+
+.ct-hud__panel {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 16px;
+  background-color: rgba(14, 17, 22, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 40px -12px rgba(14, 17, 22, 0.42);
+  color: #FFFFFF;
+}
+
+.ct-hud__divider {
+  inline-size: 1px;
+  block-size: 18px;
+  background-color: rgba(255, 255, 255, 0.16);
+  margin-inline: 0.15rem;
+}
+
+.ct-hud__phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-inline-size: 148px;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(255, 159, 28, 0.16);
+  color: #FFBF69;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ct-hud__phase-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background-color: var(--brand-orange);
+}
+
+.ct-hud__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 30px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ct-hud__btn:hover {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.ct-hud__btn.is-active {
+  background-color: var(--brand-orange);
+  color: #0E1116;
+  font-weight: 700;
+}
+
+.ct-hud__btn--ghost {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ct-hud__show-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background-color: rgba(14, 17, 22, 0.88);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(14, 17, 22, 0.35);
+}
+
+/* Mobile 390px Live Device Preview Shell */
+.ct-mobile-shell {
+  min-block-size: 100vh;
+  background: radial-gradient(circle at 50% 15%, #1E242E 0%, #0E1116 100%);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem 5rem;
+}
+
+.ct-mobile-device {
+  display: flex;
+  flex-direction: column;
+  inline-size: 390px;
+  max-inline-size: 100%;
+  block-size: min(844px, 86vh);
+  border-radius: 42px;
+  padding: 12px;
+  background-color: #161A22;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 36px 80px -18px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.ct-mobile-device__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.85rem 0.6rem;
+  color: rgba(255, 255, 255, 0.64);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.ct-mobile-device__notch {
+  inline-size: 86px;
+  block-size: 18px;
+  border-radius: 999px;
+  background-color: #090B0E;
+}
+
+.ct-mobile-device__iframe {
+  flex: 1;
+  inline-size: 100%;
+  border: 0;
+  border-radius: 30px;
+  background-color: #F7FAFA;
+}
+
+@media (max-width: 720px) {
+  .ct-hud {
+    inset-inline: 0.75rem;
+    inset-block-end: 0.75rem;
+    align-items: stretch;
+  }
+
+  .ct-hud__panel {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .ct-hud__jumps {
+    display: none;
+  }
+}

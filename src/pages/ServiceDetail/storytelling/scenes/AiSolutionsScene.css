@@ -1,0 +1,230 @@
+/* ==========================================================================
+   SCENE E — AI SOLUTIONS: "INFORMATION OVERLOAD"
+   Grounded editorial search & document workspace (zero sci-fi clichés):
+   mixed incoming sources, competing document versions, buried clause skim,
+   support queue buildup, and delayed decision card.
+   ========================================================================== */
+
+.ai-scene {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  overflow: hidden;
+  user-select: none;
+}
+
+.ai-stage {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 940px;
+  block-size: 100%;
+  max-block-size: 430px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: clamp(0.85rem, 2vw, 1.35rem);
+  align-items: stretch;
+}
+
+/* Main Document Search Workspace */
+.ai-workspace {
+  background-color: #FAFAF8;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.44);
+  color: #161A20;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-searchbar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.72rem 1rem;
+  background-color: #ECEEF1;
+  border-block-end: 1px solid #D3D8E0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: #161A20;
+}
+
+.ai-search-icon {
+  font-size: 0.85rem;
+  color: #6B7380;
+}
+
+.ai-search-query {
+  font-weight: 600;
+  color: #161A20;
+}
+
+.ai-search-caret {
+  display: inline-block;
+  inline-size: 1.5px;
+  block-size: 14px;
+  background-color: var(--brand-orange);
+}
+
+.ai-results {
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+  overflow: hidden;
+}
+
+.ai-source-row {
+  padding: 0.65rem 0.8rem;
+  border-radius: 5px;
+  border: 1px solid #E2E6EC;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ai-source-row.is-conflict {
+  border-color: var(--brand-orange);
+  background-color: rgba(255, 159, 28, 0.08);
+}
+
+.ai-source-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #161A20;
+}
+
+.ai-source-meta {
+  font-size: 0.68rem;
+  color: #6B7380;
+}
+
+.ai-source-badge {
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 600;
+  padding: 0.18rem 0.48rem;
+  border-radius: 3px;
+  background-color: #ECEEF1;
+  color: #464E5B;
+  white-space: nowrap;
+}
+
+/* Dense Document Excerpt Box */
+.ai-doc-preview {
+  margin-block-start: auto;
+  padding: 0.75rem 0.9rem;
+  border-radius: 5px;
+  background-color: #F4F5F7;
+  border: 1px solid #DCE0E6;
+  font-size: 0.7rem;
+  line-height: 1.55;
+  color: #5C6470;
+  opacity: 0;
+  max-block-size: 112px;
+  overflow: hidden;
+}
+
+.ai-doc-clause {
+  background-color: rgba(255, 159, 28, 0.24);
+  color: #161A20;
+  font-weight: 600;
+  padding-inline: 0.2rem;
+  border-radius: 2px;
+}
+
+/* Right Side: Waiting Queue & Stalled Decision */
+.ai-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ai-queue-panel {
+  background-color: #171C23;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.ai-panel-title {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.ai-ticket {
+  padding: 0.55rem 0.68rem;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-inline-start: 2px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.ai-decision-card {
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  background-color: #11151B;
+  border: 1px solid var(--brand-orange);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.ai-decision-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-orange-warm);
+}
+
+.ai-decision-copy {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 780px) {
+  .ai-stage {
+    grid-template-columns: 1fr;
+    max-block-size: 100%;
+  }
+  .ai-queue-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ai-scene {
+    padding: 0.85rem 0.7rem;
+  }
+  .ai-source-row:nth-child(n + 4) {
+    display: none;
+  }
+  .ai-doc-preview {
+    font-size: 0.66rem;
+    max-block-size: 88px;
+  }
+}

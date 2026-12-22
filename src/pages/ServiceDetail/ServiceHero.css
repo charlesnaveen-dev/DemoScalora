@@ -1,0 +1,285 @@
+/* ==========================================================================
+   SECTION 01 — SHARED SERVICE HERO (Full-Screen Centred Editorial + Geometric Backdrop)
+   ========================================================================== */
+.sd-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  min-block-size: calc(100vh - var(--header-height));
+  min-block-size: calc(100svh - var(--header-height));
+  background-color: #FAFAF8;
+  color: var(--ink-primary);
+  padding-block: clamp(1.75rem, 4.5svh, 4rem);
+  border-block-end: 1px solid rgba(14, 17, 22, 0.09);
+  scroll-margin-top: var(--header-height);
+}
+
+/* Static Subtle Grid & Outer-Edge Geometric Shapes */
+.sd-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sd-hero__grid-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sd-hero__shape-pos {
+  position: absolute;
+}
+
+.sd-hero__shape {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+/* Primary Orange — Upper-right corner, cropped beyond viewport edge */
+.sd-hero__shape-pos--orange-tr {
+  inline-size: 124px;
+  inset-block-start: -64px;
+  inset-inline-end: -76px;
+}
+
+.sd-hero__shape--orange-tr {
+  color: var(--brand-orange);
+  transform: rotate(14deg);
+}
+
+/* Primary Orange — Mid-left outer edge (desktop/laptop only so tablet & mobile stay clear) */
+.sd-hero__shape-pos--orange-ml {
+  display: none;
+}
+
+.sd-hero__shape--orange-ml {
+  color: var(--brand-orange);
+  transform: rotate(-18deg);
+}
+
+/* Secondary Teal — Lower-right outer edge, cropped cleanly */
+.sd-hero__shape-pos--teal-br {
+  inline-size: 132px;
+  inset-block-end: -74px;
+  inset-inline-end: -54px;
+}
+
+.sd-hero__shape--teal-br {
+  color: var(--brand-teal);
+  transform: rotate(24deg);
+}
+
+@media (min-width: 768px) {
+  .sd-hero__shape-pos--orange-tr {
+    inline-size: clamp(200px, 21vw, 290px);
+    inset-block-start: clamp(-110px, -7.5vw, -75px);
+    inset-inline-end: clamp(-120px, -6.5vw, -65px);
+  }
+
+  .sd-hero__shape-pos--teal-br {
+    inline-size: clamp(175px, 18vw, 250px);
+    inset-block-end: clamp(-115px, -8.5vw, -80px);
+    inset-inline-end: clamp(-10px, 4vw, 5.5rem);
+  }
+}
+
+@media (min-width: 960px) {
+  .sd-hero__shape-pos--orange-ml {
+    --shape-size: clamp(210px, 21vw, 300px);
+    display: block;
+    inline-size: var(--shape-size);
+    inset-block-start: calc(54% - var(--shape-size) / 2);
+    inset-inline-start: clamp(-160px, -10vw, -105px);
+  }
+}
+
+/* Subtle, one-shot downward entrance for background shapes only */
+@keyframes sd-shape-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sd-hero__shape-pos {
+    animation: sd-shape-enter 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sd-hero__shape-pos--orange-tr {
+    animation-delay: 0.06s;
+  }
+
+  .sd-hero__shape-pos--orange-ml {
+    animation-delay: 0.18s;
+  }
+
+  .sd-hero__shape-pos--teal-br {
+    animation-delay: 0.18s;
+  }
+
+  @media (min-width: 960px) {
+    .sd-hero__shape-pos--teal-br {
+      animation-delay: 0.28s;
+    }
+  }
+}
+
+/* Centred Foreground Content */
+.sd-hero__container {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+}
+
+.sd-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+}
+
+/* 1. Breadcrumb Navigation */
+.sd-hero__breadcrumb {
+  margin-block-end: clamp(0.9rem, 2.2svh, 1.85rem);
+}
+
+.sd-hero__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.sd-hero__crumbs > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sd-hero__crumbs > li + li::before {
+  content: "/";
+  content: "/" / "";
+  color: rgba(14, 17, 22, 0.32);
+  font-weight: 400;
+}
+
+.sd-hero__crumb-link,
+.sd-hero__crumb-current {
+  padding-block: 0.15rem;
+  border-radius: var(--radius-sm);
+}
+
+.sd-hero__crumb-link {
+  color: var(--ink-muted);
+  transition: color 0.18s ease;
+}
+
+.sd-hero__crumb-link:hover,
+.sd-hero__crumb-link:focus-visible {
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.sd-hero__crumb-current {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.sd-hero__crumb-current:hover,
+.sd-hero__crumb-current:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+/* 2. Main Service Headline */
+.sd-hero__title {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(2rem, 1.15rem + 3vw, 4.1rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  color: var(--ink-primary);
+  max-inline-size: 48rem;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  margin: 0;
+}
+
+/* 3. Supporting Description */
+.sd-hero__desc {
+  margin-block-start: clamp(0.9rem, 2svh, 1.75rem);
+  margin-inline: auto;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.1875rem);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--ink-secondary);
+  max-inline-size: 54ch;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* 4. Primary CTA */
+.sd-hero__actions {
+  margin-block-start: clamp(1.25rem, 2.8svh, 2.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Proportionally tighter vertical spacing on shorter laptop/mobile screens */
+@media (max-height: 680px) {
+  .sd-hero {
+    padding-block: 1.5rem;
+  }
+
+  .sd-hero__breadcrumb {
+    margin-block-end: 0.85rem;
+  }
+
+  .sd-hero__desc {
+    margin-block-start: 0.9rem;
+  }
+
+  .sd-hero__actions {
+    margin-block-start: 1.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .sd-hero__crumb-current[aria-current='page'] {
+    text-decoration: underline;
+    color: Highlight;
+  }
+
+  .sd-hero__backdrop {
+    display: none;
+  }
+}

@@ -44,11 +44,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  font-family: 'Inter', var(--font-body), system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: #464D59;
   margin-block-end: clamp(1.25rem, 2.2vw, 1.75rem);
 }
@@ -79,11 +79,12 @@
 }
 
 .services-hero__title {
-  font-family: 'Satoshi', 'General Sans', var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
   font-size: clamp(1.9rem, 1.05rem + 3vw, 4.15rem);
-  line-height: 1.08;
-  letter-spacing: -0.032em;
+  line-height: 1.03;
+  letter-spacing: var(--tracking-display);
+  text-transform: lowercase;
   color: #15171A;
   margin: 0;
 }
@@ -98,10 +99,10 @@
 
 .services-hero__desc {
   margin-block-start: clamp(1.25rem, 2.2vw, 1.85rem);
-  font-family: 'Inter', var(--font-body), system-ui, sans-serif;
-  font-weight: 400;
-  font-size: clamp(0.975rem, 0.92rem + 0.28vw, 1.15rem);
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1rem, 0.94rem + 0.28vw, 1.15rem);
+  line-height: var(--leading-body);
   color: #4A5260;
   max-inline-size: 62ch;
   text-wrap: pretty;
@@ -133,10 +134,10 @@
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: #464D59;
 }
 
@@ -163,10 +164,10 @@
   align-items: center;
   gap: 0.35rem 0.6rem;
   font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: #555E6D;
 }
 
@@ -181,20 +182,21 @@
 }
 
 .pillar-intro__monument {
-  font-family: 'Satoshi', 'General Sans', var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
   color: #15171A;
-  letter-spacing: -0.045em;
-  line-height: 0.88;
+  letter-spacing: var(--tracking-display);
+  text-transform: lowercase;
+  line-height: 0.9;
   margin: 0;
 }
 
 .pillar-intro__statement {
-  font-family: 'General Sans', var(--font-display), system-ui, sans-serif;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
   font-size: clamp(1.1875rem, 1.02rem + 0.62vw, 1.5625rem);
-  line-height: 1.38;
-  letter-spacing: -0.018em;
+  line-height: 1.42;
+  letter-spacing: var(--tracking-body);
   color: #262C36;
   text-wrap: pretty;
 }
@@ -696,10 +698,11 @@
 }
 
 .pillar-card__title {
-  font-family: 'General Sans', var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1rem, 0.94rem + 0.32vw, 1.2rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+  text-transform: lowercase;
   line-height: 1.2;
 }
 
@@ -723,10 +726,10 @@
 
 .pillar-card__tag {
   font-family: var(--font-display);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: #464D59;
 }
 
@@ -761,11 +764,12 @@
 }
 
 .pillar-card__headline {
-  font-family: 'General Sans', var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.78rem);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  font-weight: var(--weight-heading);
+  line-height: 1.14;
+  letter-spacing: var(--tracking-heading);
+  text-transform: lowercase;
   color: inherit;
   max-inline-size: 24ch;
   text-wrap: balance;
@@ -773,8 +777,10 @@
 
 .pillar-card__desc {
   margin-block-start: -0.4rem;
-  font-size: clamp(0.92rem, 0.89rem + 0.16vw, 1rem);
-  line-height: 1.58;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(0.95rem, 0.91rem + 0.16vw, 1.03125rem);
+  line-height: var(--leading-body);
   color: #464D59;
   max-inline-size: 46ch;
   text-wrap: pretty;
@@ -790,9 +796,10 @@
   align-items: center;
   gap: 0.65rem;
   font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 0.9125rem;
+  font-weight: var(--weight-cta);
+  letter-spacing: var(--tracking-cta);
+  text-transform: lowercase;
   color: inherit;
 }
 

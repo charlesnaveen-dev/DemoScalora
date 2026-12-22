@@ -1,176 +1,76 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import BrowserMockup, { BrowserComposition } from './BrowserMockup';
-import { DeviceStage } from './DeviceMockup';
+import BrowserMockup from './BrowserMockup';
 import MediaPicture from './MediaPicture';
 import './ProjectCard.css';
 
-const TYPE_LABELS = {
-  website: 'Website',
-  'web-app': 'Web App',
-  'mobile-app': 'Mobile App',
-  platform: 'Platform',
-  automation: 'Automation',
-};
+/**
+ * Shared neutral project tag pill list used across all three Work page projects.
+ */
+function ProjectTagList({ tags = [], ariaLabel }) {
+  if (!Array.isArray(tags) || tags.length === 0) return null;
 
-function resolveTypeLabel(type) {
-  return TYPE_LABELS[type] || 'Digital Product';
+  return (
+    <ul className="wc-tag-list" aria-label={ariaLabel}>
+      {tags.map((tag) => (
+        <li key={tag} className="wc-tag">
+          {tag}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 /**
- * Renders an authentic device or browser screenshot stage tailored to card variant.
+ * Dominant laptop mockup paired with a restrained corner-overlapping mobile phone
+ * for the featured Hutomate showcase.
  */
-function ProjectVisualStage({ project, variant = 'featured', priority = false }) {
-  const { type, thumbnail, secondaryThumbnail, heroVisual, aspectRatio } = project;
-  const primaryMedia = heroVisual?.primary || thumbnail;
-  const secondaryMedia = secondaryThumbnail || heroVisual?.secondary;
-  const mobileMedia = heroVisual?.mobile;
+function FeaturedLaptopStage({ primary, mobile, priority = false }) {
+  if (!primary) return null;
 
-  if (!primaryMedia) return null;
-
-  if (type === 'mobile-app') {
-    const mobileScreens = [thumbnail || primaryMedia, secondaryMedia].filter(Boolean);
-    return (
-      <DeviceStage
-        mode={variant === 'featured' && mobileScreens.length > 1 ? 'dual-hero' : 'pedestal'}
-        screens={mobileScreens}
-        priority={priority}
-      />
-    );
-  }
-
-  if (variant === 'grid') {
-    const resolvedAspect =
-      aspectRatio ||
-      (primaryMedia.width && primaryMedia.height
-        ? `${primaryMedia.width} / ${primaryMedia.height}`
-        : '16 / 10');
-
-    return (
-      <div
-        className="wc-grid-card__frame"
-        style={{ aspectRatio: resolvedAspect }}
-      >
-        <MediaPicture
-          media={primaryMedia}
-          lowPriority={!priority}
-          sizes="(max-width: 820px) 92vw, 44vw"
-          pictureClassName="wc-grid-card__picture"
-          className="wc-grid-card__img"
-        />
+  return (
+    <div className="wc-laptop-stage">
+      <div className="wc-laptop">
+        <div className="wc-laptop__lid">
+          <span className="wc-laptop__camera" aria-hidden="true" />
+          <div className="wc-laptop__screen">
+            <MediaPicture
+              media={primary}
+              eager={priority}
+              priority={priority}
+              sizes="(max-width: 1023px) 92vw, 48vw"
+              pictureClassName="wc-laptop__picture"
+              className="wc-laptop__img"
+            />
+          </div>
+        </div>
+        <div className="wc-laptop__base" aria-hidden="true" />
       </div>
-    );
-  }
 
-  if (mobileMedia) {
-    return (
-      <BrowserComposition
-        mode="hybrid"
-        primary={primaryMedia}
-        mobile={mobileMedia}
-        chrome="light"
-        aspectRatio={aspectRatio}
-        priority={priority}
-      />
-    );
-  }
-
-  if (secondaryMedia) {
-    return (
-      <BrowserComposition
-        mode="layered"
-        primary={primaryMedia}
-        secondary={secondaryMedia}
-        chrome="light"
-        aspectRatio={aspectRatio}
-        priority={priority}
-      />
-    );
-  }
-
-  return (
-    <BrowserMockup
-      media={primaryMedia}
-      variant="featured"
-      chrome="light"
-      aspectRatio={aspectRatio}
-      priority={priority}
-      showCaption={false}
-    />
-  );
-}
-
-/**
- * Renders services delivered chips shared across Featured and More Projects cards.
- */
-function ProjectServices({ services = [], projectTitle, compact = false }) {
-  if (!Array.isArray(services) || services.length === 0) return null;
-
-  return (
-    <div className={compact ? 'wc-services wc-services--compact' : 'wc-services'}>
-      {!compact && <span className="wc-meta-label">Services Delivered</span>}
-      <ul
-        className={compact ? 'wc-service-list wc-service-list--compact' : 'wc-service-list'}
-        aria-label={`Services delivered for ${projectTitle}`}
-      >
-        {services.map((service) => (
-          <li key={service} className="wc-service-chip">
-            {service}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/**
- * Renders the two mandatory independent CTAs for each project:
- * 1) Internal route to the project case study
- * 2) External link to the verified live deployed website
- */
-function ProjectActions({ project, compact = false }) {
-  const { slug, title, liveUrl } = project;
-  const compactClass = compact ? ' wc-btn--compact' : '';
-
-  return (
-    <div className={compact ? 'wc-actions wc-actions--compact' : 'wc-actions'}>
-      <Link
-        to={`/work/${slug}`}
-        className={`wc-btn wc-btn--primary${compactClass}`}
-        aria-label={`Read case study for ${title}`}
-      >
-        <span>Read Case Study</span>
-        <ArrowRight
-          size={compact ? 15 : 16}
-          className="wc-btn__arrow"
-          aria-hidden="true"
-        />
-      </Link>
-
-      {liveUrl && (
-        <a
-          href={liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`wc-btn wc-btn--secondary${compactClass}`}
-          aria-label={`Visit live website for ${title} (opens in a new tab)`}
-        >
-          <span>Visit Live Website</span>
-          <ArrowUpRight
-            size={compact ? 15 : 16}
-            className="wc-btn__ext"
-            aria-hidden="true"
-          />
-        </a>
+      {mobile && (
+        <div className="wc-phone">
+          <div className="wc-phone__chassis">
+            <span className="wc-phone__island" aria-hidden="true" />
+            <div className="wc-phone__screen">
+              <MediaPicture
+                media={mobile}
+                eager={priority}
+                sizes="(max-width: 560px) 72px, (max-width: 1023px) 96px, 108px"
+                pictureClassName="wc-phone__picture"
+                className="wc-phone__img"
+              />
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
 }
 
 /**
- * Work catalogue project card supporting two editorial presentations:
- * - "featured": wide horizontal spotlight card with left brief and right visual frame
- * - "grid": two-column card for the "More Projects" grid
+ * Editorial project card supporting two cohesive presentations:
+ * - "featured": split container (40% brief / 60% dominant laptop + corner phone)
+ * - "grid": equal two-column card with standardised light-grey browser frame
  */
 export default function ProjectCard({
   project,
@@ -180,49 +80,92 @@ export default function ProjectCard({
   if (!project) return null;
 
   const {
+    slug,
+    number,
     title,
     tagline,
+    cardTitle,
+    cardDescriptor,
     shortDescription,
-    type,
-    accent = 'orange',
-    industry,
+    cardDescription,
+    cardTags,
+    cardServices,
+    projectType,
     services = [],
+    liveUrl,
+    thumbnail,
+    heroVisual,
   } = project;
 
-  const typeLabel = resolveTypeLabel(type);
-  const displayTitle = tagline || title;
+  const displayTitle = cardTitle || tagline || title;
+  const displayDescription = cardDescription || shortDescription;
+  const displayTags =
+    Array.isArray(cardTags) && cardTags.length > 0
+      ? cardTags
+      : Array.isArray(cardServices) && cardServices.length > 0
+        ? cardServices
+        : services;
 
   if (variant === 'featured') {
+    const primaryMedia = heroVisual?.primary || thumbnail;
+    const mobileMedia = heroVisual?.mobile;
+
     return (
       <article
-        className={`wc-featured wc-card--accent-${accent}`}
+        className="wc-featured"
         data-reveal="true"
+        aria-labelledby={`project-title-${slug}`}
       >
         <div className="wc-featured__body">
-          <div className="wc-featured__badges">
-            <span className="wc-badge wc-badge--featured">Featured</span>
-            <span className="wc-badge wc-badge--neutral">{typeLabel}</span>
-            {industry && (
-              <span className="wc-badge wc-badge--neutral">{industry}</span>
+          <div className="wc-featured__top">
+            {number && (
+              <span className="tabular-num wc-project-num">{number}</span>
             )}
+
+            <ProjectTagList
+              tags={displayTags.slice(0, 3)}
+              ariaLabel={`Categories for ${title}`}
+            />
           </div>
 
-          <h2 className="wc-featured__title">{displayTitle}</h2>
+          <h2 id={`project-title-${slug}`} className="wc-featured__title">
+            {tagline || displayTitle}
+          </h2>
 
-          {shortDescription && (
-            <p className="wc-featured__desc">{shortDescription}</p>
+          {displayDescription && (
+            <p className="wc-featured__desc">{displayDescription}</p>
           )}
 
-          <ProjectServices services={services} projectTitle={title} />
+          <div className="wc-actions">
+            <Link
+              to={`/work/${slug}`}
+              className="wc-btn wc-btn--primary"
+              aria-label={`read case study for ${title}`}
+            >
+              <span>read case study</span>
+              <ArrowRight size={16} className="wc-btn__arrow" aria-hidden="true" />
+            </Link>
 
-          <ProjectActions project={project} />
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="wc-btn wc-btn--secondary"
+                aria-label={`visit live website for ${title} (opens in a new tab)`}
+              >
+                <span>visit live website</span>
+                <ArrowUpRight size={16} className="wc-btn__ext" aria-hidden="true" />
+              </a>
+            )}
+          </div>
         </div>
 
         <div className="wc-featured__visual">
-          <div className="wc-featured__frame">
-            <ProjectVisualStage
-              project={project}
-              variant="featured"
+          <div className="wc-featured__stage">
+            <FeaturedLaptopStage
+              primary={primaryMedia}
+              mobile={mobileMedia}
               priority={priority}
             />
           </div>
@@ -233,37 +176,72 @@ export default function ProjectCard({
 
   return (
     <article
-      className={`wc-grid-card wc-card--accent-${accent}`}
+      className="wc-grid-card"
       data-reveal-item="true"
+      aria-labelledby={`project-title-${slug}`}
     >
-      <div className="wc-grid-card__media">
-        <span className="wc-media-pill">{typeLabel}</span>
-        <div className="wc-grid-card__stage">
-          <ProjectVisualStage
-            project={project}
-            variant="grid"
-            priority={priority}
+      <Link
+        to={`/work/${slug}`}
+        className="wc-grid-card__media"
+        aria-label={`view case study for ${displayTitle}`}
+      >
+        <div className="wc-grid-card__browser">
+          <BrowserMockup
+            media={thumbnail || heroVisual?.primary}
+            variant="card"
+            chrome="light"
+            aspectRatio="16 / 10"
+            showCaption={false}
+            showTag={false}
+            lowPriority={!priority}
+            sizes="(max-width: 820px) 88vw, 42vw"
           />
         </div>
-      </div>
+      </Link>
 
       <div className="wc-grid-card__body">
-        {industry && (
-          <div className="wc-grid-card__meta">
-            <span className="wc-grid-card__industry">{industry}</span>
-          </div>
+        <div className="wc-grid-card__meta">
+          {number && (
+            <span className="tabular-num wc-project-num">{number}</span>
+          )}
+
+          {projectType && (
+            <span className="wc-tag wc-tag--concept">
+              {projectType.toLowerCase()}
+            </span>
+          )}
+        </div>
+
+        <div className="wc-grid-card__heading-group">
+          <h3 id={`project-title-${slug}`} className="wc-grid-card__title">
+            <Link to={`/work/${slug}`} className="wc-grid-card__title-link">
+              {displayTitle}
+            </Link>
+          </h3>
+
+          {cardDescriptor && (
+            <p className="wc-grid-card__descriptor">{cardDescriptor}</p>
+          )}
+        </div>
+
+        {displayDescription && (
+          <p className="wc-grid-card__desc">{displayDescription}</p>
         )}
 
-        <h3 className="wc-grid-card__title">{displayTitle}</h3>
-
-        {shortDescription && (
-          <p className="wc-grid-card__desc">{shortDescription}</p>
-        )}
-
-        <ProjectServices services={services} projectTitle={title} compact />
+        <ProjectTagList
+          tags={displayTags.slice(0, 3)}
+          ariaLabel={`Services for ${displayTitle}`}
+        />
 
         <div className="wc-grid-card__footer">
-          <ProjectActions project={project} compact />
+          <Link
+            to={`/work/${slug}`}
+            className="wc-text-link"
+            aria-label={`view case study for ${displayTitle}`}
+          >
+            <span>view case study</span>
+            <ArrowRight size={15} className="wc-text-link__arrow" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </article>

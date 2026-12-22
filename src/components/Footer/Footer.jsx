@@ -10,31 +10,6 @@ import { pillars, siteConfig } from '../../data/siteData';
 import { scrollToTop } from '../../utils/motion';
 import './Footer.css';
 
-function FooterMark() {
-  return (
-    <svg
-      className="footer-brand__mark"
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <rect
-        width="32"
-        height="32"
-        rx="7"
-        fill="#171B22"
-        stroke="rgba(255,255,255,0.16)"
-      />
-      <rect x="6" y="19" width="8" height="7" rx="1.5" fill="#2EC4B6" />
-      <rect x="12" y="12.5" width="8" height="7" rx="1.5" fill="#CBF3F0" />
-      <rect x="18" y="6" width="8" height="7" rx="1.5" fill="#FF9F1C" />
-    </svg>
-  );
-}
-
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
@@ -63,7 +38,6 @@ export default function Footer() {
         <div className="site-footer__top">
           <div className="site-footer__brand-col">
             <Link to="/" className="footer-brand">
-              <FooterMark />
               <span className="footer-brand__wordmark">{siteConfig.brand}</span>
             </Link>
             <p className="site-footer__intro">

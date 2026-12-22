@@ -34,25 +34,47 @@
   --rule-strong: rgba(14, 17, 22, 0.24);
   --rule-dark: rgba(255, 255, 255, 0.16);
 
-  /* Typography */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  /* Typography — Avant Garde Gothic Bold + Aktiv Grotesk Light inspired system */
+  --font-display: 'Satoshi', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Weights */
+  --weight-display: 700;
+  --weight-heading: 700;
+  --weight-subheading: 600;
+  --weight-body: 300;
+  --weight-body-medium: 400;
+  --weight-cta: 700;
+
+  /* Line Heights */
+  --leading-display: 1;
+  --leading-heading: 1.08;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+
+  /* Letter Spacing */
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.03em;
+  --tracking-cta: -0.02em;
+  --tracking-eyebrow: -0.01em;
+  --tracking-body: -0.005em;
 
   /* Fluid Scale — safe down to 360px without word clipping */
   --text-hero: clamp(2.35rem, 1.35rem + 4.4vw, 5.5rem);
-  --text-h1: clamp(2rem, 1.2rem + 3vw, 4rem);
-  --text-h2: clamp(1.625rem, 1.1rem + 2.1vw, 3rem);
+  --text-h1: clamp(2.1rem, 1.25rem + 3.2vw, 4.25rem);
+  --text-h2: clamp(1.65rem, 1.1rem + 2.2vw, 3.1rem);
   --text-h3: clamp(1.25rem, 1.05rem + 0.85vw, 1.875rem);
   --text-lead: clamp(1.0625rem, 0.98rem + 0.42vw, 1.375rem);
-  --text-body: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  --text-body: clamp(1rem, 0.96rem + 0.16vw, 1.125rem);
   --text-small: 0.875rem;
-  --text-eyebrow: 0.75rem;
+  --text-eyebrow: 0.875rem;
 
   /* Layout & Spacing */
   --container-max: 1360px;
   --gutter: clamp(1.25rem, 3vw, 3rem);
   --section-space: clamp(5rem, 9vw, 8.5rem);
-  --header-height: 76px;
+  --header-height: 92px;
+  --header-height-scrolled: 76px;
 
   /* Radii & Transitions */
   --radius-sm: 4px;

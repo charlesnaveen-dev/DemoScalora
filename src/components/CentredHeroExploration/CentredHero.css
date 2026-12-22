@@ -32,51 +32,7 @@
   overflow: hidden;
 }
 
-/* Smooth radial mask dissolving horizon wave lines softly behind the center text
-   while preserving full crispness along the left and right edges */
-.centred-hero__bg--horizon {
-  -webkit-mask-image: radial-gradient(
-    ellipse 58% 46% at 50% 48%,
-    rgba(0, 0, 0, 0.03) 0%,
-    rgba(0, 0, 0, 0.08) 30%,
-    rgba(0, 0, 0, 0.28) 54%,
-    rgba(0, 0, 0, 0.68) 78%,
-    rgba(0, 0, 0, 1) 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 58% 46% at 50% 48%,
-    rgba(0, 0, 0, 0.03) 0%,
-    rgba(0, 0, 0, 0.08) 30%,
-    rgba(0, 0, 0, 0.28) 54%,
-    rgba(0, 0, 0, 0.68) 78%,
-    rgba(0, 0, 0, 1) 100%
-  );
-}
-
-@media (min-width: 768px) {
-  .centred-hero__bg--horizon {
-    -webkit-mask-image: radial-gradient(
-      ellipse 44% 52% at 50% 48%,
-      rgba(0, 0, 0, 0.025) 0%,
-      rgba(0, 0, 0, 0.06) 24%,
-      rgba(0, 0, 0, 0.19) 46%,
-      rgba(0, 0, 0, 0.56) 68%,
-      rgba(0, 0, 0, 0.88) 86%,
-      rgba(0, 0, 0, 1) 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 44% 52% at 50% 48%,
-      rgba(0, 0, 0, 0.025) 0%,
-      rgba(0, 0, 0, 0.06) 24%,
-      rgba(0, 0, 0, 0.19) 46%,
-      rgba(0, 0, 0, 0.56) 68%,
-      rgba(0, 0, 0, 0.88) 86%,
-      rgba(0, 0, 0, 1) 100%
-    );
-  }
-}
-
-/* Soft central calm zone ensuring crisp readability without washing out outer wave lines */
+/* Soft central calm zone */
 .centred-hero__calm-veil {
   position: absolute;
   inset: 0;
@@ -216,10 +172,11 @@
   border: 1.5px solid #FF9F1C;
   background-color: #FF9F1C;
   color: #15171A;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 0.96875rem;
+  font-weight: var(--weight-cta);
+  letter-spacing: var(--tracking-cta);
+  text-transform: lowercase;
   box-shadow: 0 12px 28px -12px rgba(255, 159, 28, 0.5);
   transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.28s var(--ease-out-expo), box-shadow 0.22s ease;
 }
@@ -243,10 +200,11 @@
   border: 1px solid rgba(21, 23, 26, 0.22);
   background-color: rgba(250, 250, 248, 0.88);
   color: #15171A;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 0.96875rem;
+  font-weight: var(--weight-cta);
+  letter-spacing: var(--tracking-cta);
+  text-transform: lowercase;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -312,165 +270,6 @@
 .bg-triad__parallax-near {
   transform: translate3d(calc(var(--ch-px) * 20px), calc(var(--ch-py) * 14px), 0);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ==========================================================================
-   Background Treatment 2: Parametric Horizon Field
-   ========================================================================== */
-.bg-horizon-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  transform: translate3d(calc(var(--ch-px) * 12px), calc(var(--ch-py) * 8px), 0);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.bg-horizon__current {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Staggered horizontal wave drift across depth groups (no sudden turns or scaling) */
-  .bg-horizon__wave-x--soft-a {
-    animation: horizon-wave-x-a 29s ease-in-out -7s infinite alternate;
-  }
-  .bg-horizon__wave-x--soft-b {
-    animation: horizon-wave-x-b 25s ease-in-out -14s infinite alternate;
-  }
-  .bg-horizon__wave-x--crisp-a {
-    animation: horizon-wave-x-a 23s ease-in-out -5s infinite alternate;
-  }
-  .bg-horizon__wave-x--crisp-b {
-    animation: horizon-wave-x-b 27s ease-in-out -11s infinite alternate;
-  }
-  .bg-horizon__wave-x--teal-a {
-    animation: horizon-wave-x-a 21s ease-in-out -9s infinite alternate, horizon-opacity-soft 16s ease-in-out -3s infinite alternate;
-  }
-  .bg-horizon__wave-x--teal-b {
-    animation: horizon-wave-x-b 24s ease-in-out -16s infinite alternate;
-  }
-  .bg-horizon__wave-x--orange-soft {
-    animation: horizon-wave-x-c 26s ease-in-out -4s infinite alternate;
-  }
-  .bg-horizon__wave-x--orange-primary {
-    animation: horizon-wave-x-c 23s ease-in-out -10s infinite alternate, horizon-opacity-soft 19s ease-in-out -6s infinite alternate;
-  }
-
-  /* Decoupled vertical harmonic drift so curves weave organically */
-  .bg-horizon__wave-y--soft-a {
-    animation: horizon-wave-y-a 22s ease-in-out -4s infinite alternate;
-  }
-  .bg-horizon__wave-y--soft-b {
-    animation: horizon-wave-y-b 18s ease-in-out -9s infinite alternate;
-  }
-  .bg-horizon__wave-y--crisp-a {
-    animation: horizon-wave-y-a 17s ease-in-out -11s infinite alternate;
-  }
-  .bg-horizon__wave-y--crisp-b {
-    animation: horizon-wave-y-b 19s ease-in-out -3s infinite alternate;
-  }
-  .bg-horizon__wave-y--teal-a {
-    animation: horizon-wave-y-a 16s ease-in-out -2s infinite alternate;
-  }
-  .bg-horizon__wave-y--teal-b {
-    animation: horizon-wave-y-b 20s ease-in-out -7s infinite alternate;
-  }
-  .bg-horizon__wave-y--orange-soft {
-    animation: horizon-wave-y-c 19.5s ease-in-out -8s infinite alternate;
-  }
-  .bg-horizon__wave-y--orange-primary {
-    animation: horizon-wave-y-c 17.5s ease-in-out -5s infinite alternate;
-  }
-
-  /* Continuous left-to-right gentle digital current along select curves */
-  .bg-horizon__current {
-    display: inline;
-    opacity: 0;
-    animation:
-      horizon-current-reveal 1.4s ease-out 0.65s forwards,
-      horizon-current-flow var(--current-duration, 20s) linear var(--current-delay, 0s) infinite;
-  }
-}
-
-@keyframes horizon-wave-x-a {
-  from {
-    transform: translate3d(-16px, 0, 0);
-  }
-  to {
-    transform: translate3d(16px, 0, 0);
-  }
-}
-
-@keyframes horizon-wave-x-b {
-  from {
-    transform: translate3d(16px, 0, 0);
-  }
-  to {
-    transform: translate3d(-16px, 0, 0);
-  }
-}
-
-@keyframes horizon-wave-x-c {
-  from {
-    transform: translate3d(-12px, 0, 0);
-  }
-  to {
-    transform: translate3d(12px, 0, 0);
-  }
-}
-
-@keyframes horizon-wave-y-a {
-  from {
-    transform: translate3d(0, -5px, 0);
-  }
-  to {
-    transform: translate3d(0, 5px, 0);
-  }
-}
-
-@keyframes horizon-wave-y-b {
-  from {
-    transform: translate3d(0, 5.5px, 0);
-  }
-  to {
-    transform: translate3d(0, -5.5px, 0);
-  }
-}
-
-@keyframes horizon-wave-y-c {
-  from {
-    transform: translate3d(0, -4px, 0);
-  }
-  to {
-    transform: translate3d(0, 4px, 0);
-  }
-}
-
-@keyframes horizon-opacity-soft {
-  from {
-    opacity: 0.88;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes horizon-current-reveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes horizon-current-flow {
-  from {
-    stroke-dashoffset: var(--current-start, 180);
-  }
-  to {
-    stroke-dashoffset: var(--current-end, -1220);
-  }
 }
 
 /* ==========================================================================
@@ -554,7 +353,6 @@
   .bg-triad__parallax-far,
   .bg-triad__parallax-mid,
   .bg-triad__parallax-near,
-  .bg-horizon-svg,
   .bg-planes__sheet {
     transition: none;
   }

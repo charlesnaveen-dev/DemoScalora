@@ -1,0 +1,269 @@
+/* ==========================================================================
+   SCENE F — DIGITAL GROWTH: "MISSED OPPORTUNITIES"
+   Search result discovery -> landing page popup friction -> dead-end page ->
+   qualitative funnel drop-off trace (zero fake stats) & unconfigured tracking.
+   ========================================================================== */
+
+.dg-scene {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  overflow: hidden;
+  user-select: none;
+}
+
+.dg-stage {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 940px;
+  block-size: 100%;
+  max-block-size: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Top qualitative journey trace bar (zero invented percentages!) */
+.dg-trace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: 5px;
+  background-color: #10141A;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dg-trace__steps {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.dg-trace__node.is-on {
+  color: #FFFFFF;
+}
+
+.dg-trace__node.is-drop {
+  color: var(--brand-orange);
+}
+
+.dg-trace__tag {
+  padding: 0.2rem 0.52rem;
+  border-radius: 3px;
+  border: 1px solid var(--brand-orange);
+  background-color: rgba(255, 159, 28, 0.12);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--brand-orange-warm);
+  opacity: 0;
+  white-space: nowrap;
+}
+
+/* Stacked stage panels (SERP -> Landing -> Inbox Blind Spot) */
+.dg-canvas {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.dg-panel {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background-color: #FAFAF8;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.44);
+  color: #161A20;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  will-change: transform, opacity;
+}
+
+/* Panel 1: Search Results (SERP) */
+.dg-serp-bar {
+  padding: 0.68rem 1rem;
+  background-color: #ECEEF1;
+  border-block-end: 1px solid #D3D8E0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #161A20;
+}
+
+.dg-serp-list {
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dg-result {
+  padding: 0.7rem 0.85rem;
+  border-radius: 5px;
+  border: 1px solid #E2E6EC;
+  background-color: #FFFFFF;
+}
+
+.dg-result--you {
+  border-color: var(--brand-orange);
+  background-color: rgba(255, 159, 28, 0.06);
+}
+
+.dg-result__url {
+  font-size: 0.66rem;
+  color: #6B7380;
+}
+
+.dg-result__title {
+  margin-block-start: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #161A20;
+}
+
+.dg-result__desc {
+  margin-block-start: 0.18rem;
+  font-size: 0.72rem;
+  color: #5C6470;
+}
+
+/* Panel 2: Landing Page with Popup & Dead-end CTA */
+.dg-landing-body {
+  position: relative;
+  flex: 1;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dg-lp-h {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  color: #161A20;
+  max-inline-size: 26ch;
+}
+
+.dg-lp-p {
+  margin-block-start: 0.45rem;
+  font-size: 0.78rem;
+  color: #6B7380;
+  max-inline-size: 46ch;
+}
+
+.dg-lp-deadend {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid #E2E6EC;
+}
+
+.dg-lp-link {
+  padding: 0.35rem 0.7rem;
+  border-radius: 3px;
+  border: 1px solid #C8CED8;
+  font-size: 0.72rem;
+  color: #464E5B;
+}
+
+.dg-popup {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(14, 17, 22, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+}
+
+.dg-popup__box {
+  background-color: #FFFFFF;
+  border-radius: 6px;
+  padding: 1.15rem 1.4rem;
+  max-inline-size: 320px;
+  width: 100%;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.dg-popup__box strong {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: #161A20;
+}
+
+.dg-popup__box p {
+  margin-block-start: 0.3rem;
+  font-size: 0.72rem;
+  color: #6B7380;
+}
+
+/* Panel 3: Quiet Empty Inbox / Blind Spot */
+.dg-panel--empty {
+  background-color: #14181F;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 0.65rem;
+}
+
+.dg-empty-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.dg-empty-sub {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.62);
+  max-inline-size: 42ch;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .dg-scene {
+    padding: 0.85rem 0.7rem;
+  }
+  .dg-trace__steps span:nth-child(even) {
+    display: none;
+  }
+  .dg-trace__steps {
+    gap: 0.45rem;
+    font-size: 0.64rem;
+  }
+  .dg-trace__tag {
+    display: none;
+  }
+  .dg-serp-list {
+    padding: 0.8rem;
+  }
+  .dg-result:nth-child(2) {
+    display: none;
+  }
+  .dg-landing-body {
+    padding: 1.1rem;
+  }
+}

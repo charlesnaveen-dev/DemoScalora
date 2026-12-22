@@ -20,11 +20,6 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
       <div className="container">
         <div className="home-closing__grid" data-reveal>
           <div className="home-closing__main">
-            <span className="home-eyebrow home-eyebrow--on-dark">
-              <span className="home-eyebrow__dot" aria-hidden="true" />
-              <span>{homeClosingContent.eyebrow}</span>
-            </span>
-
             <h2 id={headingId} className="home-closing__headline">
               {homeClosingContent.headline}
             </h2>

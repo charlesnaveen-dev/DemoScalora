@@ -28,6 +28,9 @@ import bexleyDistributionDesktopJpg from '../assets/projects/bexley-lifescience/
 import bexleyContactDesktopWebp from '../assets/projects/bexley-lifescience/contact-enquiry-desktop.webp';
 import bexleyContactDesktopJpg from '../assets/projects/bexley-lifescience/contact-enquiry-desktop.jpg';
 
+import dwingsHomeDesktopWebp from '../assets/projects/dwings-live/hero-desktop.webp';
+import dwingsHomeDesktopJpg from '../assets/projects/dwings-live/hero-desktop.jpg';
+
 /**
  * Centralised portfolio project & case study registry for SCALAROW.
  * Assets are stored in `src/assets/projects/<project-slug>/` with explicit
@@ -37,24 +40,20 @@ export const workPageContent = {
   seo: {
     title: 'Work — Digital Craft & Case Studies | SCALAROW',
     description:
-      'Explore SCALAROW work across independent brand experiences and website demonstrations, including Hutomate and Bexley LifeScience.',
+      'Explore SCALAROW work across independent brand experiences, client platforms, and concept demonstrations, including Hutomate, Bexley LifeScience, and D-Wings.',
   },
   hero: {
     eyebrow: 'OUR WORK',
-    disciplineTag: 'WEB · SOFTWARE · AUTOMATION',
-    headlineLines: ['Digital craft built', 'for real operations'],
-    description:
-      'Websites, applications, and software architectures engineered with visual clarity and production discipline.',
-    primaryCta: { label: 'Explore Projects', href: '#work-showcase' },
-    secondaryCta: { label: 'Start a Project', href: '/contact' },
+    title: 'Recent Projects',
+    description: "Websites we've designed and built, from first idea to launch.",
   },
   closing: {
-    eyebrow: 'START A CONVERSATION',
-    title: 'Have something worth building?',
-    description:
-      'Tell us what you are planning to build or simplify. We will respond with practical perspective on design, architecture, and scope.',
-    primaryCta: { label: 'Start a Project', href: '/contact' },
-    secondaryCta: { label: 'Explore Services', href: '/services' },
+    eyebrow: null,
+    title: 'Have a project in mind?',
+    description: "Let's build something that moves your business forward.",
+    primaryCta: { label: 'start a project', href: '/contact' },
+    secondaryCta: { label: 'book a call', href: '/contact' },
+    secondaryVariant: 'link',
   },
 };
 
@@ -196,6 +195,19 @@ const bexleyMedia = {
   },
 };
 
+const dwingsMedia = {
+  homeHeroDesktop: {
+    webp: dwingsHomeDesktopWebp,
+    src: dwingsHomeDesktopJpg,
+    width: 1024,
+    height: 640,
+    urlLabel: 'd-wings.vercel.app',
+    pageLabel: 'Homepage Hero',
+    alt: 'D-Wings concept website homepage presenting The Poetry of Couture and bespoke craftsmanship over an editorial fashion campaign.',
+    caption: 'Editorial couture hero pairing campaign photography with restrained luxury typography.',
+  },
+};
+
 /**
  * Published portfolio entries (ordered intentionally: Hutomate first, Bexley second).
  *
@@ -210,6 +222,9 @@ export const projects = [
     classification: 'Independent Brand & Digital Experience',
     shortDescription:
       'An independent brand and multi-route digital experience presenting AI agents, workflow automation, Voice AI, 12 sector architectures, and a 5-phase delivery framework.',
+    cardDescription:
+      'An independent brand experience presenting AI agents, workflow automation, Voice AI and intelligent business solutions.',
+    cardTags: ['Website', 'AI Solutions', 'Automation'],
     type: 'website',
     layout: 'featured',
     aspectRatio: '16 / 10',
@@ -269,6 +284,8 @@ export const projects = [
         'Mapping distinct workflow applications across 12 industries without cluttering top-level navigation',
         'Surfacing delivery stages, human approval checkpoints, and non-training data boundaries clearly upfront',
       ],
+      visual: hutomateMedia.capabilitiesDesktop,
+      secondaryVisual: hutomateMedia.integratedExecutionDesktop,
     },
     approach: {
       eyebrow: '03 / DESIGN APPROACH',
@@ -423,15 +440,30 @@ export const projects = [
         },
       ],
     },
+    outcome: {
+      eyebrow: '08 / CONCLUSION',
+      heading: 'A cohesive digital blueprint for applied AI systems.',
+      summary:
+        'Hutomate brings together interactive capability flows, 12 industry routes, and a transparent 5-phase delivery framework into a single, inspectable web experience—clarifying complex automation engineering without generic hype.',
+      visual: {
+        mode: 'mobile-bleed',
+        primary: hutomateMedia.homeHeroMobile,
+      },
+    },
   },
   {
     slug: 'bexley-lifescience',
     number: '02',
     title: 'Bexley LifeScience',
     tagline: 'Bexley LifeScience — Pharmaceutical Distribution Showcase',
-    classification: 'Concept Project / Website Demonstration',
+    classification: 'Client Project',
     shortDescription:
       'A concept website demonstrating B2B pharmaceutical distribution clarity, a 9-formulation catalog architecture, statutory license visibility, and WhatsApp-based trade enquiry routing.',
+    cardTitle: 'Bexley LifeScience',
+    cardDescriptor: 'Pharmaceutical Distribution',
+    cardDescription:
+      'A professional digital experience designed to present pharmaceutical products, distribution capabilities and business enquiries clearly.',
+    cardServices: ['Website Design', 'Information Architecture', 'Frontend Engineering'],
     type: 'website',
     layout: 'asymmetric-left',
     aspectRatio: '16 / 10',
@@ -445,7 +477,7 @@ export const projects = [
     ],
     liveUrl: 'https://bexleylifescience.com',
     domain: 'bexleylifescience.com',
-    thumbnail: bexleyMedia.productsCatalogDesktop,
+    thumbnail: bexleyMedia.homeHeroDesktop,
     secondaryThumbnail: bexleyMedia.productDetailDesktop,
     heroVisual: {
       mode: 'browser-with-mobile',
@@ -492,6 +524,8 @@ export const projects = [
         'Explaining centralized Chennai dispatch logistics and daily order hours without dense prose',
         'Streamlining mobile product lookup and direct WhatsApp B2B enquiry initiation',
       ],
+      visual: bexleyMedia.productsCatalogDesktop,
+      secondaryVisual: bexleyMedia.productDetailDesktop,
     },
     approach: {
       eyebrow: '03 / ARCHITECTURAL APPROACH',
@@ -645,6 +679,163 @@ export const projects = [
           items: ['WebP Product Packshots', 'XML Sitemap & Robots', 'WhatsApp Deep-Link Routing', 'Vercel Hosting'],
         },
       ],
+    },
+    outcome: {
+      eyebrow: '08 / CONCLUSION',
+      heading: 'Structured pharmaceutical discovery built for clinical buyers.',
+      summary:
+        'By pairing transparent statutory credentials, dedicated formulation specification routes, and a direct WhatsApp enquiry builder, Bexley LifeScience demonstrates how regional healthcare distribution can feel clear, trustworthy, and fast on any device.',
+      visual: {
+        mode: 'mobile-bleed',
+        primary: bexleyMedia.productDetailMobile,
+      },
+    },
+  },
+  {
+    slug: 'd-wings',
+    number: '03',
+    title: 'D-Wings',
+    tagline: 'D-Wings — Editorial Couture & Fashion Experience',
+    classification: 'Concept Project / Website Demonstration',
+    projectType: 'Concept Project',
+    shortDescription:
+      'An editorial-inspired e-commerce concept experience designed for a contemporary fashion brand, pairing couture campaign imagery with calm collection browsing.',
+    cardTitle: 'D-Wings',
+    cardDescriptor: 'Fashion & Couture',
+    cardDescription:
+      'An editorial-inspired e-commerce concept combining couture campaign imagery with an elegant fashion browsing experience.',
+    cardServices: ['Creative Direction', 'Editorial UI/UX', 'Frontend Engineering'],
+    type: 'website',
+    layout: 'grid',
+    aspectRatio: '16 / 10',
+    accent: 'orange',
+    industry: 'Fashion & Couture',
+    services: [
+      'Creative Direction',
+      'Editorial UI/UX',
+      'E-Commerce Concept',
+      'Frontend Engineering',
+    ],
+    liveUrl: 'https://d-wings.vercel.app',
+    domain: 'd-wings.vercel.app',
+    thumbnail: dwingsMedia.homeHeroDesktop,
+    heroVisual: {
+      mode: 'browser-single',
+      primary: dwingsMedia.homeHeroDesktop,
+    },
+    overview: {
+      heading: 'An editorial digital storefront concept for contemporary couture',
+      paragraphs: [
+        'D-Wings is a concept website demonstration exploring how an independent fashion and couture label can present seasonal lookbooks, bespoke craftsmanship, and curated collections online without generic e-commerce clutter.',
+        'Built as an editorial-first storefront prototype, the experience balances full-bleed campaign photography, restrained serif and sans-serif typographic hierarchy, and distraction-free product discovery.',
+      ],
+      metadata: [
+        {
+          label: 'Classification',
+          value: 'Concept Project / Website Demonstration',
+        },
+        {
+          label: 'Domain Focus',
+          value: 'Editorial Fashion & Couture E-Commerce',
+        },
+        {
+          label: 'Disciplines',
+          value: 'Creative Direction, Editorial UI/UX, Frontend Engineering',
+        },
+        {
+          label: 'Live Reference',
+          value: 'd-wings.vercel.app',
+        },
+      ],
+    },
+    challenge: {
+      eyebrow: '02 / CONCEPT OBJECTIVES',
+      heading: 'Balancing editorial storytelling with effortless collection browsing.',
+      description:
+        'Fashion storefronts often force a trade-off between atmospheric brand campaigns and usable shopping flows. This concept demonstrates how editorial pacing and clean product presentation can coexist.',
+      painPoints: [
+        'Keeping full-bleed couture campaign photography legible alongside clear navigation and CTAs',
+        'Structuring collection discovery so garments feel curated rather than crowded in dense grids',
+        'Maintaining responsive visual rhythm across desktop widescreen and mobile viewports',
+        'Presenting bespoke craftsmanship and brand story without slowing down product browsing',
+      ],
+      visual: dwingsMedia.homeHeroDesktop,
+    },
+    approach: {
+      eyebrow: '03 / DESIGN APPROACH',
+      heading: 'Warm editorial tones, disciplined whitespace, and tactile visual framing.',
+      description:
+        'The concept pairs high-contrast editorial typography with generous breathing room, allowing garment textures, silhouettes, and bespoke details to lead the visual hierarchy.',
+      pillars: [
+        'Editorial hero framing with clear focal hierarchy over campaign imagery',
+        'Curated collection storytelling paired with clean product cards',
+        'Responsive layout structure tuned for both desktop lookbooks and mobile browsing',
+      ],
+      visual: {
+        mode: 'browser-single',
+        primary: dwingsMedia.homeHeroDesktop,
+      },
+    },
+    experienceShowcase: {
+      eyebrow: '04 / EXPERIENCE SHOWCASE',
+      heading: 'Editorial couture framing & restrained storefront pacing',
+      subheading:
+        'Captured from the live D-Wings concept demonstration at d-wings.vercel.app.',
+      anchorStory: {
+        title: 'The Poetry of Couture — Editorial Hero',
+        description:
+          'The opening viewport pairs full-bleed campaign photography with restrained serif display typography and clear primary navigation, setting a calm, luxury-led rhythm from the first screen.',
+        mode: 'browser-single',
+        screens: [dwingsMedia.homeHeroDesktop],
+      },
+    },
+    features: {
+      eyebrow: '05 / DEMONSTRATED STRUCTURE',
+      heading: 'Focused editorial storefront foundations',
+      intro:
+        'Every element in the concept is structured around visual restraint, typography, and clear browsing.',
+      items: [
+        {
+          number: '01',
+          title: 'Full-Bleed Campaign Hero',
+          tag: 'Editorial UI',
+          description:
+            'High-contrast serif display headline and minimal overlay controls preserve the impact of seasonal couture photography.',
+        },
+        {
+          number: '02',
+          title: 'Curated Collection Pacing',
+          tag: 'Discovery',
+          description:
+            'Generous whitespace and balanced proportions let individual pieces breathe instead of crowding the viewport.',
+        },
+      ],
+    },
+    techStack: {
+      eyebrow: '06 / TECHNICAL FOUNDATION',
+      heading: 'Frontend implementation details',
+      description:
+        'Delivered as a lightweight, responsive React web demonstration with optimized WebP campaign media.',
+      groups: [
+        {
+          category: 'Design & UI',
+          items: ['Editorial Art Direction', 'Serif + Sans Hierarchy', 'Responsive Breakpoints'],
+        },
+        {
+          category: 'Frontend & Delivery',
+          items: ['React', 'Responsive CSS Architecture', 'WebP Media Optimization', 'Vercel Hosting'],
+        },
+      ],
+    },
+    outcome: {
+      eyebrow: '07 / CONCLUSION',
+      heading: 'A calm, editorial-first fashion storefront concept.',
+      summary:
+        'D-Wings demonstrates how contemporary fashion brands can unite atmospheric lookbook storytelling with clean, accessible digital storefront structure.',
+      visual: {
+        mode: 'browser-single',
+        primary: dwingsMedia.homeHeroDesktop,
+      },
     },
   },
 ];

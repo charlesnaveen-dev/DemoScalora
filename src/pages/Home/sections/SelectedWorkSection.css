@@ -5,8 +5,9 @@
 
 .sw-section {
   scroll-margin-top: var(--header-height);
-  background-color: var(--bg-dark);
-  color: var(--ink-on-dark);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  border-block-start: 1px solid var(--rule-light);
   padding-block: clamp(3rem, 5.2vw, 4.75rem);
   overflow-x: clip;
 }
@@ -33,42 +34,21 @@
 
 .sw-header__heading {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: var(--weight-display);
   font-size: clamp(2rem, 1.35rem + 2.3vw, 3.35rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--ink-on-dark);
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
+  text-transform: lowercase;
+  color: var(--ink-primary);
   text-wrap: balance;
 }
 
-.sw-header__lead {
-  font-weight: 700;
-}
-
-.sw-header__highlight {
-  position: relative;
-  display: inline-block;
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  padding-block-end: 0.18em;
-}
-
-.sw-header__underline {
-  position: absolute;
-  inset-inline: -0.02em;
-  inset-block-end: 0;
-  inline-size: calc(100% + 0.04em);
-  block-size: 0.22em;
-  color: var(--brand-orange);
-  pointer-events: none;
-}
-
 .sw-header__subtext {
-  font-size: clamp(0.96rem, 0.92rem + 0.16vw, 1.05rem);
-  line-height: 1.6;
-  color: var(--ink-on-dark-muted);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.94rem + 0.16vw, 1.09375rem);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
   max-inline-size: 50ch;
   text-wrap: pretty;
 }
@@ -146,14 +126,14 @@
 .sw-carousel__frame {
   position: relative;
   border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(14, 17, 22, 0.12);
   background-color: #0c161d;
   overflow: hidden;
   transition: border-color 0.35s ease;
 }
 
 .sw-carousel--theme-bexley .sw-carousel__frame {
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(14, 17, 22, 0.16);
 }
 
 .sw-carousel__track {
@@ -258,10 +238,10 @@
   align-items: center;
   gap: 0.45rem 0.6rem;
   font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
 }
 
 .sw-slide__index {
@@ -309,9 +289,9 @@
   align-items: center;
   padding: 0.14rem 0.5rem;
   border-radius: 9999px;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.11em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
   color: #e6c697;
   background-color: rgba(255, 191, 105, 0.1);
   border: 1px solid rgba(255, 191, 105, 0.26);
@@ -320,9 +300,10 @@
 .sw-slide__title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 1.45rem + 1.85vw, 3rem);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-weight: var(--weight-display);
+  line-height: 1.03;
+  letter-spacing: var(--tracking-display);
+  text-transform: lowercase;
 }
 
 .sw-slide--hutomate .sw-slide__title {
@@ -338,8 +319,10 @@
 }
 
 .sw-slide__desc {
-  font-size: clamp(0.97rem, 0.94rem + 0.15vw, 1.0625rem);
-  line-height: 1.62;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.16vw, 1.09375rem);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
   max-inline-size: 40ch;
   text-wrap: pretty;
 }
@@ -367,9 +350,10 @@
   margin-block-start: 0.35rem;
   border-radius: 9999px;
   font-family: var(--font-display);
-  font-size: 0.9125rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 0.9375rem;
+  font-weight: var(--weight-cta);
+  letter-spacing: var(--tracking-cta);
+  text-transform: lowercase;
   white-space: nowrap;
   touch-action: manipulation;
   transition:
@@ -582,12 +566,12 @@
   inline-size: 8px;
   block-size: 8px;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(14, 17, 22, 0.22);
   transition: inline-size 0.26s var(--ease-out-expo), background-color 0.2s ease;
 }
 
 .sw-carousel__dot:hover::after {
-  background-color: rgba(255, 255, 255, 0.58);
+  background-color: rgba(14, 17, 22, 0.48);
 }
 
 .sw-carousel__dot.is-active::after {
@@ -602,11 +586,11 @@
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-muted);
 }
 
 .sw-carousel__counter-current {
-  color: var(--brand-orange);
+  color: var(--accent-amber-text);
 }
 
 .sw-carousel__counter-sep {

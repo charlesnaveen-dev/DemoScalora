@@ -5,25 +5,64 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
 import SeoHead from '../../components/SeoHead/SeoHead';
 import MagneticButton from '../../components/MagneticButton/MagneticButton';
-import {
-  CapabilityVisual,
-  ServiceHeroBackdrop,
-} from './ServiceSectionVisuals';
+import MediaPicture from '../../components/work/MediaPicture';
+import ServiceHero from './ServiceHero';
+import ServiceOfferings from './ServiceOfferings';
 import ServiceProblemStory from './ServiceProblemStory';
 import { SERVICE_DETAIL_CONTENT } from './serviceDetailContent';
 import { conceptProjects, servicesData } from '../../data/siteData';
-import { prefersReducedMotion, scrollToTarget, useGsapReveal } from '../../utils/motion';
+import { projects } from '../../data/projects';
+import { scrollToTarget, useGsapReveal } from '../../utils/motion';
 import './ServiceDetailPage.css';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+function resolveWorkShowcase(workConfig = []) {
+  return workConfig
+    .map((entry) => {
+      if (entry.source === 'project') {
+        const match = projects.find((item) => item.slug === entry.slug);
+        if (!match) return null;
+        const isConcept =
+          entry.isConcept ??
+          (match.projectType === 'Concept Project' ||
+            /concept/i.test(match.classification || ''));
+        return {
+          key: `project-${match.slug}`,
+          slug: match.slug,
+          title: match.title,
+          label: entry.label || match.projectType || match.classification,
+          summary: entry.summary || match.cardDescription || match.shortDescription,
+          highlights: entry.highlights || [],
+          thumbnail: match.thumbnail || null,
+          isConcept,
+          ctaLabel: isConcept ? 'View Concept' : 'View Project',
+        };
+      }
+
+      const concept = conceptProjects.find((item) => item.slug === entry.slug);
+      if (!concept) return null;
+      return {
+        key: `concept-${concept.slug}`,
+        slug: concept.slug,
+        title: entry.title || concept.title,
+        label: entry.label || concept.label || 'Concept Project',
+        summary: entry.summary || concept.summary,
+        highlights: entry.highlights || [],
+        thumbnail: null,
+        isConcept: true,
+        ctaLabel: 'View Concept',
+      };
+    })
+    .filter(Boolean);
+}
+
 export default function ServiceDetailPage() {
   const { slug } = useParams();
   const pageRef = useRef(null);
-  const heroRef = useRef(null);
-  const buildRef = useRef(null);
+  const faqTriggerRefs = useRef([]);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
   const service = servicesData.find((item) => item.slug === slug);
@@ -31,6 +70,7 @@ export default function ServiceDetailPage() {
 
   useEffect(() => {
     setOpenFaqIndex(0);
+    faqTriggerRefs.current = [];
   }, [slug]);
 
   useEffect(() => {
@@ -48,73 +88,6 @@ export default function ServiceDetailPage() {
     return () => window.clearTimeout(timer);
   }, [slug]);
 
-  // Subtle mount animation for Section 01 Hero (preserves immediate legibility)
-  useEffect(() => {
-    const heroEl = heroRef.current;
-    if (!heroEl || prefersReducedMotion()) return undefined;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      tl.from('[data-sd-hero-eyebrow]', {
-        y: 10,
-        duration: 0.48,
-        clearProps: 'transform',
-      })
-        .from(
-          '[data-sd-hero-line]',
-          {
-            y: 16,
-            duration: 0.62,
-            stagger: 0.08,
-            clearProps: 'transform',
-          },
-          '-=0.28'
-        )
-        .from(
-          '[data-sd-hero-desc]',
-          {
-            y: 12,
-            duration: 0.52,
-            clearProps: 'transform',
-          },
-          '-=0.34'
-        );
-    }, heroEl);
-
-    return () => ctx.revert();
-  }, [slug]);
-
-  // Clean staggered reveal for Section 02 (What We Build) 6-card grid
-  useEffect(() => {
-    const buildEl = buildRef.current;
-    if (!buildEl || prefersReducedMotion()) return undefined;
-
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray('[data-sd-build-card]', buildEl);
-      if (cards.length === 0) return;
-
-      gsap.from(cards, {
-        y: 20,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.07,
-        ease: 'power3.out',
-        immediateRender: false,
-        clearProps: 'all',
-        scrollTrigger: {
-          trigger: buildEl.querySelector('[data-sd-build-grid]') || buildEl,
-          start: 'top 90%',
-          once: true,
-          refreshPriority: 2,
-        },
-      });
-    }, buildEl);
-
-    return () => ctx.revert();
-  }, [slug]);
-
-  // Preserve GSAP ScrollTrigger reveal animations for preserved sections 04-08
   useGsapReveal(pageRef);
 
   if (!service || !detailContent) {
@@ -140,234 +113,229 @@ export default function ServiceDetailPage() {
     );
   }
 
-  const relatedProjects = conceptProjects.filter((project) =>
-    service.conceptProjectSlugs?.includes(project.slug)
-  );
+  const {
+    whatWeOffer,
+    problemStory,
+    whatYouGet,
+    deliveryProcess,
+    ourWork,
+    faqs,
+    cta,
+  } = detailContent;
+
+  const workItems = resolveWorkShowcase(ourWork?.items);
+  const faqItems = faqs || [];
+  const processSteps = deliveryProcess?.steps || [];
+  const benefitItems = whatYouGet?.items || [];
 
   const toggleFaq = (idx) => {
     setOpenFaqIndex((prev) => (prev === idx ? -1 : idx));
   };
 
-  const { hero, whatWeBuild, problemStory } = detailContent;
+  const handleFaqKeyDown = (event, idx) => {
+    const count = faqItems.length;
+    if (count === 0) return;
+
+    let nextIdx = null;
+    if (event.key === 'ArrowDown') {
+      nextIdx = (idx + 1) % count;
+    } else if (event.key === 'ArrowUp') {
+      nextIdx = (idx - 1 + count) % count;
+    } else if (event.key === 'Home') {
+      nextIdx = 0;
+    } else if (event.key === 'End') {
+      nextIdx = count - 1;
+    }
+
+    if (nextIdx !== null) {
+      event.preventDefault();
+      faqTriggerRefs.current[nextIdx]?.focus();
+    }
+  };
 
   return (
     <div ref={pageRef} key={service.slug} className="service-detail-page">
-      <SeoHead route={`/services/${service.slug}`} />
+      <SeoHead
+        route={`/services/${service.slug}`}
+        title={detailContent.seo?.title}
+        description={detailContent.seo?.description}
+      />
 
-      {/* SECTION 01 — CENTRED EDITORIAL HERO (Full Initial Viewport) */}
-      <section
-        ref={heroRef}
-        className="sd-hero"
-        aria-labelledby={`sd-hero-heading-${service.slug}`}
-      >
-        <div className="sd-hero__backdrop" aria-hidden="true">
-          <ServiceHeroBackdrop variant={detailContent.heroVisualVariant} />
-        </div>
-        <div className="sd-hero__veil" aria-hidden="true" />
+      {/* Hero — Service Introduction */}
+      <ServiceHero service={service} detailContent={detailContent} />
 
-        <div className="container sd-hero__container">
-          <div className="sd-hero__stack">
-            <nav
-              className="sd-hero__breadcrumb"
-              aria-label="Service breadcrumb"
-              data-sd-hero-eyebrow
-            >
-              <span className="sd-hero__mark" aria-hidden="true">
-                <span />
-                <span />
-              </span>
-              <ol className="sd-hero__crumbs">
-                <li>
-                  <Link to="/services" className="sd-hero__crumb-link">
-                    Services
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="sd-hero__crumb-sep">
-                  /
-                </li>
-                <li>
-                  <Link
-                    to={`/services#pillar-${detailContent.pillarSlug}`}
-                    className="sd-hero__crumb-link"
-                  >
-                    {detailContent.pillarLabel}
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="sd-hero__crumb-sep">
-                  /
-                </li>
-                <li aria-current="page" className="sd-hero__crumb-current">
-                  {service.title}
-                </li>
-              </ol>
-            </nav>
+      {/* 01 — What We Offer */}
+      <ServiceOfferings serviceSlug={service.slug} offerings={whatWeOffer} />
 
-            <h1 id={`sd-hero-heading-${service.slug}`} className="sd-hero__title">
-              {hero.headlineLines.map((line, idx) => {
-                const isLast = idx === hero.headlineLines.length - 1;
-                return (
-                  <span key={line} className="sd-hero__line" data-sd-hero-line>
-                    {line}
-                    {isLast && (
-                      <span className="sd-hero__period" aria-hidden="true">
-                        .
-                      </span>
-                    )}
-                  </span>
-                );
-              })}
-            </h1>
-
-            <p className="sd-hero__desc" data-sd-hero-desc>
-              {hero.description}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 02 — WHAT WE BUILD (6-Card Structured Capability Grid) */}
-      <section
-        ref={buildRef}
-        className="sd-build"
-        aria-labelledby={`sd-build-heading-${service.slug}`}
-      >
-        <div className="container">
-          <header className="sd-build__header" data-reveal>
-            <span className="eyebrow sd-build__eyebrow">{whatWeBuild.eyebrow}</span>
-            <h2 id={`sd-build-heading-${service.slug}`} className="sd-build__heading">
-              {whatWeBuild.heading}
-            </h2>
-            <p className="sd-build__sub">{whatWeBuild.description}</p>
-          </header>
-
-          <div className="sd-build__grid" data-sd-build-grid>
-            {whatWeBuild.items.map((item) => (
-              <article
-                key={item.id}
-                data-sd-build-card
-                className={`sd-build-card sd-build-card--${item.tone}`}
-              >
-                <div className="sd-build-card__head">
-                  <div className={`sd-build-card__visual sd-build-card__visual--${item.tone}`}>
-                    <CapabilityVisual visualKey={item.visualKey} tone={item.tone} />
-                  </div>
-                  <span className="tabular-num sd-build-card__num">{item.number}</span>
-                </div>
-
-                <h3 className="sd-build-card__title">{item.title}</h3>
-                <p className="sd-build-card__desc">{item.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 03 — BUSINESS PROBLEM SCROLLYTELLING */}
+      {/* 02 — Service-Specific Problem Storytelling */}
       <ServiceProblemStory serviceSlug={service.slug} problemStory={problemStory} />
 
-      {/* 4. What We Provide (Deliverables) & Key Features (Preserved) */}
-      <section id="service-deliverables" className="sd-scope">
-        <div className="container sd-scope__grid" data-reveal-group>
-          <div className="sd-scope__panel" data-reveal-item>
-            <span className="eyebrow">03 / WHAT WE PROVIDE</span>
-            <h2 className="display-h2 sd-scope__title">Deliverables</h2>
-            <ul className="sd-checklist">
-              {service.deliverables.map((item) => (
-                <li key={item} className="sd-checklist__item">
-                  <Check
-                    size={17}
-                    className="sd-checklist__icon"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="sd-scope__panel sd-scope__panel--features" data-reveal-item>
-            <span className="eyebrow eyebrow--amber">04 / CAPABILITIES</span>
-            <h2 className="display-h2 sd-scope__title">
-              Key features &amp; standards
-            </h2>
-            <ul className="sd-checklist">
-              {service.features.map((feature) => (
-                <li key={feature} className="sd-checklist__item">
-                  <Check
-                    size={17}
-                    className="sd-checklist__icon sd-checklist__icon--amber"
-                    aria-hidden="true"
-                  />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. 4-Step Process (Preserved) */}
-      <section className="sd-process">
+      {/* 03 — What You Get (Consolidated Deliverables & Benefits) */}
+      <section
+        id="service-deliverables"
+        className="sd-get"
+        aria-labelledby={`sd-get-heading-${service.slug}`}
+      >
         <div className="container">
           <div className="sd-section-head" data-reveal>
-            <span className="eyebrow">05 / HOW WE DELIVER</span>
-            <h2 className="display-h2 sd-section-head__title">
-              A clear 4-step process
+            <span className="eyebrow">03 / what you get</span>
+            <h2
+              id={`sd-get-heading-${service.slug}`}
+              className="display-h2 sd-section-head__title"
+            >
+              {whatYouGet?.heading || 'What you get'}
             </h2>
+            {whatYouGet?.intro && (
+              <p className="sd-section-head__sub">{whatYouGet.intro}</p>
+            )}
           </div>
 
-          <div className="sd-process__grid" data-reveal-group>
-            {service.process.map((item) => (
-              <article key={item.step} className="sd-process__step" data-reveal-item>
-                <span className="tabular-num sd-process__num">{item.step}</span>
-                <h3 className="display-h3 sd-process__title">{item.title}</h3>
-                <p className="sd-process__desc">{item.description}</p>
-              </article>
+          <ul className="sd-get__grid" data-reveal-group>
+            {benefitItems.map((item) => (
+              <li key={item.title} className="sd-get__item" data-reveal-item>
+                <div className="sd-get__head">
+                  <Check
+                    size={17}
+                    className="sd-get__icon"
+                    aria-hidden="true"
+                  />
+                  <h3 className="display-h3 sd-get__title">{item.title}</h3>
+                </div>
+                <p className="sd-get__desc">{item.description}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* 6. Relevant Concept Projects (Preserved) */}
-      {relatedProjects.length > 0 && (
-        <section className="sd-projects">
+      {/* 04 — How We Deliver */}
+      <section
+        id="how-we-deliver"
+        className="sd-process"
+        aria-labelledby={`sd-process-heading-${service.slug}`}
+      >
+        <div className="container">
+          <div className="sd-section-head" data-reveal>
+            <span className="eyebrow">04 / how we deliver</span>
+            <h2
+              id={`sd-process-heading-${service.slug}`}
+              className="display-h2 sd-section-head__title"
+            >
+              {deliveryProcess?.heading || 'How we deliver'}
+            </h2>
+            {deliveryProcess?.intro && (
+              <p className="sd-section-head__sub">{deliveryProcess.intro}</p>
+            )}
+          </div>
+
+          <ol className="sd-process__grid" data-reveal-group>
+            {processSteps.map((item) => (
+              <li
+                key={item.step}
+                className="sd-process__step"
+                data-reveal-item
+              >
+                <div className="sd-process__meta">
+                  <span className="tabular-num sd-process__num">{item.step}</span>
+                  <span className="sd-process__timeline">{item.timeline}</span>
+                </div>
+                <h3 className="display-h3 sd-process__title">{item.title}</h3>
+                <p className="sd-process__desc">{item.description}</p>
+              </li>
+            ))}
+          </ol>
+
+          {deliveryProcess?.note && (
+            <p className="sd-process__note" data-reveal>
+              {deliveryProcess.note}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* 05 — Our Work */}
+      {workItems.length > 0 && (
+        <section
+          id="service-work"
+          className="sd-projects"
+          aria-labelledby={`sd-work-heading-${service.slug}`}
+        >
           <div className="container">
             <div className="sd-section-head" data-reveal>
-              <span className="eyebrow eyebrow--amber">06 / ARCHITECTURE SHOWCASE</span>
-              <h2 className="display-h2 sd-section-head__title">
-                Relevant concept projects
+              <span className="eyebrow eyebrow--amber">05 / our work</span>
+              <h2
+                id={`sd-work-heading-${service.slug}`}
+                className="display-h2 sd-section-head__title"
+              >
+                {ourWork?.heading || 'Selected work and concepts'}
               </h2>
+              {ourWork?.intro && (
+                <p className="sd-section-head__sub">{ourWork.intro}</p>
+              )}
             </div>
 
-            <div className="sd-projects__grid" data-reveal-group>
-              {relatedProjects.map((project) => (
+            <div
+              className={`sd-projects__grid${
+                workItems.length === 1 ? ' sd-projects__grid--single' : ''
+              }`}
+              data-reveal-group
+            >
+              {workItems.map((project) => (
                 <article
-                  key={project.slug}
+                  key={project.key}
                   className="sd-project-card"
                   data-reveal-item
                 >
-                  <div className="sd-project-card__meta">
-                    <span className="sd-project-card__badge">{project.label}</span>
-                    <span className="eyebrow">{project.pillar}</span>
-                  </div>
-                  <h3 className="display-h3 sd-project-card__title">
-                    {project.title}
-                  </h3>
-                  <p className="sd-project-card__summary">{project.summary}</p>
-                  <div className="sd-project-card__stack">
-                    {project.techStack.slice(0, 4).map((tech) => (
-                      <span key={tech} className="sd-tech-tag">
-                        {tech}
+                  {project.thumbnail && (
+                    <Link
+                      to={`/work/${project.slug}`}
+                      className="sd-project-card__media"
+                      aria-label={`${project.ctaLabel}: ${project.title}`}
+                    >
+                      <MediaPicture
+                        media={project.thumbnail}
+                        sizes="(max-width: 767px) 92vw, 480px"
+                        className="sd-project-card__img"
+                      />
+                    </Link>
+                  )}
+
+                  <div className="sd-project-card__body">
+                    <div className="sd-project-card__meta">
+                      <span
+                        className={`sd-project-card__label${
+                          project.isConcept
+                            ? ' sd-project-card__label--concept'
+                            : ''
+                        }`}
+                      >
+                        {project.label}
                       </span>
-                    ))}
+                    </div>
+
+                    <h3 className="display-h3 sd-project-card__title">
+                      {project.title}
+                    </h3>
+                    <p className="sd-project-card__summary">{project.summary}</p>
+
+                    {project.highlights.length > 0 && (
+                      <ul className="sd-project-card__tags" aria-label="Focus areas">
+                        {project.highlights.map((tag) => (
+                          <li key={tag} className="sd-tech-tag">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <Link
+                      to={`/work/${project.slug}`}
+                      className="sd-project-card__link"
+                    >
+                      <span>{project.ctaLabel}</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
                   </div>
-                  <Link
-                    to={`/work/${project.slug}`}
-                    className="sd-project-card__link"
-                  >
-                    Inspect Architecture
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
                 </article>
               ))}
             </div>
@@ -375,21 +343,28 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
-      {/* 7. Accessible FAQ Accordion (Preserved) */}
-      <section className="sd-faq" aria-labelledby="sd-faq-heading">
+      {/* 06 — Frequently Asked Questions (Exactly 6) */}
+      <section
+        id="service-faq"
+        className="sd-faq"
+        aria-labelledby={`sd-faq-heading-${service.slug}`}
+      >
         <div className="container sd-faq__grid">
           <div className="sd-faq__intro" data-reveal>
-            <span className="eyebrow">07 / FAQ</span>
-            <h2 id="sd-faq-heading" className="display-h2 sd-section-head__title">
+            <span className="eyebrow">06 / frequently asked questions</span>
+            <h2
+              id={`sd-faq-heading-${service.slug}`}
+              className="display-h2 sd-section-head__title"
+            >
               Common questions
             </h2>
             <p className="sd-faq__sub">
-              Straight answers on scope, ownership, and how we work together.
+              Clear answers on what is included, pricing, timelines, and support.
             </p>
           </div>
 
           <div className="sd-faq__list" data-reveal>
-            {service.faq.map((item, idx) => {
+            {faqItems.map((item, idx) => {
               const isOpen = openFaqIndex === idx;
               const btnId = `faq-btn-${service.slug}-${idx}`;
               const panelId = `faq-panel-${service.slug}-${idx}`;
@@ -401,12 +376,16 @@ export default function ServiceDetailPage() {
                 >
                   <h3 className="sd-faq__q-wrap">
                     <button
+                      ref={(el) => {
+                        faqTriggerRefs.current[idx] = el;
+                      }}
                       type="button"
                       id={btnId}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       className="sd-faq__trigger"
                       onClick={() => toggleFaq(idx)}
+                      onKeyDown={(e) => handleFaqKeyDown(e, idx)}
                     >
                       <span className="sd-faq__question">{item.question}</span>
                       <ChevronDown
@@ -432,18 +411,23 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      {/* 8. Project Enquiry CTA (Preserved) */}
-      <section className="sd-cta">
+      {/* Final — Call to Action */}
+      <section className="sd-cta" aria-labelledby={`sd-cta-heading-${service.slug}`}>
         <div className="container sd-cta__inner" data-reveal>
-          <div>
-            <span className="eyebrow eyebrow--on-dark">READY TO BUILD</span>
-            <h2 className="display-h2 sd-cta__title">
-              Let&apos;s scope your {service.title} project.
+          <div className="sd-cta__copy">
+            <h2
+              id={`sd-cta-heading-${service.slug}`}
+              className="display-h2 sd-cta__title"
+            >
+              {cta?.headline || `Ready to discuss your ${service.title.toLowerCase()} project?`}
             </h2>
+            {cta?.description && (
+              <p className="sd-cta__desc">{cta.description}</p>
+            )}
           </div>
           <div className="sd-cta__actions">
             <MagneticButton as={Link} to="/contact" className="btn btn--primary">
-              Start an Enquiry
+              <span>{cta?.primaryLabel || 'Start a Conversation'}</span>
               <ArrowRight size={17} aria-hidden="true" />
             </MagneticButton>
             <MagneticButton as={Link} to="/services" className="btn btn--outline-dark">

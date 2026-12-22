@@ -1,0 +1,361 @@
+/* ==========================================================================
+   02 / WHY SCALAROW — Warm Orange & Crisp White Editorial Bento Experience
+   ========================================================================== */
+
+.why-u {
+  position: relative;
+  scroll-margin-top: var(--header-height);
+  background: linear-gradient(
+    165deg,
+    #EA8505 0%,
+    #F59311 48%,
+    #E67E00 100%
+  );
+  color: var(--ink-primary);
+  padding-block: clamp(3rem, 5vw, 4.75rem) clamp(5rem, 8.5vw, 7.5rem);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.why-u--seamless {
+  padding-block-end: clamp(4.5rem, 7vw, 6.5rem);
+  background: linear-gradient(
+    165deg,
+    #EA8505 0%,
+    #F59311 46%,
+    #E88202 100%
+  );
+}
+
+/* Expanding Horizon seam at the leading threshold of Why Scalarow */
+.why-u__horizon {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-1px);
+}
+
+.why-u__horizon-line {
+  inline-size: 100%;
+  block-size: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 17, 22, 0.15) 0%,
+    #0E1116 25%,
+    #0E1116 75%,
+    rgba(14, 17, 22, 0.15) 100%
+  );
+  transform-origin: center center;
+  transform: scaleX(0.04);
+}
+
+.why-u__horizon-accent {
+  inline-size: 100%;
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 159, 28, 0.85) 50%,
+    transparent 100%
+  );
+  transform-origin: center center;
+  transform: scaleX(0.04);
+  opacity: 0.85;
+}
+
+.why-u__bridge-bottom {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: clamp(3.5rem, 6vw, 5.5rem);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(230, 126, 0, 0) 0%,
+    rgba(247, 250, 250, 0.55) 62%,
+    #F7FAFA 100%
+  );
+}
+
+.why-u__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   01. Opening Composition: Building Illustration on Left + "Why Scalarow?" on Right
+   -------------------------------------------------------------------------- */
+.why-u__opening {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .why-u__opening {
+    grid-template-columns: auto minmax(0, 34rem);
+    justify-content: center;
+    gap: clamp(1.75rem, 3.6vw, 3.25rem);
+    max-inline-size: 64rem;
+    margin-inline: auto;
+  }
+}
+
+.why-u__qmark-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.why-u__visual-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(210px, 60vw, 290px);
+  aspect-ratio: 420 / 520;
+  will-change: transform;
+}
+
+@media (min-width: 900px) {
+  .why-u__visual-stage {
+    inline-size: clamp(275px, 24.5vw, 352px);
+  }
+}
+
+.why-u__visual-picture {
+  position: relative;
+  z-index: 1;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.why-u__visual-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.why-u__copy-col {
+  display: grid;
+  gap: 0.95rem;
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .why-u__copy-col {
+    padding-block-start: clamp(1rem, 2.4vw, 2rem);
+  }
+}
+
+.why-u__title {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(2.35rem, 1.45rem + 3.2vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.why-u__intro {
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 0.98rem + 0.24vw, 1.1875rem);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-body);
+  color: #15171A;
+  max-inline-size: 44ch;
+}
+
+.why-u__meta-line {
+  margin-block-start: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  color: rgba(20, 22, 26, 0.78);
+}
+
+/* --------------------------------------------------------------------------
+   02. Asymmetric Orange-and-White Bento Differentiators
+   -------------------------------------------------------------------------- */
+.why-u__bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: stretch;
+}
+
+.why-u__bento-left {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+@media (min-width: 680px) {
+  .why-u__bento-left {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why-u__card--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 960px) {
+  .why-u__bento {
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.82fr);
+  }
+}
+
+.why-u__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.45rem, 2.8vw, 2.25rem);
+  border-radius: 22px;
+  background-color: var(--bg-canvas);
+  border: 1px solid rgba(14, 17, 22, 0.08);
+  box-shadow:
+    0 20px 44px -22px rgba(14, 17, 22, 0.2),
+    0 4px 12px -4px rgba(14, 17, 22, 0.08);
+  transition:
+    transform 0.32s var(--ease-out-expo),
+    box-shadow 0.32s var(--ease-out-expo),
+    border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .why-u__card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 28px 54px -22px rgba(14, 17, 22, 0.26),
+      0 8px 18px -6px rgba(14, 17, 22, 0.1);
+  }
+}
+
+.why-u__card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.why-u__card-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 36px;
+  min-block-size: 28px;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-aqua-soft);
+  color: var(--accent-teal-text);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.why-u__card--orange .why-u__card-num {
+  background-color: #FFF4E5;
+  color: var(--accent-amber-text);
+}
+
+.why-u__card--dark .why-u__card-num {
+  background-color: var(--bg-dark);
+  color: var(--brand-orange);
+}
+
+.why-u__card-tag {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
+  color: var(--ink-muted);
+}
+
+.why-u__card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.08rem + 0.65vw, 1.75rem);
+  font-weight: var(--weight-heading);
+  line-height: 1.12;
+  letter-spacing: var(--tracking-heading);
+  text-transform: lowercase;
+  color: var(--ink-primary);
+}
+
+.why-u__card-title--tall {
+  font-size: clamp(1.55rem, 1.2rem + 0.95vw, 2.15rem);
+}
+
+.why-u__card-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 0.94rem + 0.16vw, 1.0625rem);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+  max-inline-size: 46ch;
+}
+
+.why-u__card--tall {
+  justify-content: space-between;
+}
+
+.why-u__card-tall-body {
+  display: grid;
+  gap: 0.85rem;
+  margin-block: auto;
+  padding-block: 0.75rem;
+}
+
+.why-u__card-tall-accent {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px dashed var(--rule-light);
+}
+
+.why-u__tall-line {
+  inline-size: 18px;
+  block-size: 2.5px;
+  border-radius: 999px;
+  background-color: var(--brand-teal);
+}
+
+.why-u__tall-pill {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
+  color: var(--accent-teal-text);
+}
+
+/* --------------------------------------------------------------------------
+   03. Reduced Motion Fallbacks
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .why-u__horizon {
+    display: none;
+  }
+
+  .why-u__card {
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+}

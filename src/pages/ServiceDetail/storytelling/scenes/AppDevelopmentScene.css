@@ -1,0 +1,360 @@
+/* ==========================================================================
+   SCENE B — APPLICATION DEVELOPMENT: "DISCONNECTED WORK"
+   Multi-window desktop workspace with Operations Portal, Email Inbox,
+   manual copy-paste handoff, and handheld Mobile App sync mismatch.
+   ========================================================================== */
+
+.ad-scene {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.8vw, 2.25rem);
+  overflow: hidden;
+  user-select: none;
+}
+
+.ad-stage {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 940px;
+  block-size: 100%;
+  max-block-size: 430px;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Base app window styling */
+.ad-win {
+  position: absolute;
+  border-radius: 7px;
+  background-color: #FAFAF8;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.46);
+  color: #161A20;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  will-change: transform, opacity;
+}
+
+.ad-win__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  background-color: #ECEEF1;
+  border-block-end: 1px solid #D5DAE2;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #2A313D;
+}
+
+.ad-win__app-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6B7380;
+}
+
+.ad-win__body {
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+/* Window 1: Operations Portal */
+.ad-win--portal {
+  top: 22px;
+  left: 24px;
+  inline-size: min(470px, 60%);
+  block-size: 318px;
+  z-index: 2;
+}
+
+.ad-field-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: center;
+  padding-block: 0.35rem;
+  border-block-end: 1px solid #ECEEF1;
+  font-size: 0.74rem;
+}
+
+.ad-field-label {
+  color: #6E7684;
+  font-weight: 500;
+}
+
+.ad-field-val {
+  color: #161A20;
+  font-weight: 600;
+  position: relative;
+}
+
+.ad-field-input {
+  padding: 0.38rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid #CFD5DE;
+  background-color: #FFFFFF;
+  font-size: 0.74rem;
+  color: #828A97;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.ad-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  background-color: #ECEEF1;
+  color: #464E5B;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  inline-size: fit-content;
+}
+
+.ad-status-pill.is-warn {
+  background-color: rgba(255, 159, 28, 0.18);
+  color: #8A4A00;
+  border: 1px solid var(--brand-orange);
+}
+
+.ad-portal-footer {
+  margin-block-start: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-start: 0.5rem;
+  font-size: 0.68rem;
+  color: #6E7684;
+}
+
+/* Window 2: Email Inbox */
+.ad-win--mail {
+  top: 22px;
+  right: 22px;
+  inline-size: min(410px, 50%);
+  block-size: 256px;
+  z-index: 3;
+}
+
+.ad-mail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-block-end: 0.55rem;
+  border-block-end: 1px solid #ECEEF1;
+}
+
+.ad-mail-subject {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #161A20;
+}
+
+.ad-mail-from {
+  font-size: 0.68rem;
+  color: #6B7380;
+}
+
+.ad-mail-body {
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: #3A424E;
+}
+
+.ad-mail-select {
+  display: inline;
+  padding: 0.08rem 0.22rem;
+  border-radius: 2px;
+  background-color: transparent;
+  font-weight: 600;
+  color: #161A20;
+}
+
+/* Flying Copy-Paste Card */
+.ad-clip-ghost {
+  position: absolute;
+  top: 165px;
+  left: 52%;
+  z-index: 12;
+  padding: 0.35rem 0.65rem;
+  border-radius: 3px;
+  background-color: #11151B;
+  border: 1px solid var(--brand-orange);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Window 3: Mobile Field App */
+.ad-win--phone {
+  bottom: 10px;
+  right: 16px;
+  inline-size: 186px;
+  block-size: 258px;
+  border-radius: 16px;
+  background-color: #0D1015;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 7px;
+  z-index: 5;
+}
+
+.ad-phone-inner {
+  background-color: #FAFAF8;
+  border-radius: 10px;
+  flex: 1;
+  padding: 0.75rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.ad-phone-notch {
+  inline-size: 38px;
+  block-size: 4px;
+  border-radius: 999px;
+  background-color: #CBD1DB;
+  margin-inline: auto;
+}
+
+.ad-phone-title {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #161A20;
+}
+
+.ad-phone-row {
+  padding: 0.45rem 0.5rem;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E6EC;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ad-phone-row span {
+  font-size: 0.62rem;
+  color: #6B7380;
+}
+
+.ad-phone-row strong {
+  font-size: 0.7rem;
+  color: #161A20;
+}
+
+.ad-phone-alert {
+  margin-block-start: auto;
+  padding: 0.4rem 0.5rem;
+  border-radius: 3px;
+  background-color: rgba(255, 159, 28, 0.18);
+  border: 1px solid var(--brand-orange);
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #8A4A00;
+  text-align: center;
+  opacity: 0;
+}
+
+/* Mismatch Callout Badge */
+.ad-friction-bar {
+  position: absolute;
+  bottom: 18px;
+  left: 24px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 3px;
+  background-color: #11151B;
+  border: 1px solid var(--brand-orange);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+}
+
+.ad-friction-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  background-color: var(--brand-orange);
+}
+
+/* Responsive Tablet & Mobile Simplification */
+@media (max-width: 780px) {
+  .ad-win--portal {
+    left: 10px;
+    top: 12px;
+    inline-size: 74%;
+    block-size: 270px;
+  }
+  .ad-win--mail {
+    right: 10px;
+    top: 48px;
+    inline-size: 68%;
+    block-size: 230px;
+  }
+  .ad-win--phone {
+    right: 14px;
+    bottom: 12px;
+    inline-size: 162px;
+    block-size: 224px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ad-scene {
+    padding: 0.75rem;
+  }
+  .ad-stage {
+    max-block-size: 100%;
+  }
+  .ad-win--portal {
+    top: 8px;
+    left: 0;
+    inline-size: 100%;
+    block-size: 225px;
+  }
+  .ad-win--mail {
+    top: 76px;
+    right: 0;
+    inline-size: 94%;
+    block-size: 196px;
+  }
+  .ad-win--phone {
+    right: 4px;
+    bottom: 44px;
+    inline-size: 162px;
+    block-size: 195px;
+  }
+  .ad-friction-bar {
+    left: 0;
+    bottom: 4px;
+    font-size: 0.68rem;
+  }
+}

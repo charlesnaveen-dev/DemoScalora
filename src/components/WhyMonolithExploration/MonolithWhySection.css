@@ -1,0 +1,387 @@
+/* ==========================================================================
+   SCALAROW — Direction 01: The Parametric Monolith
+   Unboxed darkroom studio composition honoring exact Scalarow design tokens.
+   Zero rounded card boxes, zero decorative blobs, crisp spatial typography.
+   ========================================================================== */
+
+.monolith-why {
+  position: relative;
+  scroll-margin-top: var(--header-height);
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-image:
+    radial-gradient(
+      680px 520px at 72% 48%,
+      rgba(255, 159, 28, 0.055) 0%,
+      rgba(255, 159, 28, 0) 66%
+    ),
+    radial-gradient(
+      560px 440px at 76% 74%,
+      rgba(46, 196, 182, 0.045) 0%,
+      rgba(46, 196, 182, 0) 72%
+    );
+}
+
+.monolith-why__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.038;
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+.monolith-why__track {
+  position: relative;
+  z-index: 1;
+}
+
+.monolith-why__sticky {
+  padding-block: clamp(56px, 8vw, 92px);
+}
+
+@media (min-width: 992px) {
+  .monolith-why__track {
+    min-height: clamp(1460px, 192svh, 1880px);
+  }
+
+  .monolith-why__sticky {
+    position: sticky;
+    top: var(--header-height);
+    min-height: calc(100svh - var(--header-height));
+    display: flex;
+    align-items: center;
+    padding-block: clamp(32px, 4.5vh, 56px);
+  }
+}
+
+.monolith-why__inner {
+  width: 100%;
+  max-width: 1280px;
+}
+
+.monolith-why__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(36px, 5vw, 56px);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .monolith-why__grid {
+    grid-template-columns: minmax(420px, 510px) minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 72px);
+  }
+}
+
+/* ---------- LEFT COLUMN: Mixed Display Typography ---------- */
+
+.monolith-why__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.monolith-why__eyebrow {
+  margin-block-end: 18px;
+}
+
+.monolith-why__headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 3.25vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  color: var(--ink-on-dark);
+}
+
+.monolith-why__line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+}
+
+.monolith-why__line-inner {
+  display: block;
+}
+
+.monolith-why__serif-italic {
+  position: relative;
+  display: inline-block;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.05em;
+  letter-spacing: -0.015em;
+  color: #fff4e4;
+  padding-bottom: 0.14em;
+}
+
+.monolith-why__serif-rule {
+  position: absolute;
+  left: 0.03em;
+  right: 0.03em;
+  bottom: 0.01em;
+  height: 2px;
+  border-radius: 99px;
+  background-color: var(--brand-orange);
+}
+
+.monolith-why__support {
+  margin: 20px 0 0;
+  font-size: clamp(0.95rem, 1.02vw, 1.02rem);
+  line-height: 1.65;
+  color: var(--ink-on-dark-muted);
+  max-width: 44ch;
+}
+
+/* ---------- BARE HAIRLINE MANIFESTO LEDGER (01–03) ---------- */
+
+.monolith-ledger {
+  width: 100%;
+  margin-top: clamp(30px, 4.2vh, 44px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.monolith-ledger__item {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Sharp active hairline accent */
+.monolith-ledger__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background-color: var(--brand-orange);
+  transform: scaleY(0);
+  transform-origin: top center;
+  opacity: 0;
+  transition: transform 0.38s var(--ease-out-expo), opacity 0.28s ease;
+}
+
+.monolith-ledger__item.is-active::before {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.monolith-ledger__trigger {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 4px 18px 18px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.56);
+  transition: color 0.25s ease;
+}
+
+.monolith-ledger__trigger:hover {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.monolith-ledger__item.is-active .monolith-ledger__trigger {
+  padding-bottom: 10px;
+  color: var(--ink-on-dark);
+}
+
+.monolith-ledger__trigger:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.monolith-ledger__num {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.46);
+  transition: color 0.25s ease;
+}
+
+.monolith-ledger__item.is-active .monolith-ledger__num {
+  color: var(--brand-orange);
+}
+
+.monolith-ledger__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.35vw, 1.32rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.monolith-ledger__role {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.monolith-ledger__trigger:hover .monolith-ledger__role {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.monolith-ledger__item.is-active .monolith-ledger__role {
+  color: var(--brand-teal);
+}
+
+@media (max-width: 479px) {
+  .monolith-ledger__role {
+    display: none;
+  }
+}
+
+/* Pure CSS grid-row accordion expansion (zero height jump, zero card clutter) */
+.monolith-ledger__expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.44s var(--ease-out-expo),
+    opacity 0.34s ease;
+}
+
+.monolith-ledger__item.is-active .monolith-ledger__expand {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.monolith-ledger__expand-inner {
+  overflow: hidden;
+  padding-left: 44px;
+}
+
+.monolith-ledger__desc {
+  margin: 0;
+  padding-bottom: 10px;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #c6d0db;
+  max-width: 40ch;
+}
+
+.monolith-ledger__layer-meta {
+  display: block;
+  padding-bottom: 18px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 191, 105, 0.72);
+}
+
+/* ---------- RIGHT COLUMN: Open-Space Architectural Sculpture ---------- */
+
+.monolith-why__right {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.monolith-sculpture {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  max-height: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 991px) {
+  .monolith-sculpture {
+    aspect-ratio: 4 / 3;
+    max-height: 440px;
+  }
+}
+
+.monolith-sculpture__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.monolith-sculpture__legend {
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.monolith-sculpture__tag {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.44);
+  transition: color 0.32s ease;
+}
+
+.monolith-sculpture__tag.is-active {
+  color: var(--brand-orange-warm);
+}
+
+@media (max-width: 639px) {
+  .monolith-sculpture__legend {
+    justify-content: center;
+    left: 0;
+    right: 0;
+    gap: 10px;
+  }
+}
+
+/* ---------- Reduced Motion Safety ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .monolith-why__track {
+    min-height: auto;
+  }
+
+  .monolith-why__sticky {
+    position: relative;
+    top: 0;
+    min-height: auto;
+    padding-block: 56px;
+  }
+
+  .monolith-why__line-inner,
+  .monolith-why__serif-rule,
+  .monolith-why__support,
+  .monolith-ledger__item,
+  .monolith-why__right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .monolith-ledger__item::before,
+  .monolith-ledger__trigger,
+  .monolith-ledger__expand,
+  .monolith-sculpture__tag {
+    transition: none !important;
+  }
+}

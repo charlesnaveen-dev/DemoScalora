@@ -9,6 +9,7 @@ export default function MediaPicture({
   media,
   priority = false,
   lowPriority = false,
+  eager = false,
   sizes,
   className = '',
   pictureClassName = '',
@@ -19,7 +20,7 @@ export default function MediaPicture({
 
   const primarySrc = media.src || media.fallback;
   const altText = decorative ? '' : media.alt || '';
-  const loading = priority ? 'eager' : 'lazy';
+  const loading = priority || eager ? 'eager' : 'lazy';
   const decoding = priority ? 'sync' : 'async';
   const fetchPriority = priority ? 'high' : lowPriority ? 'low' : undefined;
 

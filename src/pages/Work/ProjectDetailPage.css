@@ -51,10 +51,10 @@
   background-color: var(--bg-dark);
   color: var(--ink-on-dark);
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
 }
 
 .project-badge-pillar {
@@ -66,10 +66,10 @@
   border: 1px solid rgba(11, 110, 101, 0.22);
   color: var(--accent-teal-text);
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
 }
 
 .project-hero__title {
@@ -115,9 +115,9 @@
 .project-meta-label {
   font-family: var(--font-display);
   font-size: var(--text-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: var(--ink-muted);
 }
 

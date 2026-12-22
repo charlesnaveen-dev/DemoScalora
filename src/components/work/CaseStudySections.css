@@ -311,7 +311,27 @@
 }
 
 .cs-approach__visual {
+  position: relative;
   min-inline-size: 0;
+  isolation: isolate;
+}
+
+.cs-approach__orb {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  inline-size: min(86%, 380px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(203, 243, 240, 0.72) 0%,
+    rgba(233, 250, 248, 0.35) 58%,
+    transparent 74%
+  );
+  border: 1px dashed rgba(11, 110, 101, 0.18);
+  z-index: -1;
+  pointer-events: none;
 }
 
 .cs-approach__raw-figure {
@@ -494,11 +514,12 @@
 }
 
 .cs-walkthrough__title {
-  font-family: 'General Sans', var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.65rem);
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-heading);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+  text-transform: lowercase;
   color: var(--ink-primary);
 }
 
@@ -765,19 +786,21 @@
 }
 
 .cs-features__title {
-  font-family: 'General Sans', var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.4rem);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: var(--weight-heading);
+  line-height: 1.18;
+  letter-spacing: var(--tracking-heading);
+  text-transform: lowercase;
   color: var(--ink-primary);
 }
 
 .cs-features__tag {
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   padding: 0.24rem 0.65rem;
   border-radius: var(--radius-pill);
   background-color: var(--bg-subtle);
@@ -786,8 +809,10 @@
 }
 
 .cs-features__desc {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
   font-size: 0.96875rem;
-  line-height: 1.62;
+  line-height: var(--leading-body);
   color: var(--ink-secondary);
   max-inline-size: 56ch;
 }
@@ -841,10 +866,10 @@
 
 .cs-ds-panel__title {
   font-family: var(--font-display);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
   color: var(--ink-muted);
 }
 
@@ -1133,7 +1158,7 @@
    Section 11: Closing CTA (#0E1116)
    ========================================================================== */
 .work-closing-cta {
-  padding-block: clamp(4.5rem, 8vw, 6.75rem);
+  padding-block: clamp(3.5rem, 6vw, 5rem);
   background-color: var(--bg-dark);
   color: var(--ink-on-dark);
   border-block-start: 1px solid rgba(255, 255, 255, 0.1);
@@ -1153,12 +1178,14 @@
 
 .work-closing-cta__copy {
   display: grid;
-  gap: 0.9rem;
+  gap: 0.75rem;
   max-inline-size: 42rem;
 }
 
 .work-closing-cta__title {
   color: var(--ink-on-dark);
+  text-transform: none;
+  letter-spacing: -0.03em;
 }
 
 .work-closing-cta__desc {
@@ -1170,10 +1197,36 @@
 .work-closing-cta__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.work-closing-cta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 44px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-transform: lowercase;
+  color: var(--ink-on-dark);
+  border-block-end: 1.5px solid rgba(255, 255, 255, 0.34);
+  padding-block: 0.2rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.work-closing-cta__link:hover {
+  color: var(--brand-orange);
+  border-block-end-color: var(--brand-orange);
 }
 
 @media (max-width: 520px) {
+  .work-closing-cta__actions {
+    justify-content: flex-start;
+  }
+
   .work-closing-cta__actions .btn {
     inline-size: 100%;
     justify-content: center;

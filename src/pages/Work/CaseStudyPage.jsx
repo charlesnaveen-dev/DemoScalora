@@ -16,11 +16,65 @@ import {
 } from '../../components/work/CaseStudySections';
 import ProjectNavigation from '../../components/work/ProjectNavigation';
 import { useWorkParallax } from '../../components/work/useWorkMotion';
-import { getNextProject, getProjectBySlug } from '../../data/projects';
+import { getNextProject, getProjectBySlug, projects } from '../../data/projects';
 import { conceptProjects } from '../../data/siteData';
 import { useGsapReveal } from '../../utils/motion';
-import ProjectDetailPage from './ProjectDetailPage';
 import './CaseStudyPage.css';
+
+function adaptConceptProject(concept, idx) {
+  return {
+    slug: concept.slug,
+    number: String(idx + 1).padStart(2, '0'),
+    title: concept.title,
+    tagline: concept.title,
+    classification: 'Concept Architecture / Capability Demonstration',
+    shortDescription: concept.summary,
+    type: concept.pillar === 'AUTOMATE' ? 'automation' : 'platform',
+    accent: concept.accent || 'teal',
+    industry: `${concept.pillar} Practice`,
+    services: concept.deliverables || [],
+    overview: {
+      heading: 'Concept scope & architectural intent',
+      paragraphs: [concept.summary, concept.architecture].filter(Boolean),
+      metadata: [
+        { label: 'Classification', value: concept.label || 'Concept Project' },
+        { label: 'Practice Pillar', value: concept.pillar },
+        {
+          label: 'Deliverables',
+          value: `${concept.deliverables?.length || 0} Core Architecture Modules`,
+        },
+      ],
+    },
+    challenge: {
+      eyebrow: '02 / THE PROBLEM',
+      heading: 'Operational bottleneck addressed',
+      description: concept.challenge,
+    },
+    approach: {
+      eyebrow: '03 / THE SOLUTION',
+      heading: 'Proposed system architecture',
+      description: concept.solution,
+      pillars: concept.deliverables || [],
+    },
+    techStack: concept.techStack?.length
+      ? {
+          eyebrow: '04 / TECHNOLOGY STACK',
+          heading: 'Recommended tools & layers',
+          groups: [
+            {
+              category: 'Architecture Stack',
+              items: concept.techStack,
+            },
+          ],
+        }
+      : null,
+    outcome: {
+      eyebrow: '05 / CONCLUSION',
+      heading: 'Built as a blueprint for scalable execution.',
+      summary: concept.architecture || concept.solution,
+    },
+  };
+}
 
 function CaseStudyNotFound() {
   return (
@@ -89,24 +143,50 @@ function CaseStudyContent({ project, nextProject }) {
 export default function CaseStudyPage() {
   const { slug } = useParams();
 
-  const project = getProjectBySlug(slug);
-  const isLegacyConcept =
-    !project && conceptProjects.some((item) => item.slug === slug);
+  const publishedProject = getProjectBySlug(slug);
+  const conceptIndex = !publishedProject
+    ? conceptProjects.findIndex((item) => item.slug === slug)
+    : -1;
 
-  if (isLegacyConcept) {
-    return <ProjectDetailPage key={slug} />;
+  if (conceptIndex >= 0) {
+    const adaptedProject = adaptConceptProject(
+      conceptProjects[conceptIndex],
+      conceptIndex
+    );
+    const nextConcept =
+      conceptProjects[(conceptIndex + 1) % conceptProjects.length];
+    const nextAdapted = nextConcept
+      ? {
+          slug: nextConcept.slug,
+          number: String(
+            ((conceptIndex + 1) % conceptProjects.length) + 1
+          ).padStart(2, '0'),
+          title: nextConcept.title,
+          industry: `${nextConcept.pillar} Practice`,
+          classification: nextConcept.label || 'Concept Project',
+          shortDescription: nextConcept.summary,
+        }
+      : null;
+
+    return (
+      <CaseStudyContent
+        key={adaptedProject.slug}
+        project={adaptedProject}
+        nextProject={nextAdapted}
+      />
+    );
   }
 
-  if (!project) {
+  if (!publishedProject) {
     return <CaseStudyNotFound />;
   }
 
-  const nextProject = getNextProject(project.slug);
+  const nextProject = getNextProject(publishedProject.slug);
 
   return (
     <CaseStudyContent
-      key={project.slug}
-      project={project}
+      key={publishedProject.slug}
+      project={publishedProject}
       nextProject={nextProject}
     />
   );

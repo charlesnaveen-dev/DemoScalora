@@ -1,12 +1,16 @@
-import { Component, lazy, Suspense, useEffect } from 'react';
+import { Component, lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import SeoHead from './components/SeoHead/SeoHead';
+import HomeReveal, {
+  clearHomeRevealTargets,
+  shouldRunHomeReveal,
+} from './components/HomeReveal/HomeReveal';
+import HomePage from './pages/Home/HomePage';
 import { initLenis, scrollToTop } from './utils/motion';
 
-const HomePage = lazy(() => import('./pages/Home/HomePage'));
 const ServicesPage = lazy(() => import('./pages/Services/ServicesPage'));
 const ServiceDetailPage = lazy(() =>
   import('./pages/ServiceDetail/ServiceDetailPage')
@@ -25,6 +29,12 @@ const StudioExplorationPage = lazy(() =>
 );
 const PillarsExplorationPage = lazy(() =>
   import('./pages/HeroExploration/PillarsExplorationPage')
+);
+const WhyMonolithExplorationPage = lazy(() =>
+  import('./pages/HeroExploration/WhyMonolithExplorationPage')
+);
+const WhatWeDoExplorationPage = lazy(() =>
+  import('./pages/HeroExploration/WhatWeDoExplorationPage')
 );
 const HeroStandalonePreview = lazy(() =>
   import('./pages/HeroExploration/HeroExplorationPage').then((m) => ({
@@ -130,17 +140,34 @@ class RouteErrorBoundary extends Component {
   }
 }
 
-export default function App() {
+function AppShell() {
+  const { pathname } = useLocation();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  const [homeRevealActive, setHomeRevealActive] = useState(() =>
+    shouldRunHomeReveal(pathname)
+  );
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (pathname !== '/' && homeRevealActive) {
+      setHomeRevealActive(false);
+    } else if (pathname === '/' && !homeRevealActive && shouldRunHomeReveal('/')) {
+      setHomeRevealActive(true);
+    }
+  }
+
   useEffect(() => {
-    const destroyLenis = initLenis();
-    return () => {
-      destroyLenis?.();
-    };
-  }, []);
+    if (pathname !== '/') {
+      clearHomeRevealTargets();
+    }
+  }, [pathname]);
 
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
+      {homeRevealActive && pathname === '/' && (
+        <HomeReveal onComplete={() => setHomeRevealActive(false)} />
+      )}
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -149,7 +176,10 @@ export default function App() {
         <RouteErrorBoundary>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route
+                path="/"
+                element={<HomePage deferHeroEntrance={homeRevealActive} />}
+              />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/services/:slug" element={<ServiceDetailPage />} />
               <Route path="/work" element={<WorkPage />} />
@@ -170,6 +200,14 @@ export default function App() {
                 element={<PillarsExplorationPage />}
               />
               <Route
+                path="/exploration/why-scalarow"
+                element={<WhyMonolithExplorationPage />}
+              />
+              <Route
+                path="/exploration/what-we-do"
+                element={<WhatWeDoExplorationPage />}
+              />
+              <Route
                 path="/exploration/hero-a"
                 element={<HeroStandalonePreview concept="A" />}
               />
@@ -183,6 +221,21 @@ export default function App() {
         </RouteErrorBoundary>
       </main>
       <Footer />
+    </>
+  );
+}
+
+export default function App() {
+  useEffect(() => {
+    const destroyLenis = initLenis();
+    return () => {
+      destroyLenis?.();
+    };
+  }, []);
+
+  return (
+    <BrowserRouter>
+      <AppShell />
     </BrowserRouter>
   );
 }

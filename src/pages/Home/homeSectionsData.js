@@ -1,49 +1,184 @@
+export const whatWeDoSectionContent = {
+  eyebrow: 'WHAT WE BUILD',
+  headingLead: 'Technology that builds',
+  headingHighlight: 'your next advantage.',
+  subtext:
+    'From websites and applications to intelligent automation, we create digital solutions that solve real business challenges and help companies grow.',
+  ctaLabel: 'Explore Service',
+  services: [
+    {
+      id: 'web-development',
+      num: '01',
+      category: 'BUILD',
+      badge: 'CORE SERVICE',
+      panelTone: 'peach',
+      isPrimary: true,
+      title: 'Website Design & Development',
+      description:
+        'We design and develop purposeful websites that turn your digital presence into a business asset. From brand-led experiences to conversion-focused websites, every detail is built around your audience and business goals.',
+      tags: ['Brand Sites', 'Headless CMS', 'Conversion UX'],
+      href: '/services/web-development',
+    },
+    {
+      id: 'application-development',
+      num: '02',
+      category: 'BUILD',
+      panelTone: 'stone',
+      isPrimary: false,
+      title: 'Application Development',
+      description:
+        'We build digital applications that make complex interactions simpler. From customer-facing platforms to internal business applications, we turn product requirements into reliable, usable experiences.',
+      tags: ['Client Portals', 'SaaS Platforms', 'Web & Mobile'],
+      href: '/services/application-development',
+    },
+    {
+      id: 'software-development',
+      num: '03',
+      category: 'BUILD',
+      panelTone: 'sand',
+      isPrimary: false,
+      title: 'Custom Software Development',
+      description:
+        'When off-the-shelf tools cannot meet your requirements, we develop software around the way your business operates. Designed for your workflows, built to scale and structured for long-term use.',
+      tags: ['Internal Tools', 'API Systems', 'Custom Architecture'],
+      href: '/services/software-development',
+    },
+    {
+      id: 'business-automation',
+      num: '04',
+      category: 'AUTOMATE',
+      panelTone: 'apricot',
+      isPrimary: false,
+      title: 'Business Automation',
+      description:
+        'We connect your tools, workflows and business processes to reduce repetitive work. From lead management to CRM and operational workflows, we make everyday operations more efficient.',
+      tags: ['CRM Sync', 'Workflow Pipelines', 'Ops Efficiency'],
+      href: '/services/business-automation',
+    },
+    {
+      id: 'ai-solutions',
+      num: '05',
+      category: 'AUTOMATE',
+      panelTone: 'ivory-peach',
+      isPrimary: false,
+      title: 'AI Solutions',
+      description:
+        'We put AI to work on practical business problems. From intelligent assistants to custom AI-powered workflows, we build solutions that help teams respond faster and make better use of their time.',
+      tags: ['AI Assistants', 'Knowledge Search', 'Smart Triage'],
+      href: '/services/ai-solutions',
+    },
+    {
+      id: 'digital-growth',
+      num: '06',
+      category: 'GROW',
+      panelTone: 'mist',
+      isPrimary: false,
+      title: 'Digital Growth',
+      description:
+        'We improve how your business gets discovered, performs and converts online. Through SEO, performance optimisation and digital improvements, we help your digital presence deliver more value.',
+      tags: ['Technical SEO', 'Core Web Vitals', 'Conversion CRO'],
+      href: '/services/digital-growth',
+    },
+  ],
+};
+
+export const whatWeBuildSectionContent = {
+  heading: 'What We Build',
+  ctaLabel: 'Explore service',
+  services: [
+    {
+      id: 'web-development',
+      num: '01',
+      title: 'Web Development',
+      description:
+        'Websites that show customers what your business offers and make it easier to get in touch.',
+      href: '/services/web-development',
+    },
+    {
+      id: 'application-development',
+      num: '02',
+      title: 'Application Development',
+      description:
+        'Apps that make everyday tasks easier for your customers and team.',
+      href: '/services/application-development',
+    },
+    {
+      id: 'software-development',
+      num: '03',
+      title: 'Software Development',
+      description:
+        'Software built around the way your business works.',
+      href: '/services/software-development',
+    },
+    {
+      id: 'business-automation',
+      num: '04',
+      title: 'Business Automation',
+      description:
+        'Spend less time on repetitive tasks and more time running your business.',
+      href: '/services/business-automation',
+    },
+    {
+      id: 'ai-solutions',
+      num: '05',
+      title: 'AI Solutions',
+      description:
+        'Practical AI tools that help your business work smarter and save time.',
+      href: '/services/ai-solutions',
+    },
+    {
+      id: 'digital-growth',
+      num: '06',
+      title: 'Digital Growth',
+      description:
+        'Improve your online visibility, website performance and reach more customers.',
+      href: '/services/digital-growth',
+    },
+  ],
+};
+
 export const studioWorkSectionContent = {
   eyebrow: '02 / SELECTED WORK',
-  heading: 'Selected builds. Built for real operations.',
+  headingLead: 'Our',
+  headingHighlight: 'Selected Work',
   subtext:
-    'Two commissioned studio engagements showing how brand clarity, interface craft, and reliable engineering translate across distinct industries.',
-  ctaLabel: 'Open Full Portfolio',
-  ctaHref: '/work',
+    'A closer look at digital experiences and technology across different industries.',
 };
 
 export const processBlueprintContent = {
-  eyebrow: '03 / HOW WE WORK',
-  heading: 'From unclear bottlenecks to dependable production.',
+  eyebrow: '05 / HOW WE WORK',
+  headingLead: 'A clear process. From',
+  headingHighlight: 'idea to impact.',
   subtext:
-    'We bring strategy, design and engineering into one connected process — turning business requirements into digital products and systems that work in practice.',
+    'Four connected stages that turn business challenges into meaningful digital solutions.',
   steps: [
     {
       id: 'discover',
       num: '01',
-      stage: 'DISCOVER',
-      title: 'Understand the real problem',
+      title: 'Discover',
       description:
-        'Before choosing a technology or designing a screen, we understand your business, users and existing workflows. We identify what needs fixing, what needs building and what success should look like.',
+        'Understand your business, identify challenges and uncover opportunities.',
     },
     {
       id: 'define',
       num: '02',
-      stage: 'DEFINE',
-      title: 'Shape the right solution',
+      title: 'Define',
       description:
-        'We map the user journey, define features, plan the interface and establish the technical architecture. Every decision has a purpose before development begins.',
+        'Establish the direction, project scope and right technical approach.',
     },
     {
       id: 'build',
       num: '03',
-      stage: 'BUILD',
-      title: 'Turn the plan into a working product',
+      title: 'Build',
       description:
-        'Design and engineering move together. We develop websites, applications and business systems, connecting the interfaces, data and integrations needed for real-world use.',
+        'Design, develop and bring the solution to life with attention to detail.',
     },
     {
       id: 'evolve',
       num: '04',
-      stage: 'EVOLVE',
-      title: 'Launch, learn and improve',
+      title: 'Evolve',
       description:
-        'We test the finished solution, prepare it for deployment and help it move into everyday use. Where ongoing support is included, we use feedback and performance to guide improvements.',
+        'Launch, refine and continuously improve as your business grows.',
     },
   ],
 };
@@ -93,7 +228,7 @@ export const differentiationContent = {
 };
 
 export const homeClosingContent = {
-  eyebrow: '05 / START A CONVERSATION',
+  eyebrow: '06 / START A CONVERSATION',
   headline: "Have something worth building? Let's architect what comes next.",
   subtext:
     'Select a starting area below or share your goal directly. You will hear back from studio principals with practical perspective on scope, timeline, and approach.',

@@ -1,238 +1,66 @@
 /* ==========================================================================
-   SCALAROW — Work Page Hero & Layout
+   SCALAROW — Work Page Layout & Compact Editorial Header
+   Four restrained sections: Header -> Featured Hutomate -> More Projects -> CTA
    ========================================================================== */
 
 .work-page {
-  background-color: var(--bg-canvas);
+  background-color: #FAFAF8;
+  color: var(--ink-primary);
   overflow-x: clip;
 }
 
 /* ==========================================================================
-   01. WORK HERO — Centred Composition Framed by Left Laptop & Right Cards
+   01. COMPACT PAGE HEADER (~140–160px content height excluding global navbar)
    ========================================================================== */
-.work-hero {
-  --wh-px: 0;
-  --wh-py: 0;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: clamp(540px, calc(100svh - var(--header-height)), 760px);
-  padding-block: clamp(3rem, 5.5vw, 4.5rem) clamp(2.5rem, 4.5vw, 4rem);
+.work-header {
   background-color: #FAFAF8;
-  color: var(--ink-primary);
-  border-block-end: 1px solid rgba(14, 17, 22, 0.09);
-  overflow: clip;
-  isolation: isolate;
+  padding-block: clamp(2.25rem, 3.8vw, 3rem) clamp(1.75rem, 2.8vw, 2.25rem);
 }
 
-/* Subtle studio ambient warmth matching the light off-white composition */
-.work-hero__backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 42% 52% at 14% 58%,
-      rgba(255, 191, 105, 0.08) 0%,
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 42% 52% at 86% 42%,
-      rgba(203, 243, 240, 0.24) 0%,
-      transparent 74%
-    );
+.work-header__inner {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
 }
 
-/* Soft central calm veil keeping centred typography crisp */
-.work-hero__calm-veil {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 52% 48% at 50% 48%,
-    rgba(250, 250, 248, 0.86) 0%,
-    rgba(250, 250, 248, 0.42) 58%,
-    rgba(250, 250, 248, 0) 100%
-  );
-}
-
-.work-hero__stage {
-  position: relative;
-  z-index: 5;
-  inline-size: 100%;
-  max-inline-size: 1520px;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(2.25rem, 5vw, 3.25rem);
-}
-
-.work-hero__center {
-  position: relative;
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-inline-size: min(100%, 38rem);
-  margin-inline: auto;
-}
-
-.work-hero__eyebrow {
+.work-header__eyebrow {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-secondary);
-  margin-block-end: clamp(0.9rem, 1.5vw, 1.25rem);
+  line-height: 1.2;
+  color: var(--ink-muted);
 }
 
-.work-hero__eyebrow-dot {
-  inline-size: 7px;
-  block-size: 7px;
-  border-radius: 50%;
+.work-header__eyebrow-dot {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 1.5px;
   background-color: var(--brand-orange);
   flex-shrink: 0;
 }
 
-.work-hero__title {
-  font-family: 'Satoshi', 'General Sans', var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: clamp(2.1rem, 1.25rem + 2.5vw, 3.85rem);
-  line-height: 1.06;
-  letter-spacing: -0.036em;
-  color: #15171A;
-  text-wrap: balance;
+.work-header__title {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(2.2rem, 1.45rem + 2.2vw, 3.35rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink-primary);
   margin: 0;
 }
 
-.work-hero__line-mask {
-  display: block;
-  overflow: clip;
-  padding-block: 0.05em;
-  margin-block: -0.05em;
-}
-
-.work-hero__line {
-  display: block;
-}
-
-.work-hero__period {
-  color: var(--brand-orange);
-}
-
-.work-hero__lead {
-  margin-block-start: clamp(0.95rem, 1.6vw, 1.3rem);
+.work-header__desc {
   font-family: var(--font-body);
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
-  line-height: 1.62;
+  font-weight: var(--weight-body);
+  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  line-height: 1.55;
+  letter-spacing: var(--tracking-body);
   color: var(--ink-secondary);
-  max-inline-size: 46ch;
-  text-wrap: pretty;
-}
-
-.work-hero__actions {
-  margin-block-start: clamp(1.35rem, 2.2vw, 1.85rem);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem 1rem;
-}
-
-.work-hero__cta-primary {
-  box-shadow: 0 12px 26px -14px rgba(14, 17, 22, 0.45);
-}
-
-.work-hero__cta-secondary {
-  background-color: rgba(255, 255, 255, 0.85);
-  border-color: rgba(14, 17, 22, 0.16);
-}
-
-/* Tablet & Mobile Stacked Props Showcase */
-.work-hero__props {
-  position: relative;
-  inline-size: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.5rem, 3vw, 2.25rem);
-  pointer-events: none;
-}
-
-.work-hero__left-wrap,
-.work-hero__right-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Desktop Panoramic 3-Zone Composition (Matches Reference Balance) */
-@media (min-width: 960px) {
-  .work-hero {
-    padding-block: clamp(2.5rem, 5svh, 4rem);
-  }
-
-  .work-hero__stage {
-    min-block-size: clamp(500px, calc(92svh - var(--header-height)), 680px);
-    display: grid;
-    place-items: center;
-    padding-inline: 0;
-  }
-
-  .work-hero__center {
-    padding-inline: clamp(16.5rem, 25vw, 27rem);
-    max-inline-size: none;
-    box-sizing: border-box;
-  }
-
-  .work-hero__title {
-    max-inline-size: 38rem;
-  }
-
-  .work-hero__lead {
-    max-inline-size: 38ch;
-  }
-
-  .work-hero__props {
-    position: absolute;
-    inset: 0;
-    display: block;
-    z-index: 3;
-  }
-
-  .work-hero__left-wrap {
-    position: absolute;
-    left: clamp(-2.5rem, -2vw, 0.75rem);
-    top: 52%;
-    transform: translateY(-48%);
-  }
-
-  .work-hero__right-wrap {
-    position: absolute;
-    right: clamp(-1.75rem, -1.2vw, 1.5rem);
-    top: 50%;
-    transform: translateY(-50%);
-  }
-}
-
-@media (min-width: 1180px) {
-  .work-hero__center {
-    padding-inline: clamp(21.5rem, 25vw, 28rem);
-  }
-
-  .work-hero__lead {
-    max-inline-size: 46ch;
-  }
+  max-inline-size: 52ch;
+  margin-block-start: 0.15rem;
 }

@@ -461,7 +461,7 @@ export default function WhatWeDoSection({
       };
     });
 
-    // MOBILE (< 768px) OR COMPACT HEIGHT: Natural horizontal swipe
+    // MOBILE (< 768px) OR COMPACT HEIGHT: Natural horizontal swipe + mobile choreography
     mm.add('(max-width: 767px), (max-height: 519px)', () => {
       getMode = () => 'settled';
       activeScrollTrigger = null;
@@ -471,12 +471,88 @@ export default function WhatWeDoSection({
       viewport.scrollLeft = 0;
       syncActiveCardFromPosition();
 
+      const mobileBar = section.querySelector('.wwd-mobile-bar');
+
+      // Entrance choreography matching desktop's premium cadence
+      if (header) {
+        gsap.from(header, {
+          y: 20,
+          autoAlpha: 0,
+          duration: 0.56,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 86%',
+            once: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
+
+      gsap.from(cardEls.slice(0, 3), {
+        y: 26,
+        scale: 0.96,
+        autoAlpha: 0,
+        duration: 0.58,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity,visibility',
+        scrollTrigger: {
+          trigger: viewport,
+          start: 'top 88%',
+          once: true,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      if (mobileBar) {
+        gsap.from(mobileBar, {
+          y: 12,
+          autoAlpha: 0,
+          duration: 0.48,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: mobileBar,
+            start: 'top 95%',
+            once: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
+
+      // Subtle reversible vertical settle into How We Work (mirrors desktop)
+      const mobileExitTargets = [header, viewport, mobileBar].filter(Boolean);
+      if (mobileExitTargets.length > 0) {
+        gsap.fromTo(
+          mobileExitTargets,
+          { y: 0 },
+          {
+            y: -12,
+            ease: 'none',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: 'bottom bottom',
+              end: 'bottom top',
+              scrub: true,
+              refreshPriority: -1,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      }
+
       viewport.addEventListener('scroll', syncActiveCardFromPosition, {
         passive: true,
       });
 
       return () => {
         viewport.removeEventListener('scroll', syncActiveCardFromPosition);
+        if (mobileExitTargets.length > 0) {
+          gsap.set(mobileExitTargets, { clearProps: 'transform' });
+        }
       };
     });
 
@@ -498,6 +574,22 @@ export default function WhatWeDoSection({
       mm.revert();
     };
   }, []);
+
+  const scrollToMobileCard = (idx) => {
+    const viewport = viewportRef.current;
+    const card = cardRefs.current[idx];
+    if (!viewport || !card) return;
+    const targetLeft = Math.max(
+      0,
+      card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2
+    );
+    viewport.scrollTo({
+      left: targetLeft,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+    setActiveIndex(idx);
+    activeIndexRef.current = idx;
+  };
 
   return (
     <section
@@ -562,6 +654,35 @@ export default function WhatWeDoSection({
               );
             })}
           </ol>
+        </div>
+
+        <div className="container wwd-mobile-bar">
+          <div className="wwd-mobile-bar__dots" role="tablist" aria-label="Services">
+            {services.map((service, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-label={`${service.num} ${service.title}`}
+                  className={`wwd-mobile-bar__dot${isSelected ? ' is-active' : ''}`}
+                  onClick={() => scrollToMobileCard(idx)}
+                />
+              );
+            })}
+          </div>
+
+          <span className="tabular-num wwd-mobile-bar__counter" aria-live="polite">
+            <span className="wwd-mobile-bar__current">
+              {services[activeIndex]?.num || '01'}
+            </span>
+            <span className="wwd-mobile-bar__sep" aria-hidden="true">
+              /
+            </span>
+            <span>{String(services.length).padStart(2, '0')}</span>
+          </span>
         </div>
       </div>
     </section>

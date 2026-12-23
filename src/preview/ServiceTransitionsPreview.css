@@ -1,0 +1,526 @@
+/* ==========================================================================
+   SERVICE TRANSITIONS PREVIEW — v2 Spatial Editorial Continuity System
+   Zero changes to Scalarow typography, colours, spacing, or layouts.
+   Pure scroll-linked depth, masking, aperture framing & typographic shutters.
+   ========================================================================== */
+
+.stp-page {
+  position: relative;
+  background-color: var(--bg-canvas);
+  overflow-x: clip;
+}
+
+/* Mobile device simulation shell */
+.stp-frame-shell {
+  min-height: 100vh;
+  background: #e9ecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4.75rem 1rem 3rem;
+}
+
+.stp-mobile-device {
+  width: 390px;
+  max-width: 100%;
+  height: min(820px, calc(100vh - 6.5rem));
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 17, 22, 0.16);
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(14, 17, 22, 0.16);
+}
+
+.stp-mobile-device iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Minimal Preview HUD
+   -------------------------------------------------------------------------- */
+.stp-hud {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  width: min(calc(100% - 1.5rem), 1200px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 14px;
+  background: rgba(14, 17, 22, 0.92);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(14, 17, 22, 0.22);
+  font-family: var(--font-display);
+}
+
+.stp-hud__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.stp-hud__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand-aqua);
+  padding-inline: 0.25rem 0.55rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.stp-hud__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+}
+
+.stp-hud__btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-display);
+  font-size: 0.73rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.42rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+
+.stp-hud__btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.stp-hud__btn.is-active {
+  color: var(--ink-primary);
+  background: var(--brand-aqua);
+  font-weight: 700;
+}
+
+.stp-hud__btn--mode.is-active {
+  background: var(--brand-orange);
+  color: var(--ink-primary);
+}
+
+.stp-hud__btn--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.stp-hud__restore {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 17, 22, 0.88);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+/* Bottom subtle live seam status pill with scrubbed progress bar */
+.stp-seam-pill {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 940;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(14, 17, 22, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  max-width: calc(100% - 1.5rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.stp-seam-pill__tag {
+  color: var(--brand-orange);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.67rem;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.stp-seam-pill__detail {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stp-seam-pill__progress {
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.stp-seam-pill__progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brand-aqua);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (max-width: 767px) {
+  .stp-hud {
+    top: 0.5rem;
+    width: calc(100% - 1rem);
+    padding: 0.45rem 0.55rem;
+  }
+  .stp-hud__brand {
+    display: none;
+  }
+  .stp-hud__btn {
+    font-size: 0.68rem;
+    padding: 0.35rem 0.48rem;
+  }
+  .stp-seam-pill {
+    font-size: 0.67rem;
+    padding: 0.38rem 0.7rem;
+    bottom: 0.7rem;
+  }
+  .stp-seam-pill__progress {
+    width: 34px;
+  }
+}
+
+/* ==========================================================================
+   V2 SPATIAL ARCHITECTURE — Layered Planes, Clip-Path Apertures & Shutters
+   ========================================================================== */
+
+/* Shared mask wrapper for crisp typographic shutter reveals (zero opacity fade) */
+.stp-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.stp-mask-inner {
+  display: block;
+}
+
+/* Outer frame wrapper for sections that expand via clip-path aperture */
+.stp-plane-host {
+  position: relative;
+  overflow: clip;
+}
+
+/* Layering: hero acts as background plane beneath rising Offer sheet */
+.stp-page--spatial .sd-hero {
+  position: relative;
+  z-index: 1;
+  border-block-end: 0;
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.stp-page--spatial .sd-hero__content {
+  will-change: transform, opacity;
+}
+
+/* 01 What We Offer rises over receding Hero plane */
+.stp-page--spatial .sd-offer {
+  position: relative;
+  z-index: 2;
+  background-color: #FAFAF8;
+  border-block-end: 0;
+  box-shadow: 0 -22px 60px rgba(14, 17, 22, 0.045);
+  /* Subtle vertical overlap pulls the sheet cleanly over hero bottom */
+  margin-top: -2px;
+}
+
+.stp-page--spatial .stp-offer-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(14, 17, 22, 0.14);
+  transform-origin: left center;
+}
+
+/* 02 What You Get — expands as a crisp white editorial sheet from inset margins */
+.stp-page--spatial .stp-get-host {
+  background-color: #FAFAF8;
+  position: relative;
+  z-index: 3;
+}
+
+.stp-page--spatial .sd-get {
+  background-color: var(--bg-canvas);
+  border-bottom: 0;
+  position: relative;
+  transform-origin: center top;
+  will-change: clip-path;
+}
+
+.stp-page--spatial .sd-get__item {
+  border-top: 0;
+  position: relative;
+}
+
+.stp-get-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background-color: var(--rule-strong);
+  transform-origin: left center;
+}
+
+/* 03 How We Deliver — expanding #E9FAF8 studio aperture over white */
+.stp-page--spatial .stp-process-host {
+  background-color: var(--bg-canvas);
+  position: relative;
+  z-index: 4;
+}
+
+.stp-page--spatial .sd-process {
+  position: relative;
+  background-color: var(--bg-aqua-soft);
+  border-bottom: 0;
+  transform-origin: center center;
+  will-change: clip-path, transform;
+}
+
+.stp-page--spatial .sd-process__meta {
+  border-bottom: 0;
+  position: relative;
+}
+
+.stp-process-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--brand-teal);
+  transform-origin: left center;
+}
+
+/* 04 Our Work — white editorial layer rising over receding aqua frame */
+.stp-page--spatial .sd-projects {
+  position: relative;
+  z-index: 5;
+  background-color: var(--bg-canvas);
+  border-bottom: 0;
+}
+
+.stp-page--spatial .sd-project-card {
+  will-change: clip-path, transform;
+}
+
+.stp-page--spatial .sd-project-card__media {
+  overflow: hidden;
+}
+
+.stp-page--spatial .sd-project-card__img {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* 05 FAQ — hairline register shift + sticky intro anchor */
+.stp-page--spatial .stp-faq-host {
+  background-color: var(--bg-canvas);
+  position: relative;
+  z-index: 6;
+}
+
+.stp-page--spatial .sd-faq {
+  position: relative;
+  background-color: var(--bg-canvas);
+  transform-origin: center bottom;
+}
+
+.stp-page--spatial .stp-faq-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(14, 17, 22, 0.14);
+  transform-origin: left center;
+}
+
+@media (min-width: 961px) {
+  .stp-page--spatial .sd-faq__intro {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+  }
+}
+
+.stp-page--spatial .sd-faq__item {
+  border-bottom: 0;
+  position: relative;
+}
+
+.stp-faq-item-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--rule-light);
+  transform-origin: left center;
+}
+
+/* Final CTA → Footer — expanding obsidian monolith rising over receding white */
+.stp-page--spatial .stp-cta-host {
+  background-color: var(--bg-canvas);
+  position: relative;
+  z-index: 7;
+}
+
+.stp-page--spatial .sd-cta {
+  position: relative;
+  background-color: var(--bg-dark);
+  transform-origin: center top;
+  will-change: clip-path;
+}
+
+.stp-page--spatial .site-footer {
+  position: relative;
+  z-index: 7;
+  border-block-start: 0;
+}
+
+.stp-footer-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  transform-origin: left center;
+}
+
+.stp-page--spatial .site-footer__oversized-wordmark {
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Clean Baseline & Triggered (v1) Reset Helpers
+   -------------------------------------------------------------------------- */
+.stp-page--baseline .stp-offer-rule,
+.stp-page--baseline .stp-faq-rule,
+.stp-page--baseline .stp-footer-rule,
+.stp-page--baseline .stp-get-bar,
+.stp-page--baseline .stp-process-bar,
+.stp-page--baseline .stp-faq-item-rule {
+  display: none;
+}
+
+.stp-page--baseline .sd-get__item {
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.stp-page--baseline .sd-process__meta {
+  border-bottom: 2px solid var(--brand-teal);
+}
+
+.stp-page--baseline .sd-faq__item {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+/* v1 Triggered mode styling */
+.stp-page--triggered .stp-offer-rule,
+.stp-page--triggered .stp-faq-rule,
+.stp-page--triggered .stp-footer-rule {
+  display: none;
+}
+
+.stp-page--triggered .sd-get__item {
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.stp-page--triggered .sd-process__meta {
+  border-bottom: 2px solid var(--brand-teal);
+}
+
+.stp-page--triggered .sd-faq__item {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.stp-page--triggered .stp-get-bar,
+.stp-page--triggered .stp-process-bar,
+.stp-page--triggered .stp-faq-item-rule {
+  display: none;
+}
+
+/* Framed mobile mode */
+.stp-page--framed .sd-hero {
+  min-height: 100svh;
+}
+
+/* Reduced Motion: disable all masks, scales & clip-paths */
+@media (prefers-reduced-motion: reduce) {
+  .stp-page--spatial .sd-hero,
+  .stp-page--spatial .sd-hero__content,
+  .stp-page--spatial .sd-get,
+  .stp-page--spatial .sd-process,
+  .stp-page--spatial .sd-project-card,
+  .stp-page--spatial .sd-project-card__img,
+  .stp-page--spatial .site-footer__oversized-wordmark,
+  .stp-page--spatial .sd-cta {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .stp-offer-rule,
+  .stp-faq-rule,
+  .stp-footer-rule,
+  .stp-get-bar,
+  .stp-process-bar,
+  .stp-faq-item-rule {
+    transform: scaleX(1) !important;
+  }
+}

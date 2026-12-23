@@ -1,0 +1,413 @@
+/* ==========================================================================
+   03 — How We Deliver (Approved Editorial Split Vertical Timeline)
+   Shares continuous #0E1116 ground with What You Get (no divider rule).
+   ========================================================================== */
+.sd-hwd {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding-block: clamp(4.5rem, 8vw, 7.5rem) clamp(5.5rem, 9.5vw, 8.75rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: clip;
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.sd-hwd__container {
+  max-inline-size: 1280px;
+}
+
+.sd-hwd__head {
+  max-inline-size: 46rem;
+}
+
+.sd-hwd__heading {
+  margin-top: 0.85rem;
+  color: var(--ink-on-dark);
+}
+
+.sd-hwd__sub {
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  line-height: 1.62;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 54ch;
+  text-wrap: pretty;
+}
+
+.sd-hwd__layout {
+  margin-top: clamp(3.5rem, 6.5vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+/* Sticky Oversized Numeral Reel (Left Column) */
+.sd-hwd__rail-col {
+  position: relative;
+  height: 100%;
+}
+
+.sd-hwd__sticky {
+  position: sticky;
+  top: clamp(6.5rem, 18vh, 11rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.65rem;
+}
+
+.sd-hwd__counter-mask {
+  overflow: hidden;
+  font-size: clamp(5.5rem, 10.5vw, 9.5rem);
+  height: 1em;
+  line-height: 1;
+}
+
+.sd-hwd__reel {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.sd-hwd__counter {
+  display: flex;
+  align-items: center;
+  flex: 0 0 1em;
+  height: 1em;
+  line-height: 1;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: inherit;
+  letter-spacing: -0.055em;
+  color: var(--ink-on-dark);
+}
+
+.sd-hwd__progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  inline-size: min(100%, 13rem);
+}
+
+.sd-hwd__active-title {
+  display: none;
+}
+
+.sd-hwd__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.sd-hwd__progress-num {
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-on-dark);
+}
+
+.sd-hwd__progress-num--muted {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.sd-hwd__progress-track {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.sd-hwd__progress-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--brand-teal);
+  transform: scaleX(0.08);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Right Column: Vertical Rail & Step Entries */
+.sd-hwd__timeline {
+  position: relative;
+  padding-inline-start: clamp(2.15rem, 4vw, 3.5rem);
+}
+
+.sd-hwd__line-track {
+  position: absolute;
+  top: 1.8rem;
+  bottom: 4.75rem;
+  left: 4px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+.sd-hwd__line-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background-color: var(--brand-teal);
+  transform-origin: top center;
+}
+
+.sd-hwd__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vw, 1.45rem);
+}
+
+.sd-hwd__item {
+  position: relative;
+}
+
+/* Crisp 8px circular marker — zero glow */
+.sd-hwd__node {
+  position: absolute;
+  top: 2.05rem;
+  left: calc(-1 * clamp(2.15rem, 4vw, 3.5rem) + 0.5px);
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-dark);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease;
+  z-index: 2;
+}
+
+.sd-hwd__item.is-past .sd-hwd__node {
+  background-color: var(--brand-teal);
+  border-color: var(--brand-teal);
+}
+
+.sd-hwd__item.is-active .sd-hwd__node {
+  background-color: var(--brand-orange);
+  border-color: var(--brand-orange);
+}
+
+/* Identical padding & border width on active/inactive = zero layout shift */
+.sd-hwd__step {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: clamp(1.6rem, 2.6vw, 2.25rem) clamp(1.4rem, 2.5vw, 2.3rem);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.34s var(--ease-out-expo),
+    border-color 0.34s var(--ease-out-expo);
+}
+
+.sd-hwd__step:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.sd-hwd__item.is-active .sd-hwd__step {
+  background-color: var(--bg-dark-elevated);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.sd-hwd__step:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.sd-hwd__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  transition: color 0.3s ease;
+}
+
+.sd-hwd__meta-step,
+.sd-hwd__meta-sep {
+  display: none;
+}
+
+.sd-hwd__item.is-past .sd-hwd__meta {
+  color: rgba(203, 243, 240, 0.54);
+}
+
+.sd-hwd__item.is-active .sd-hwd__meta {
+  color: var(--brand-aqua);
+}
+
+.sd-hwd__title {
+  margin-top: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: var(--weight-heading);
+  font-size: clamp(1.25rem, 1.05rem + 0.66vw, 1.7rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: rgba(255, 255, 255, 0.44);
+  transition: color 0.3s ease;
+}
+
+.sd-hwd__item.is-past .sd-hwd__title {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.sd-hwd__item.is-active .sd-hwd__title {
+  color: var(--ink-on-dark);
+}
+
+.sd-hwd__desc {
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body-medium);
+  font-size: clamp(0.95rem, 0.93rem + 0.14vw, 1.05rem);
+  line-height: 1.65;
+  color: rgba(169, 180, 194, 0.44);
+  max-inline-size: 56ch;
+  text-wrap: pretty;
+  transition: color 0.3s ease;
+}
+
+.sd-hwd__item.is-past .sd-hwd__desc {
+  color: rgba(169, 180, 194, 0.62);
+}
+
+.sd-hwd__item.is-active .sd-hwd__desc {
+  color: #C2CBD7;
+}
+
+.sd-hwd__note {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-inline-start: clamp(1.4rem, 2.5vw, 2.3rem);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 56ch;
+}
+
+/* Responsive — Synchronized Compact Sticky Numeral Reel on Mobile & Tablet Portrait */
+@media (max-width: 899px) {
+  .sd-hwd__layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: clamp(2.25rem, 4.5vw, 3rem);
+  }
+
+  .sd-hwd__rail-col {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    height: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    padding-block: 0.7rem;
+    background-color: rgba(14, 17, 22, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+    transition: top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body:has(.site-header:not(.is-hidden)) .sd-hwd__rail-col {
+    top: var(--header-height-scrolled);
+  }
+
+  .sd-hwd__sticky {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .sd-hwd__counter-mask {
+    font-size: 2.35rem;
+    flex-shrink: 0;
+  }
+
+  .sd-hwd__progress-wrap {
+    flex: 1;
+    min-inline-size: 0;
+    inline-size: auto;
+    gap: 0.4rem;
+  }
+
+  .sd-hwd__active-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink-on-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sd-hwd__timeline {
+    padding-inline-start: 1.85rem;
+  }
+
+  .sd-hwd__line-track {
+    left: 3.5px;
+    top: 1.65rem;
+    bottom: 4rem;
+  }
+
+  .sd-hwd__node {
+    left: -1.85rem;
+    top: 1.82rem;
+  }
+
+  .sd-hwd__step {
+    padding: 1.35rem 1.15rem;
+    min-block-size: 44px;
+    touch-action: manipulation;
+  }
+
+  .sd-hwd__meta-step,
+  .sd-hwd__meta-sep {
+    display: inline;
+  }
+
+  .sd-hwd__item.is-active .sd-hwd__meta-step {
+    color: var(--brand-orange);
+  }
+
+  .sd-hwd__note {
+    padding-inline-start: 1.15rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sd-hwd__node,
+  .sd-hwd__step,
+  .sd-hwd__meta,
+  .sd-hwd__title,
+  .sd-hwd__desc {
+    transition: none;
+  }
+
+  .sd-hwd__title {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .sd-hwd__desc {
+    color: var(--ink-on-dark-muted);
+  }
+}

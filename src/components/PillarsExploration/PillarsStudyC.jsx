@@ -214,8 +214,8 @@ export default function PillarsStudyC({ previewMode = 'responsive' }) {
               <p className="pc-summary-box__text">{currentTab.summary}</p>
             </div>
 
-            <Link to="/services" className="pc-all-link">
-              <span>Explore full capabilities page</span>
+            <Link to="/contact" className="pc-all-link">
+              <span>Start a conversation</span>
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>

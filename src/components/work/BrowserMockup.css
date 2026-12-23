@@ -204,7 +204,7 @@
 
 .cs-browser-stage__backdrop {
   position: absolute;
-  inset: -6% -4%;
+  inset: -4% 0;
   z-index: -1;
   border-radius: 28px;
   background: radial-gradient(
@@ -214,6 +214,12 @@
     transparent 82%
   );
   pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .cs-browser-stage__backdrop {
+    inset: -6% -4%;
+  }
 }
 
 .cs-browser-stage--layered {

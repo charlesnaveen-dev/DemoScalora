@@ -1,0 +1,509 @@
+/* ==========================================================================
+   SPATIAL EDITORIAL TRANSITION CONCEPTS — A / B / C Prototype
+   Uses exact Scalarow typography, colours, spacing & real section content.
+   ========================================================================== */
+
+.scp-shell {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Mobile device frame */
+.scp-frame-shell {
+  min-height: 100vh;
+  background: #e9ecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5.25rem 1rem 3rem;
+}
+
+.scp-mobile-device {
+  width: 390px;
+  max-width: 100%;
+  height: min(820px, calc(100vh - 6.75rem));
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 17, 22, 0.16);
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(14, 17, 22, 0.16);
+}
+
+.scp-mobile-device iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Minimal Floating Concept Switcher HUD
+   -------------------------------------------------------------------------- */
+.scp-hud {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  width: min(calc(100% - 1.5rem), 1120px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 0.72rem;
+  border-radius: 14px;
+  background: rgba(14, 17, 22, 0.93);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(14, 17, 22, 0.22);
+  font-family: var(--font-display);
+}
+
+.scp-hud__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.scp-hud__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand-aqua);
+  padding-inline: 0.25rem 0.55rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.scp-hud__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+}
+
+.scp-hud__btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.74);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.46rem 0.68rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+
+.scp-hud__btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.scp-hud__btn.is-active {
+  background: var(--brand-orange);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.scp-hud__btn--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: rgba(255, 255, 255, 0.14);
+  padding: 0.44rem 0.58rem;
+}
+
+.scp-hud__btn--icon.is-active {
+  background: var(--brand-aqua);
+  color: var(--ink-primary);
+}
+
+.scp-hud__restore {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 17, 22, 0.9);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Bottom live telemetry pill with scroll progress rail */
+.scp-pill {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 940;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.92rem;
+  border-radius: 999px;
+  background: rgba(14, 17, 22, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  max-width: calc(100% - 1.5rem);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.scp-pill__tag {
+  color: var(--brand-orange);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.67rem;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.scp-pill__text {
+  color: rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scp-pill__track {
+  width: 52px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.scp-pill__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brand-aqua);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Compact Concept Intro Header (sets up the scroll stage cleanly) */
+.scp-intro {
+  padding: clamp(6rem, 10vh, 7.5rem) 0 clamp(2.5rem, 5vh, 3.5rem);
+  background: transparent;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.scp-intro__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+
+.scp-intro__title {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+
+.scp-intro__desc {
+  margin-top: 0.65rem;
+  max-width: 54ch;
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+.scp-intro__meta {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: right;
+}
+
+.scp-intro__cue {
+  color: var(--accent-teal-text);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .scp-hud__brand {
+    display: none;
+  }
+  .scp-hud__btn {
+    font-size: 0.68rem;
+    padding: 0.38rem 0.5rem;
+  }
+  .scp-intro__meta {
+    text-align: left;
+  }
+  .scp-pill {
+    font-size: 0.67rem;
+    padding: 0.4rem 0.72rem;
+  }
+}
+
+/* Compact end cushion so final scroll reveals settle cleanly */
+.scp-end-cushion {
+  padding: clamp(3rem, 6vh, 4.5rem) 0 clamp(5rem, 8vh, 6.5rem);
+  text-align: center;
+  border-top: 1px solid var(--rule-light);
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+/* Shared masked line wrapper */
+.scp-line-mask {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.scp-line-inner {
+  display: block;
+}
+
+/* ==========================================================================
+   CONCEPT A — CANVAS FLOOD + RECESSED DEPTH PLANE
+   Whole canvas morphs smoothly (#FFFFFF -> #E9FAF8 -> #FFFFFF) like 300FeetOut
+   while outgoing section recedes subtly in Z-space (scale + soft tilt).
+   ========================================================================== */
+.scp-shell--A .scp-stage {
+  background-color: #FFFFFF;
+  position: relative;
+  perspective: 1400px;
+}
+
+.scp-shell--A .sd-get,
+.scp-shell--A .sd-process,
+.scp-shell--A .sd-projects {
+  background-color: transparent !important;
+  border-bottom: 0 !important;
+  position: relative;
+}
+
+.scp-shell--A .sd-get__inner,
+.scp-shell--A .sd-process__inner,
+.scp-shell--A .sd-projects__inner {
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.scp-shell--A .sd-process__meta {
+  border-bottom: 0;
+  position: relative;
+}
+
+.scp-step-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--brand-teal);
+  transform-origin: left center;
+}
+
+/* Subtle section hairline rule */
+.scp-axis-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(14, 17, 22, 0.1);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   CONCEPT B — ARCHITECTURAL FOLIO OVERLAPS
+   Physical overlapping sheets unfolding from inset margins with subtle shadow
+   & controlled perspective settle (inspired by print folios + depth planes).
+   ========================================================================== */
+.scp-shell--B .scp-stage {
+  background-color: var(--bg-canvas);
+  position: relative;
+  perspective: 1500px;
+}
+
+.scp-shell--B .sd-get {
+  position: relative;
+  z-index: 1;
+  background-color: var(--bg-canvas);
+  border-bottom: 0;
+  transform-origin: center top;
+}
+
+.scp-shell--B .scp-folio-sheet--process {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-aqua-soft);
+  box-shadow: 0 -24px 64px rgba(14, 17, 22, 0.08);
+  will-change: clip-path, transform;
+  transform-origin: center top;
+}
+
+.scp-shell--B .sd-process {
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+.scp-shell--B .scp-folio-sheet--work {
+  position: relative;
+  z-index: 3;
+  background-color: var(--bg-canvas);
+  box-shadow: 0 -24px 64px rgba(14, 17, 22, 0.08);
+  will-change: clip-path, transform;
+  transform-origin: center top;
+}
+
+.scp-shell--B .sd-projects {
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+.scp-shell--B .sd-process__step {
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.scp-shell--B .sd-project-card__media {
+  overflow: hidden;
+}
+
+.scp-shell--B .sd-project-card__img {
+  will-change: transform;
+}
+
+/* ==========================================================================
+   CONCEPT C — SPLIT-PLANE PARALLAX SHUTTER
+   Background index numerals, hairline architecture, opposing split typography
+   and calibrated 3-tier foreground card planes move cohesively on scroll.
+   ========================================================================== */
+.scp-shell--C .scp-stage {
+  background-color: var(--bg-canvas);
+  position: relative;
+  perspective: 1400px;
+}
+
+.scp-shell--C .sd-get {
+  background-color: var(--bg-canvas);
+  border-bottom: 0;
+  position: relative;
+  overflow: clip;
+}
+
+.scp-shell--C .sd-process {
+  background-color: var(--bg-aqua-soft);
+  border-bottom: 0;
+  position: relative;
+  overflow: clip;
+  will-change: clip-path;
+}
+
+.scp-shell--C .sd-projects {
+  background-color: var(--bg-canvas);
+  border-bottom: 0;
+  position: relative;
+  overflow: clip;
+  will-change: clip-path;
+}
+
+/* Oversized architectural ghost numeral floating on background depth plane */
+.scp-bg-num {
+  position: absolute;
+  top: clamp(1rem, 4vw, 3rem);
+  right: clamp(1rem, 5vw, 4.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 16vw, 15rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: rgba(14, 17, 22, 0.045);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.scp-shell--C .sd-get > .container,
+.scp-shell--C .sd-process > .container,
+.scp-shell--C .sd-projects > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.scp-shell--C .sd-process__meta {
+  border-bottom: 0;
+  position: relative;
+}
+
+/* Split heading line spans for opposing kinetic lock */
+.scp-split-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 0.28em;
+}
+
+.scp-split-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Hide extra helpers when not in their concept */
+.scp-shell--A .scp-bg-num,
+.scp-shell--B .scp-bg-num {
+  display: none;
+}
+
+.scp-shell--B .scp-step-bar {
+  display: none;
+}
+
+.scp-shell--B .sd-process__meta {
+  border-bottom: 2px solid var(--brand-teal);
+}
+
+/* Framed mobile mode */
+.scp-shell--framed .scp-intro {
+  padding-top: 2rem;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .scp-shell * {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

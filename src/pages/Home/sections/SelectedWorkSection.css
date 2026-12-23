@@ -535,6 +535,13 @@
   block-size: 38px;
 }
 
+@media (pointer: coarse) {
+  .sw-carousel__arrow--compact {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+}
+
 @media (min-width: 1080px) {
   .sw-carousel__arrow--compact {
     display: none;
@@ -559,6 +566,13 @@
   background: transparent;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  .sw-carousel__dot {
+    min-inline-size: 36px;
+    min-block-size: 44px;
+  }
 }
 
 .sw-carousel__dot::after {

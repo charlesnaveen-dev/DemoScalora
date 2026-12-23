@@ -1,0 +1,791 @@
+/* ==========================================================================
+   SCALAROW — Service Page Sections Redesign Preview (03 & 04)
+   Standalone preview stylesheet — does NOT modify original page styles.
+   Uses existing tokens from src/styles/tokens.css strictly.
+   ========================================================================== */
+
+.ssp-shell {
+  min-height: 100dvh;
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  padding-top: var(--header-height);
+}
+
+/* Override transparent top navbar so it sits crisply above the preview bar */
+.ssp-shell .site-header {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-block-end: 1px solid var(--rule-light);
+}
+
+/* ==========================================================================
+   PREVIEW TOOLBAR (Minimal, non-intrusive viewport switcher)
+   ========================================================================== */
+.ssp-toolbar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 40;
+  background-color: var(--bg-canvas);
+  border-block-end: 1px solid var(--rule-light);
+}
+
+.ssp-toolbar__inner {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+}
+
+.ssp-toolbar__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.ssp-toolbar__label {
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-transform: lowercase;
+}
+
+.ssp-toolbar__sep {
+  color: var(--rule-strong);
+}
+
+.ssp-toolbar__context {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.ssp-viewport-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.ssp-viewport-btn {
+  position: relative;
+  min-height: 32px;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.ssp-viewport-btn::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: -0.25rem;
+  height: 1.5px;
+  background-color: var(--accent-teal-text);
+  transform: scaleX(0);
+  transition: transform 0.22s var(--ease-out-expo);
+}
+
+.ssp-viewport-btn:hover {
+  color: var(--ink-primary);
+}
+
+.ssp-viewport-btn.is-active {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.ssp-viewport-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.ssp-viewport-btn:focus-visible {
+  outline: 2px solid var(--accent-teal-text);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   STAGE & RESPONSIVE PREVIEW FRAME
+   ========================================================================== */
+.ssp-stage {
+  width: 100%;
+  background-color: var(--bg-subtle);
+}
+
+.ssp-stage--tablet,
+.ssp-stage--mobile {
+  padding: 2rem 1rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.ssp-frame {
+  width: 100%;
+  background-color: var(--bg-canvas);
+}
+
+.ssp-frame--tablet {
+  max-width: 768px;
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+}
+
+.ssp-frame--mobile {
+  max-width: 390px;
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+}
+
+.ssp-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.ssp-frame--tablet .ssp-container {
+  padding-inline: 2rem;
+}
+
+.ssp-frame--mobile .ssp-container {
+  padding-inline: 1.25rem;
+}
+
+/* ==========================================================================
+   SHARED EDITORIAL SECTION HEADER
+   Tightened relationship between heading and description
+   ========================================================================== */
+.ssp-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.ssp-head__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.ssp-head__title {
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.ssp-head__intro {
+  margin: 0;
+  max-width: 46ch;
+  justify-self: end;
+  font-family: var(--font-body);
+  font-size: clamp(0.96875rem, 0.94rem + 0.14vw, 1.0625rem);
+  font-weight: var(--weight-body-medium);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   SECTION 03 — WHAT YOU GET
+   Editorial 3-column × 2-row unified composition
+   No checkmarks, no card boxes, subtle numbered identifiers 01–06
+   ========================================================================== */
+.ssp-get {
+  background-color: var(--bg-canvas);
+  padding-block: clamp(4rem, 6.5vw, 6.25rem);
+}
+
+.ssp-get__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(2rem, 3.8vw, 3.75rem);
+  row-gap: clamp(2.25rem, 3.8vw, 3.25rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ssp-get__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-bottom: 0.25rem;
+}
+
+/* Fine horizontal structural divider */
+.ssp-get__rule {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background-color: var(--rule-light);
+  margin-bottom: 1.35rem;
+  overflow: hidden;
+}
+
+/* Restrained teal accent hairline on hover */
+.ssp-get__rule-accent {
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-teal-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s var(--ease-out-expo);
+}
+
+.ssp-get__item:hover .ssp-get__rule-accent {
+  transform: scaleX(1);
+}
+
+.ssp-get__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.ssp-get__num {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--accent-teal-text);
+  transition: color 0.22s ease;
+}
+
+/* Minimal teal dot detail next to identifier */
+.ssp-get__meta::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--brand-teal);
+  opacity: 0.55;
+  transition: opacity 0.22s ease, background-color 0.22s ease;
+}
+
+.ssp-get__item:hover .ssp-get__meta::after {
+  opacity: 1;
+  background-color: var(--accent-teal-text);
+}
+
+.ssp-get__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1875rem, 1.06rem + 0.42vw, 1.4375rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+  color: var(--ink-primary);
+  text-wrap: balance;
+  transition: color 0.22s ease;
+}
+
+.ssp-get__item:hover .ssp-get__title {
+  color: var(--accent-teal-text);
+}
+
+.ssp-get__desc {
+  margin: 0.65rem 0 0;
+  max-width: 36ch;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: var(--weight-body-medium);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   SECTION 04 — HOW WE DELIVER
+   Soft mint canvas, connected horizontal 5-step timeline
+   Zero rounded card boxes, zero gradients
+   ========================================================================== */
+.ssp-process {
+  background-color: var(--bg-aqua-soft);
+  border-top: 1px solid rgba(11, 110, 101, 0.14);
+  padding-block: clamp(4rem, 6.5vw, 6.5rem);
+}
+
+.ssp-timeline {
+  position: relative;
+  margin-top: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+/* Continuous horizontal connector line aligned with stage nodes */
+.ssp-timeline__track {
+  position: absolute;
+  top: 4.15rem;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(11, 110, 101, 0.22);
+  pointer-events: none;
+}
+
+.ssp-timeline__track-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-teal-text);
+  transform: scaleX(var(--ssp-progress, 0));
+  transform-origin: left center;
+  transition: transform 0.36s var(--ease-out-expo);
+}
+
+.ssp-timeline__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ssp-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.ssp-step:focus-visible .ssp-step__node {
+  box-shadow: 0 0 0 4px rgba(11, 110, 101, 0.22);
+}
+
+/* Top band: Prominent step number + consistently aligned duration */
+.ssp-step__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 3.1rem;
+  margin-bottom: 0.55rem;
+}
+
+.ssp-step__num {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.4rem + 1.15vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(11, 110, 101, 0.36);
+  transition: color 0.24s ease;
+}
+
+.ssp-step.is-reached .ssp-step__num {
+  color: rgba(11, 110, 101, 0.68);
+}
+
+.ssp-step.is-active .ssp-step__num,
+.ssp-step:hover .ssp-step__num {
+  color: var(--accent-teal-text);
+}
+
+.ssp-step__duration {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: color 0.24s ease;
+}
+
+.ssp-step.is-active .ssp-step__duration,
+.ssp-step:hover .ssp-step__duration {
+  color: var(--ink-primary);
+}
+
+/* Node sitting directly on the continuous connector track */
+.ssp-step__rail {
+  position: relative;
+  height: 1rem;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.ssp-step__node {
+  position: relative;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--bg-aqua-soft);
+  border: 1.5px solid rgba(11, 110, 101, 0.48);
+  transition:
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.ssp-step.is-reached .ssp-step__node {
+  border-color: var(--accent-teal-text);
+}
+
+.ssp-step.is-active .ssp-step__node,
+.ssp-step:hover .ssp-step__node {
+  background-color: var(--accent-teal-text);
+  border-color: var(--accent-teal-text);
+  box-shadow: 0 0 0 5px rgba(46, 196, 182, 0.24);
+}
+
+.ssp-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ssp-step__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.24;
+  color: var(--ink-primary);
+  text-wrap: balance;
+  transition: color 0.22s ease;
+}
+
+.ssp-step.is-active .ssp-step__title,
+.ssp-step:hover .ssp-step__title {
+  color: var(--accent-teal-text);
+}
+
+.ssp-step__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.925rem;
+  font-weight: var(--weight-body-medium);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 28ch;
+  text-wrap: pretty;
+}
+
+.ssp-process__foot {
+  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(11, 110, 101, 0.16);
+}
+
+.ssp-process__note {
+  margin: 0;
+  max-width: 64ch;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: var(--weight-body-medium);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE — TABLET (spacious 2-column deliverables, calm vertical timeline)
+   Applied via both @media AND .ssp-frame--tablet preview toggle
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .ssp-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .ssp-head__intro {
+    justify-self: start;
+    max-width: 56ch;
+  }
+
+  .ssp-get__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.25rem;
+  }
+
+  /* Switch to clean vertical timeline before 5 horizontal columns squeeze */
+  .ssp-timeline__track {
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 4px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .ssp-timeline__track-fill {
+    transform: scaleY(var(--ssp-progress, 0));
+    transform-origin: top center;
+  }
+
+  .ssp-timeline__list {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+
+  .ssp-step {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 1.5rem;
+    row-gap: 0.4rem;
+    align-items: start;
+  }
+
+  .ssp-step__rail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    height: 1.75rem;
+    margin-bottom: 0;
+  }
+
+  .ssp-step__top {
+    grid-column: 2;
+    grid-row: 1;
+    height: auto;
+    margin-bottom: 0;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  .ssp-step__num {
+    font-size: 1.75rem;
+  }
+
+  .ssp-step__body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .ssp-step__desc {
+    max-width: 58ch;
+  }
+}
+
+/* Tablet frame class mirror */
+.ssp-frame--tablet .ssp-head {
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1rem;
+}
+
+.ssp-frame--tablet .ssp-head__intro {
+  justify-self: start;
+  max-width: 56ch;
+}
+
+.ssp-frame--tablet .ssp-get__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.25rem;
+}
+
+.ssp-frame--tablet .ssp-timeline__track {
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 4px;
+  right: auto;
+  width: 1px;
+  height: auto;
+}
+
+.ssp-frame--tablet .ssp-timeline__track-fill {
+  transform: scaleY(var(--ssp-progress, 0));
+  transform-origin: top center;
+}
+
+.ssp-frame--tablet .ssp-timeline__list {
+  grid-template-columns: 1fr;
+  row-gap: 2rem;
+}
+
+.ssp-frame--tablet .ssp-step {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  column-gap: 1.5rem;
+  row-gap: 0.4rem;
+  align-items: start;
+}
+
+.ssp-frame--tablet .ssp-step__rail {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  height: 1.75rem;
+  margin-bottom: 0;
+}
+
+.ssp-frame--tablet .ssp-step__top {
+  grid-column: 2;
+  grid-row: 1;
+  height: auto;
+  margin-bottom: 0;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.ssp-frame--tablet .ssp-step__num {
+  font-size: 1.75rem;
+}
+
+.ssp-frame--tablet .ssp-step__body {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.ssp-frame--tablet .ssp-step__desc {
+  max-width: 58ch;
+}
+
+/* ==========================================================================
+   RESPONSIVE — MOBILE (1-column deliverables + clean vertical timeline)
+   Applied via both @media AND .ssp-frame--mobile preview toggle
+   ========================================================================== */
+@media (max-width: 639px) {
+  .ssp-toolbar__context {
+    display: none;
+  }
+
+  .ssp-get,
+  .ssp-process {
+    padding-block: 3.5rem;
+  }
+
+  .ssp-get__grid {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+
+  .ssp-get__desc {
+    max-width: none;
+  }
+
+  .ssp-timeline__list {
+    row-gap: 1.85rem;
+  }
+
+  .ssp-step {
+    column-gap: 1.15rem;
+  }
+
+  .ssp-step__top {
+    justify-content: space-between;
+  }
+
+  .ssp-step__num {
+    font-size: 1.5rem;
+  }
+}
+
+/* Mobile frame class mirror */
+.ssp-frame--mobile .ssp-head {
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 0.9rem;
+  padding-bottom: 2rem;
+}
+
+.ssp-frame--mobile .ssp-head__intro {
+  justify-self: start;
+  font-size: 0.95rem;
+}
+
+.ssp-frame--mobile .ssp-get,
+.ssp-frame--mobile .ssp-process {
+  padding-block: 3.25rem;
+}
+
+.ssp-frame--mobile .ssp-get__grid {
+  grid-template-columns: 1fr;
+  row-gap: 1.85rem;
+}
+
+.ssp-frame--mobile .ssp-get__rule {
+  margin-bottom: 1.1rem;
+}
+
+.ssp-frame--mobile .ssp-get__desc {
+  max-width: none;
+}
+
+.ssp-frame--mobile .ssp-timeline__track {
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 4px;
+  right: auto;
+  width: 1px;
+  height: auto;
+}
+
+.ssp-frame--mobile .ssp-timeline__track-fill {
+  transform: scaleY(var(--ssp-progress, 0));
+  transform-origin: top center;
+}
+
+.ssp-frame--mobile .ssp-timeline__list {
+  grid-template-columns: 1fr;
+  row-gap: 1.85rem;
+}
+
+.ssp-frame--mobile .ssp-step {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 1.15rem;
+  row-gap: 0.35rem;
+  align-items: start;
+}
+
+.ssp-frame--mobile .ssp-step__rail {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  height: 1.55rem;
+  margin-bottom: 0;
+}
+
+.ssp-frame--mobile .ssp-step__top {
+  grid-column: 2;
+  grid-row: 1;
+  height: auto;
+  margin-bottom: 0;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ssp-frame--mobile .ssp-step__num {
+  font-size: 1.5rem;
+}
+
+.ssp-frame--mobile .ssp-step__body {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.ssp-frame--mobile .ssp-step__desc {
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ssp-get__rule-accent,
+  .ssp-get__num,
+  .ssp-get__meta::after,
+  .ssp-get__title,
+  .ssp-timeline__track-fill,
+  .ssp-step__num,
+  .ssp-step__duration,
+  .ssp-step__node,
+  .ssp-step__title,
+  .ssp-viewport-btn::after {
+    transition-duration: 0.01ms !important;
+  }
+}

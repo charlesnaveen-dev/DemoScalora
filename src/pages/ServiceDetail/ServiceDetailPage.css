@@ -3,6 +3,115 @@
   overflow-x: clip;
 }
 
+/* ==========================================================================
+   Hero -> 01 What We Offer (Exact Homepage Sticky Parallax Transition)
+   ========================================================================== */
+.sd-hero-transition {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: #FAFAF8;
+}
+
+.sd-hero-transition .sd-hero {
+  position: relative;
+  z-index: 0;
+  border-block-end: 0;
+}
+
+.sd-hero-transition .sd-hero__shapes {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+}
+
+.sd-hero-transition .sd-offer {
+  position: relative;
+  z-index: 2;
+  border-block-start: 1px solid var(--rule-light);
+}
+
+@media (min-width: 960px) and (min-height: 740px) {
+  .sd-hero-transition .sd-hero {
+    position: sticky;
+    top: var(--header-height);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-hero-transition .sd-hero {
+    position: relative;
+  }
+}
+
+/* ==========================================================================
+   Approved Section 2 -> Section 3 Transition: Dark Aperture Horizon
+   ========================================================================== */
+.sd-hero-transition .sd-offer {
+  border-block-end: 0;
+}
+
+.sd-aperture-seam {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  background-color: #FAFAF8;
+}
+
+.sd-aperture-seam__wrap {
+  position: relative;
+  height: 0;
+}
+
+.sd-aperture-seam__rule {
+  position: relative;
+  top: 0;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.22);
+  transform-origin: center center;
+}
+
+.sd-aperture-seam__tip {
+  position: absolute;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+}
+
+.sd-aperture-seam__tip--teal {
+  left: 0;
+  background-color: var(--brand-teal);
+}
+
+.sd-aperture-seam__tip--orange {
+  right: 0;
+  background-color: var(--brand-orange);
+}
+
+.sd-aperture-shell {
+  position: relative;
+  z-index: 2;
+  background-color: #FAFAF8;
+  overflow-x: clip;
+}
+
+.sd-aperture-shell .sd-wyg {
+  will-change: clip-path;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-aperture-shell .sd-wyg {
+    clip-path: none;
+    will-change: auto;
+  }
+
+  .sd-aperture-seam__rule {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 /* Not Found State */
 .service-not-found {
   padding-block: clamp(5rem, 10vw, 8rem);
@@ -43,12 +152,7 @@
 }
 
 /* ==========================================================================
-   SECTION 02 — CINEMATIC STORYTELLING
-   Styles live in ./storytelling/CinematicStoryStage.css and ./storytelling/scenes/*.css
-   ========================================================================== */
-
-/* ==========================================================================
-   03 — What You Get (Consolidated Deliverables & Benefits)
+   02 — What You Get (Consolidated Deliverables & Benefits)
    ========================================================================== */
 .sd-get {
   padding-block: var(--section-space);
@@ -103,7 +207,7 @@
 }
 
 /* ==========================================================================
-   04 — How We Deliver (5-Stage Process with Timelines)
+   03 — How We Deliver (5-Stage Process with Timelines)
    ========================================================================== */
 .sd-process {
   padding-block: var(--section-space);
@@ -180,7 +284,7 @@
 }
 
 /* ==========================================================================
-   05 — Our Work (Relevant Projects & Honest Concept Demonstrations)
+   04 — Our Work (Relevant Projects & Honest Concept Demonstrations)
    ========================================================================== */
 .sd-projects {
   padding-block: var(--section-space);
@@ -191,7 +295,7 @@
 .sd-projects__grid {
   margin-top: clamp(2.25rem, 4vw, 3.25rem);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
 }
 
@@ -294,6 +398,7 @@
 .sd-project-card__link {
   margin-top: auto;
   padding-top: 1rem;
+  min-block-size: 44px;
   border-top: 1px solid var(--rule-light);
   display: inline-flex;
   align-items: center;
@@ -313,7 +418,7 @@
 }
 
 /* ==========================================================================
-   06 — Accessible FAQ Accordion (6 Questions)
+   05 — Accessible FAQ Accordion (6 Questions)
    ========================================================================== */
 .sd-faq {
   padding-block: var(--section-space);

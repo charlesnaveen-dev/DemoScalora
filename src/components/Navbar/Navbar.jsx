@@ -1,19 +1,66 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
-import { pillars } from '../../data/siteData';
 import MagneticButton from '../MagneticButton/MagneticButton';
 import './Navbar.css';
+
+const SERVICE_COLUMNS = [
+  {
+    key: 'BUILD',
+    number: '01',
+    title: 'Build',
+    services: [
+      {
+        label: 'Web Development',
+        href: '/services/web-development',
+        description: 'Fast, search-ready websites built for clarity and conversion.',
+      },
+      {
+        label: 'Application Development',
+        href: '/services/application-development',
+        description: 'Web and mobile apps engineered around real user workflows.',
+      },
+      {
+        label: 'Software Development',
+        href: '/services/software-development',
+        description: 'Custom backend systems, internal tools, and API integrations.',
+      },
+    ],
+  },
+  {
+    key: 'AUTOMATE',
+    number: '02',
+    title: 'Automate',
+    services: [
+      {
+        label: 'Business Automation',
+        href: '/services/business-automation',
+        description: 'Connected workflows that remove repetitive manual tasks.',
+      },
+      {
+        label: 'AI Solutions',
+        href: '/services/ai-solutions',
+        description: 'Practical AI assistants and triage grounded in your data.',
+      },
+    ],
+  },
+  {
+    key: 'GROW',
+    number: '03',
+    title: 'Grow',
+    services: [
+      {
+        label: 'Digital Growth',
+        href: '/services/digital-growth',
+        description: 'Technical SEO, speed, and conversion improvements that compound.',
+      },
+    ],
+  },
+];
 
 function ScalarowLogo() {
   return <span className="navbar-wordmark">SCALAROW</span>;
 }
-
-const PILLAR_ACCENT_CLASS = {
-  orange: 'navbar-pillar-badge--orange',
-  teal: 'navbar-pillar-badge--teal',
-  dark: 'navbar-pillar-badge--dark',
-};
 
 export default function Navbar() {
   const location = useLocation();
@@ -28,26 +75,47 @@ export default function Navbar() {
   const [navHidden, setNavHidden] = useState(false);
 
   const hoverPreviewRef = useRef(false);
+  const hoverCloseTimerRef = useRef(null);
+  const headerRef = useRef(null);
   const dropdownRef = useRef(null);
+  const ledgerRef = useRef(null);
   const servicesTriggerRef = useRef(null);
   const drawerRef = useRef(null);
   const drawerSheetRef = useRef(null);
   const mobileToggleRef = useRef(null);
 
-  const isServicesActive = location.pathname.startsWith('/services');
+  const isServicesActive = location.pathname.startsWith('/services/');
   const isWorkActive =
     location.pathname === '/work' ||
     location.pathname.startsWith('/work/') ||
     location.pathname === '/projects' ||
     location.pathname.startsWith('/projects/');
 
-  const closeServicesDropdown = useCallback((restoreFocus = false) => {
-    setServicesOpen(false);
-    hoverPreviewRef.current = false;
-    if (restoreFocus) {
-      servicesTriggerRef.current?.focus();
+  // Match header ground seamlessly to the route's top canvas color
+  const isWarmSurface =
+    location.pathname === '/' ||
+    location.pathname.startsWith('/services/') ||
+    location.pathname === '/work' ||
+    location.pathname === '/projects';
+
+  const clearHoverCloseTimer = useCallback(() => {
+    if (hoverCloseTimerRef.current) {
+      window.clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
     }
   }, []);
+
+  const closeServicesDropdown = useCallback(
+    (restoreFocus = false) => {
+      clearHoverCloseTimer();
+      setServicesOpen(false);
+      hoverPreviewRef.current = false;
+      if (restoreFocus) {
+        servicesTriggerRef.current?.focus();
+      }
+    },
+    [clearHoverCloseTimer]
+  );
 
   const closeDrawer = useCallback(() => {
     const dialog = drawerRef.current;
@@ -62,15 +130,20 @@ export default function Navbar() {
   const openDrawer = useCallback(() => {
     const dialog = drawerRef.current;
     if (!dialog) return;
+    closeServicesDropdown(false);
     if (!dialog.open) {
       dialog.showModal();
     }
     setDrawerOpen(true);
-    setMobileServicesOpen(location.pathname.startsWith('/services'));
-  }, [location.pathname]);
+    setMobileServicesOpen(location.pathname.startsWith('/services/'));
+  }, [closeServicesDropdown, location.pathname]);
+
+  // Clear pending timers on unmount
+  useEffect(() => () => clearHoverCloseTimer(), [clearHoverCloseTimer]);
 
   // Close menus on route navigation
   useEffect(() => {
+    clearHoverCloseTimer();
     setServicesOpen(false);
     hoverPreviewRef.current = false;
     if (drawerRef.current?.open) {
@@ -78,16 +151,16 @@ export default function Navbar() {
     }
     setDrawerOpen(false);
     setMobileServicesOpen(false);
-  }, [location.pathname]);
+  }, [clearHoverCloseTimer, location.pathname]);
 
-  // Track scroll elevation and navbar visibility without reacting to tiny movements.
+  // Track scroll state and hide-on-scroll-down behavior
   useEffect(() => {
     let lastScrollY = window.scrollY;
     let accumulatedDelta = 0;
     const scrollThreshold = 10;
 
     const onScroll = () => {
-      const currentScrollY = window.scrollY;
+      const currentScrollY = Math.max(0, window.scrollY);
       const delta = currentScrollY - lastScrollY;
 
       setScrolled(currentScrollY > 12);
@@ -148,15 +221,14 @@ export default function Navbar() {
     return () => mq.removeEventListener('change', handleChange);
   }, []);
 
-  // Outside click & Escape handling for desktop Services dropdown
+  // Outside click & Escape handling for desktop Services ledger
   useEffect(() => {
     if (!servicesOpen) return undefined;
 
     const handlePointerDown = (event) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target)
-      ) {
+      const inTrigger = dropdownRef.current?.contains(event.target);
+      const inLedger = ledgerRef.current?.contains(event.target);
+      if (!inTrigger && !inLedger) {
         closeServicesDropdown(false);
       }
     };
@@ -176,14 +248,14 @@ export default function Navbar() {
     };
   }, [servicesOpen, closeServicesDropdown]);
 
-  // Desktop hover preview handlers
   const canHoverPreview = () =>
     typeof window !== 'undefined' &&
-    window.matchMedia('(hover: hover)').matches &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
     window.matchMedia('(min-width: 960px)').matches;
 
   const handleDropdownPointerEnter = (event) => {
     if (event.pointerType === 'touch' || !canHoverPreview()) return;
+    clearHoverCloseTimer();
     if (!servicesOpen) {
       hoverPreviewRef.current = true;
       setServicesOpen(true);
@@ -193,19 +265,27 @@ export default function Navbar() {
   const handleDropdownPointerLeave = (event) => {
     if (event.pointerType === 'touch' || !canHoverPreview()) return;
     if (hoverPreviewRef.current) {
-      hoverPreviewRef.current = false;
-      setServicesOpen(false);
+      clearHoverCloseTimer();
+      hoverCloseTimerRef.current = window.setTimeout(() => {
+        hoverPreviewRef.current = false;
+        setServicesOpen(false);
+      }, 140);
     }
   };
 
-  const handleDropdownBlur = (event) => {
+  const handleHeaderBlur = (event) => {
     const nextFocused = event.relatedTarget;
-    if (nextFocused && !dropdownRef.current?.contains(nextFocused)) {
+    if (
+      servicesOpen &&
+      nextFocused &&
+      !headerRef.current?.contains(nextFocused)
+    ) {
       closeServicesDropdown(false);
     }
   };
 
   const handleServicesTriggerClick = () => {
+    clearHoverCloseTimer();
     if (servicesOpen && hoverPreviewRef.current) {
       // Clicking while hover-previewing pins the menu open
       hoverPreviewRef.current = false;
@@ -231,21 +311,27 @@ export default function Navbar() {
 
   return (
     <header
+      ref={headerRef}
+      data-surface={isWarmSurface ? 'warm' : 'white'}
       className={`site-header${scrolled ? ' is-scrolled' : ''}${
         navHidden ? ' is-hidden' : ''
-      }`}
+      }${servicesOpen ? ' is-menu-open' : ''}`}
       onFocusCapture={() => setNavHidden(false)}
+      onBlur={handleHeaderBlur}
     >
       <div className="site-header__inner">
+        {/* LEFT — Brand Wordmark */}
         <Link to="/" className="navbar-brand">
           <ScalarowLogo />
         </Link>
 
+        {/* CENTRE — Balanced Primary Navigation */}
         <nav className="navbar-desktop" aria-label="Primary navigation">
           <ul className="navbar-list">
             <li>
               <NavLink to="/" end className="navbar-link">
-                Home
+                <span className="navbar-marker" aria-hidden="true" />
+                <span>Home</span>
               </NavLink>
             </li>
             <li
@@ -253,7 +339,6 @@ export default function Navbar() {
               className="navbar-dropdown"
               onPointerEnter={handleDropdownPointerEnter}
               onPointerLeave={handleDropdownPointerLeave}
-              onBlur={handleDropdownBlur}
             >
               <button
                 ref={servicesTriggerRef}
@@ -265,94 +350,50 @@ export default function Navbar() {
                 aria-controls={servicesMenuId}
                 onClick={handleServicesTriggerClick}
               >
+                <span className="navbar-marker" aria-hidden="true" />
                 <span>Services</span>
                 <ChevronDown
-                  size={16}
-                  strokeWidth={2}
+                  size={14}
+                  strokeWidth={1.9}
                   aria-hidden="true"
                   className={`navbar-chevron${servicesOpen ? ' is-open' : ''}`}
                 />
               </button>
-
-              {servicesOpen && (
-                <div
-                  id={servicesMenuId}
-                  className="navbar-dropdown__panel"
-                >
-                  <div className="navbar-dropdown__header">
-                    <div>
-                      <span className="eyebrow">CAPABILITIES</span>
-                      <p className="navbar-dropdown__subtitle">
-                        Three pillars engineered to work together.
-                      </p>
-                    </div>
-                    <NavLink
-                      to="/services"
-                      end
-                      className="navbar-dropdown__all"
-                    >
-                      <span>All Services</span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </NavLink>
-                  </div>
-
-                  <div className="navbar-dropdown__grid">
-                    {pillars.map((pillar) => (
-                      <div key={pillar.key} className="navbar-pillar-group">
-                        <div className="navbar-pillar-group__head">
-                          <span
-                            className={`navbar-pillar-badge ${
-                              PILLAR_ACCENT_CLASS[pillar.accent] || ''
-                            }`}
-                          >
-                            {pillar.number}
-                          </span>
-                          <span className="navbar-pillar-group__title">
-                            {pillar.key}
-                          </span>
-                        </div>
-                        <ul className="navbar-pillar-group__list">
-                          {pillar.services.map((service) => (
-                            <li key={service.href}>
-                              <NavLink
-                                to={service.href}
-                                className="navbar-dropdown__item"
-                              >
-                                {service.label}
-                              </NavLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </li>
             <li>
               <NavLink
                 to="/work"
                 className={`navbar-link${isWorkActive ? ' is-active-parent' : ''}`}
               >
-                Work
+                <span className="navbar-marker" aria-hidden="true" />
+                <span>Work</span>
               </NavLink>
             </li>
             <li>
               <NavLink to="/contact" className="navbar-link">
-                Contact
+                <span className="navbar-marker" aria-hidden="true" />
+                <span>Contact</span>
               </NavLink>
             </li>
           </ul>
         </nav>
 
+        {/* RIGHT — Book a Call CTA & Mobile Trigger */}
         <div className="navbar-actions">
           <MagneticButton
             as={Link}
             to="/contact"
-            className="btn navbar-cta"
+            className="navbar-cta"
           >
-            <span>Book a Call</span>
-            <ArrowRight size={16} aria-hidden="true" />
+            <span className="navbar-cta__label">Book a Call</span>
+            <span className="navbar-cta__cap" aria-hidden="true">
+              <span className="navbar-cta__dot" />
+              <ArrowRight
+                size={13}
+                strokeWidth={2.2}
+                className="navbar-cta__arrow"
+              />
+            </span>
           </MagneticButton>
 
           <button
@@ -361,18 +402,70 @@ export default function Navbar() {
             className="navbar-mobile-toggle"
             aria-expanded={drawerOpen}
             aria-controls={mobileDrawerId}
-            aria-label="Open navigation menu"
+            aria-label={drawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={drawerOpen ? closeDrawer : openDrawer}
           >
+            <span>{drawerOpen ? 'Close' : 'Menu'}</span>
             {drawerOpen ? (
-              <X size={22} aria-hidden="true" />
+              <X size={16} aria-hidden="true" />
             ) : (
-              <Menu size={22} aria-hidden="true" />
+              <Menu size={16} aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
 
+      {/* Full-Width Borderless Ledger Dropdown (BUILD / AUTOMATE / GROW) */}
+      <div
+        id={servicesMenuId}
+        ref={ledgerRef}
+        className={`navbar-ledger${servicesOpen ? ' is-open' : ''}`}
+        aria-hidden={!servicesOpen}
+        inert={!servicesOpen ? true : undefined}
+        onPointerEnter={handleDropdownPointerEnter}
+        onPointerLeave={handleDropdownPointerLeave}
+      >
+        <div className="navbar-ledger__inner">
+          {SERVICE_COLUMNS.map((column) => (
+            <div key={column.key} className="navbar-ledger__col">
+              <div className="navbar-ledger__head">
+                <span className="navbar-ledger__num tabular-num">
+                  {column.number}
+                </span>
+                <span className="navbar-ledger__title">{column.key}</span>
+              </div>
+
+              <ul className="navbar-ledger__list">
+                {column.services.map((service) => (
+                  <li key={service.href}>
+                    <NavLink
+                      to={service.href}
+                      className="navbar-ledger__item"
+                    >
+                      <span className="navbar-ledger__item-top">
+                        <span className="navbar-ledger__item-label">
+                          {service.label}
+                        </span>
+                        <ArrowRight
+                          size={14}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                          className="navbar-ledger__item-arrow"
+                        />
+                      </span>
+                      <span className="navbar-ledger__item-desc">
+                        {service.description}
+                      </span>
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Mobile Navigation Slide-Over Drawer (<dialog> top-layer) */}
       <dialog
         id={mobileDrawerId}
         ref={drawerRef}
@@ -392,18 +485,26 @@ export default function Navbar() {
               aria-label="Close navigation menu"
               onClick={closeDrawer}
             >
-              <X size={22} aria-hidden="true" />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
 
-          <nav className="mobile-drawer__nav" aria-label="Mobile navigation links">
+          <nav
+            className="mobile-drawer__nav"
+            aria-label="Mobile navigation links"
+          >
             <ul className="mobile-drawer__list">
-              <li>
+              <li className="mobile-drawer__row">
                 <NavLink to="/" end className="mobile-drawer__link">
-                  Home
+                  <span className="mobile-drawer__link-main">
+                    <span className="mobile-drawer__idx tabular-num">01</span>
+                    <span>Home</span>
+                  </span>
+                  <span className="mobile-drawer__active-sq" aria-hidden="true" />
                 </NavLink>
               </li>
-              <li className="mobile-drawer__group">
+
+              <li className="mobile-drawer__row">
                 <button
                   type="button"
                   className={`mobile-drawer__link mobile-drawer__accordion-btn${
@@ -413,9 +514,12 @@ export default function Navbar() {
                   aria-controls={mobileServicesId}
                   onClick={() => setMobileServicesOpen((prev) => !prev)}
                 >
-                  <span>Services</span>
+                  <span className="mobile-drawer__link-main">
+                    <span className="mobile-drawer__idx tabular-num">02</span>
+                    <span>Services</span>
+                  </span>
                   <ChevronDown
-                    size={18}
+                    size={16}
                     aria-hidden="true"
                     className={`navbar-chevron${
                       mobileServicesOpen ? ' is-open' : ''
@@ -428,58 +532,68 @@ export default function Navbar() {
                   className="mobile-drawer__submenu"
                   hidden={!mobileServicesOpen}
                 >
-                  <NavLink
-                    to="/services"
-                    end
-                    className="mobile-drawer__all-services"
-                  >
-                    <span>All Services</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </NavLink>
-
-                  <div className="mobile-drawer__pillars">
-                    {pillars.map((pillar) => (
-                      <div key={pillar.key} className="mobile-drawer__pillar">
-                        <span className="mobile-drawer__pillar-label">
-                          {pillar.number} · {pillar.key}
-                        </span>
-                        <ul className="mobile-drawer__pillar-list">
-                          {pillar.services.map((service) => (
-                            <li key={service.href}>
-                              <NavLink
-                                to={service.href}
-                                className="mobile-drawer__sublink"
-                              >
+                  {SERVICE_COLUMNS.map((column) => (
+                    <div key={column.key} className="mobile-drawer__pillar">
+                      <span className="mobile-drawer__pillar-label">
+                        {column.number} · {column.key}
+                      </span>
+                      <ul className="mobile-drawer__pillar-list">
+                        {column.services.map((service) => (
+                          <li key={service.href}>
+                            <NavLink
+                              to={service.href}
+                              className="mobile-drawer__sublink"
+                            >
+                              <span className="mobile-drawer__sublink-label">
                                 {service.label}
-                              </NavLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
+                              </span>
+                              <span className="mobile-drawer__sublink-desc">
+                                {service.description}
+                              </span>
+                            </NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
               </li>
-              <li>
+
+              <li className="mobile-drawer__row">
                 <NavLink
                   to="/work"
-                  className={`mobile-drawer__link${isWorkActive ? ' is-active-parent' : ''}`}
+                  className={`mobile-drawer__link${
+                    isWorkActive ? ' is-active-parent' : ''
+                  }`}
                 >
-                  Work
+                  <span className="mobile-drawer__link-main">
+                    <span className="mobile-drawer__idx tabular-num">03</span>
+                    <span>Work</span>
+                  </span>
+                  <span className="mobile-drawer__active-sq" aria-hidden="true" />
                 </NavLink>
               </li>
-              <li>
+
+              <li className="mobile-drawer__row">
                 <NavLink to="/contact" className="mobile-drawer__link">
-                  Contact
+                  <span className="mobile-drawer__link-main">
+                    <span className="mobile-drawer__idx tabular-num">04</span>
+                    <span>Contact</span>
+                  </span>
+                  <span className="mobile-drawer__active-sq" aria-hidden="true" />
                 </NavLink>
               </li>
             </ul>
           </nav>
 
           <div className="mobile-drawer__footer">
-            <Link to="/contact" className="btn navbar-cta mobile-drawer__cta">
+            <p className="mobile-drawer__avail">
+              <span className="mobile-drawer__avail-dot" aria-hidden="true" />
+              <span>Booking January 2027 · Founder-led</span>
+            </p>
+            <Link to="/contact" className="mobile-drawer__cta">
               <span>Book a Call</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
         </div>

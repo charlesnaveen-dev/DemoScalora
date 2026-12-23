@@ -1,0 +1,400 @@
+/* ==========================================================================
+   LIVING CANVAS — VARIATION A: Typography-Led Immersive Showcase
+   Warm off-white editorial studio with monumental masked typography,
+   edge-cropped moving wordmark, and minimal architectural line geometry.
+   ========================================================================== */
+
+.lca-page {
+  min-block-size: 100svh;
+  background-color: var(--lca-canvas, #FAFAF8);
+  color: var(--ink-primary);
+  transition: background-color 0.65s var(--ease-out-expo);
+  overflow-x: clip;
+}
+
+.lca-section {
+  position: relative;
+}
+
+/* 1. Opening Composition */
+.lca-intro {
+  padding-block: clamp(3.25rem, 6vw, 5.25rem) clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.lca-intro__eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.lca-intro__variation {
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+}
+
+.lca-intro__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: end;
+}
+
+@media (min-width: 960px) {
+  .lca-intro__grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+.lca-intro__headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1.35rem + 4.4vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.lca-intro__line {
+  display: block;
+}
+
+.lca-intro__line--muted {
+  color: rgba(14, 17, 22, 0.38);
+}
+
+.lca-intro__dot {
+  color: var(--brand-orange);
+}
+
+.lca-intro__sub {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1rem, 0.95rem + 0.18vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-inline-size: 40ch;
+  text-wrap: pretty;
+  margin: 0;
+  padding-block-end: 0.35rem;
+}
+
+/* 2. Living Typographic Stage */
+.lca-stage {
+  position: relative;
+  border-block-start: 1px solid rgba(14, 17, 22, 0.12);
+  border-block-end: 1px solid rgba(14, 17, 22, 0.12);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.lca-stage__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 70% at 76% 48%,
+    var(--lca-wash, rgba(46, 196, 182, 0.08)) 0%,
+    transparent 72%
+  );
+  transition: background 0.7s ease;
+}
+
+.lca-watermark-wrap {
+  position: absolute;
+  inset-block-end: -0.14em;
+  inset-inline-start: -0.03em;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  inline-size: 110%;
+}
+
+.lca-watermark {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(5rem, 15.5vw, 15rem);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  color: rgba(14, 17, 22, 0.042);
+  white-space: nowrap;
+}
+
+.lca-stage__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  min-block-size: clamp(410px, 50svh, 520px);
+  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+}
+
+@media (min-width: 960px) {
+  .lca-stage__inner {
+    grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+    gap: clamp(3rem, 5vw, 5.5rem);
+  }
+}
+
+.lca-stage__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.lca-stage__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: clamp(1rem, 2vw, 1.5rem);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.lca-stage__count {
+  font-weight: 700;
+  color: var(--lca-accent-text, var(--accent-teal-text));
+  transition: color 0.35s ease;
+}
+
+.lca-stage__meta-rule {
+  inline-size: 28px;
+  block-size: 1px;
+  background-color: rgba(14, 17, 22, 0.22);
+}
+
+.lca-stage__bestfor {
+  color: var(--ink-secondary);
+}
+
+.lca-title-clip {
+  overflow: hidden;
+  padding-block-end: 0.08em;
+  margin-block-end: -0.08em;
+}
+
+.lca-stage__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.15rem, 1.35rem + 2.75vw, 3.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  color: var(--ink-primary);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.lca-stage__angle {
+  margin-block-start: clamp(0.95rem, 1.8vw, 1.35rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  max-inline-size: 42ch;
+}
+
+.lca-stage__desc {
+  margin-block-start: 0.8rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1rem, 0.95rem + 0.16vw, 1.09375rem);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-inline-size: 48ch;
+  text-wrap: pretty;
+}
+
+.lca-stage__controls {
+  margin-block-start: clamp(1.5rem, 3vw, 2.25rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lca-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 9999px;
+  border: 1px solid rgba(14, 17, 22, 0.18);
+  background-color: rgba(255, 255, 255, 0.6);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.lca-arrow-btn:hover {
+  border-color: var(--ink-primary);
+  background-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+.lca-arrow-btn:focus-visible {
+  outline: 2.5px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.lca-controls-hint {
+  margin-inline-start: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 639px) {
+  .lca-controls-hint {
+    display: none;
+  }
+}
+
+.lca-geo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inline-size: 100%;
+  max-inline-size: 400px;
+  margin-inline: auto;
+}
+
+@media (min-width: 960px) {
+  .lca-geo {
+    max-inline-size: none;
+    justify-content: flex-end;
+  }
+}
+
+.lca-geo__svg {
+  inline-size: 100%;
+  max-inline-size: 380px;
+  block-size: auto;
+}
+
+/* 3. Compact Editorial Navigation Rail */
+.lca-nav-band {
+  background-color: rgba(255, 255, 255, 0.55);
+  border-block-end: 1px solid rgba(14, 17, 22, 0.1);
+}
+
+.lca-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lca-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .lca-tablist {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+}
+
+.lca-tab {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-block-size: 62px;
+  padding: 1rem 1.15rem 1.05rem 0;
+  margin-inline-end: 1.25rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-muted);
+  transition: color 0.24s ease;
+}
+
+@media (min-width: 1080px) {
+  .lca-tab {
+    padding: 1.15rem 0.75rem 1.15rem 0;
+    margin-inline-end: 0;
+  }
+}
+
+.lca-tab::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 2px;
+  background-color: var(--lca-accent, var(--brand-teal));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s var(--ease-out-expo), background-color 0.3s ease;
+}
+
+.lca-tab:hover {
+  color: var(--ink-primary);
+}
+
+.lca-tab.is-active {
+  color: var(--ink-primary);
+}
+
+.lca-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.lca-tab:focus-visible {
+  outline: 2.5px solid var(--brand-orange);
+  outline-offset: -3px;
+}
+
+.lca-tab__num {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color 0.24s ease;
+}
+
+.lca-tab.is-active .lca-tab__num {
+  color: var(--lca-accent-text, var(--accent-teal-text));
+}
+
+.lca-tab__label {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lca-page,
+  .lca-stage__wash,
+  .lca-tab::after,
+  .lca-arrow-btn {
+    transition: none;
+  }
+}

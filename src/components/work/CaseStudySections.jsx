@@ -882,8 +882,8 @@ export function WorkClosingCta({ content }) {
     'Tell us what you are building or trying to simplify. We will respond with practical perspective on design, architecture, and scope.';
   const primaryLabel = content?.primaryCta?.label || 'Start a Project';
   const primaryHref = content?.primaryCta?.href || '/contact';
-  const secondaryLabel = content?.secondaryCta?.label || 'Explore Services';
-  const secondaryHref = content?.secondaryCta?.href || '/services';
+  const secondaryLabel = content?.secondaryCta?.label || 'View Our Work';
+  const secondaryHref = content?.secondaryCta?.href || '/work';
   const secondaryAsLink = content?.secondaryVariant === 'link';
 
   return (

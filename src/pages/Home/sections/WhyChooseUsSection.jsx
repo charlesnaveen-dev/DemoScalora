@@ -194,8 +194,10 @@ export default function WhyChooseUsSection({
           },
         });
       }
+    }, section);
 
-      // 3. Progressive card-by-card reveal as the visitor scrolls
+    // 3. Progressive card-by-card reveal (snappier, zero artificial delay on mobile stack)
+    mm.add('(min-width: 680px)', () => {
       const cards = section.querySelectorAll('[data-wcu-card]');
       cards.forEach((card, idx) => {
         gsap.from(card, {
@@ -213,7 +215,26 @@ export default function WhyChooseUsSection({
           },
         });
       });
-    }, section);
+    });
+
+    mm.add('(max-width: 679px)', () => {
+      const cards = section.querySelectorAll('[data-wcu-card]');
+      cards.forEach((card) => {
+        gsap.from(card, {
+          y: 24,
+          scale: 0.97,
+          autoAlpha: 0,
+          duration: 0.55,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 90%',
+            once: true,
+          },
+        });
+      });
+    });
 
     scheduleScrollTriggerRefresh();
     let alive = true;

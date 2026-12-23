@@ -1,0 +1,475 @@
+/* ==========================================================================
+   SCALAROW — Editorial Process Timeline Preview (How We Deliver)
+   Uses ONLY Scalarow design tokens (--bg-dark, --bg-dark-elevated,
+   --ink-on-dark, --ink-on-dark-muted, --brand-teal, --brand-orange,
+   --font-display, --font-body). Zero glows, gradients, or glassmorphism.
+   ========================================================================== */
+
+/* Review Toolbar (preview only) */
+.hwdp-page {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+.hwdp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  background-color: #0B0D11;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hwdp-bar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+}
+
+.hwdp-bar__pill {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  color: var(--brand-orange-warm);
+  border: 1px solid rgba(255, 159, 28, 0.35);
+}
+
+.hwdp-bar__title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+}
+
+.hwdp-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hwdp-select {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-on-dark);
+  background-color: var(--bg-dark-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  padding: 0.38rem 0.65rem;
+  cursor: pointer;
+}
+
+.hwdp-tone-group {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.hwdp-tone-btn {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-on-dark-muted);
+  background: transparent;
+  border: 0;
+  padding: 0.38rem 0.62rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hwdp-tone-btn.is-active {
+  background-color: var(--bg-dark-elevated);
+  color: var(--ink-on-dark);
+}
+
+/* ==========================================================================
+   Proposed Section — Editorial Timeline (How We Deliver)
+   ========================================================================== */
+.hwd {
+  --hwd-surface: var(--bg-dark);
+  --hwd-card-active: var(--bg-dark-elevated);
+  position: relative;
+  width: 100%;
+  background-color: var(--hwd-surface);
+  color: var(--ink-on-dark);
+  padding-block: clamp(5rem, 9vw, 8.5rem) clamp(5.5rem, 10vw, 9rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.25s ease;
+}
+
+.hwd--offset {
+  --hwd-surface: #12161C;
+  --hwd-card-active: #191E26;
+}
+
+.hwd__inner {
+  max-inline-size: 1280px;
+}
+
+/* Editorial Header */
+.hwd__header {
+  max-inline-size: 46rem;
+}
+
+.hwd__heading {
+  margin-top: 0.9rem;
+  color: var(--ink-on-dark);
+}
+
+.hwd__intro {
+  margin-top: 1.1rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1.03125rem, 0.97rem + 0.24vw, 1.1875rem);
+  line-height: 1.62;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 52ch;
+  text-wrap: pretty;
+}
+
+/* Split Layout */
+.hwd__layout {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+/* Sticky Oversized Step Counter (Left Column) */
+.hwd__rail-col {
+  position: relative;
+  height: 100%;
+}
+
+.hwd__sticky {
+  position: sticky;
+  top: clamp(6.5rem, 18vh, 11rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.65rem;
+}
+
+.hwd__counter-mask {
+  overflow: hidden;
+  padding-block: 0.04em;
+}
+
+.hwd__counter {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(5.5rem, 10.5vw, 9.75rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  color: var(--ink-on-dark);
+  animation: hwd-num-in 0.38s var(--ease-out-expo) both;
+}
+
+@keyframes hwd-num-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hwd__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(100%, 13rem);
+}
+
+.hwd__progress-end {
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-on-dark);
+}
+
+.hwd__progress-end--total {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.hwd__progress-track {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.hwd__progress-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--brand-teal);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-out-expo);
+}
+
+/* Right Column: Vertical Timeline + Steps */
+.hwd__timeline {
+  position: relative;
+  padding-inline-start: clamp(2.15rem, 4vw, 3.5rem);
+}
+
+/* Precise 1px vertical rail */
+.hwd__line-track {
+  position: absolute;
+  top: 1.75rem;
+  bottom: 4.5rem;
+  left: 4px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.hwd__line-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background-color: var(--brand-teal);
+  transform-origin: top center;
+}
+
+.hwd__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.hwd__item {
+  position: relative;
+}
+
+/* Crisp circular timeline node (strictly NO glow halo) */
+.hwd__node {
+  position: absolute;
+  top: 2.05rem;
+  left: calc(-1 * clamp(2.15rem, 4vw, 3.5rem) + 0.5px);
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--hwd-surface);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  z-index: 2;
+}
+
+.hwd__item.is-past .hwd__node {
+  background-color: var(--brand-teal);
+  border-color: var(--brand-teal);
+}
+
+.hwd__item.is-active .hwd__node {
+  background-color: var(--brand-orange);
+  border-color: var(--brand-orange);
+}
+
+/* Step content surface — no layout shift between active & inactive */
+.hwd__card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: clamp(1.6rem, 2.8vw, 2.35rem) clamp(1.4rem, 2.6vw, 2.4rem);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.34s var(--ease-out-expo),
+    border-color 0.34s var(--ease-out-expo);
+}
+
+.hwd__card:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.hwd__item.is-active .hwd__card {
+  background-color: var(--hwd-card-active);
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.hwd__card:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+/* Meta row: step number (mobile visible) + timeline duration */
+.hwd__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.32s ease;
+}
+
+.hwd__meta-step,
+.hwd__meta-sep {
+  display: none;
+}
+
+.hwd__item.is-active .hwd__meta {
+  color: var(--brand-aqua);
+}
+
+.hwd__item.is-past .hwd__meta {
+  color: rgba(203, 243, 240, 0.56);
+}
+
+/* Step title */
+.hwd__title {
+  margin-top: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: var(--weight-heading);
+  font-size: clamp(1.3rem, 1.08rem + 0.7vw, 1.75rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: rgba(255, 255, 255, 0.46);
+  transition: color 0.32s ease;
+}
+
+.hwd__item.is-past .hwd__title {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hwd__item.is-active .hwd__title {
+  color: var(--ink-on-dark);
+}
+
+/* Step description */
+.hwd__desc {
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body-medium);
+  font-size: clamp(0.96875rem, 0.94rem + 0.14vw, 1.0625rem);
+  line-height: 1.65;
+  color: rgba(169, 180, 194, 0.46);
+  max-inline-size: 56ch;
+  text-wrap: pretty;
+  transition: color 0.32s ease;
+}
+
+.hwd__item.is-past .hwd__desc {
+  color: rgba(169, 180, 194, 0.64);
+}
+
+.hwd__item.is-active .hwd__desc {
+  color: #C2CBD7;
+}
+
+.hwd__note {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-inline-start: clamp(1.4rem, 2.6vw, 2.4rem);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 56ch;
+}
+
+.hwdp-footer {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  color: rgba(169, 180, 194, 0.7);
+  background-color: var(--bg-dark);
+}
+
+/* ==========================================================================
+   Responsive — Clean Vertical Timeline on Mobile & Tablet Portrait
+   ========================================================================== */
+@media (max-width: 899px) {
+  .hwd__layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .hwd__rail-col {
+    display: none;
+  }
+
+  .hwd__timeline {
+    padding-inline-start: 1.85rem;
+  }
+
+  .hwd__line-track {
+    left: 3.5px;
+    top: 1.65rem;
+    bottom: 4rem;
+  }
+
+  .hwd__node {
+    left: -1.85rem;
+    top: 1.82rem;
+  }
+
+  .hwd__card {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .hwd__meta-step,
+  .hwd__meta-sep {
+    display: inline;
+  }
+
+  .hwd__item.is-active .hwd__meta-step {
+    color: var(--brand-orange);
+  }
+
+  .hwd__note {
+    padding-inline-start: 1.25rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hwd__counter,
+  .hwd__progress-fill,
+  .hwd__node,
+  .hwd__card,
+  .hwd__meta,
+  .hwd__title,
+  .hwd__desc {
+    animation: none;
+    transition: none;
+  }
+
+  .hwd__title {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .hwd__desc {
+    color: var(--ink-on-dark-muted);
+  }
+}

@@ -1,0 +1,657 @@
+/* ==========================================================================
+   SCALAROW — Combined Dark Sections Preview
+   Shared #0E1116 canvas bridging:
+     1) What You Get — subtly translucent charcoal glass cards
+     2) How We Deliver — editorial split vertical timeline
+   Zero neon colours, glowing borders, coloured gradients, or AI clichés.
+   ========================================================================== */
+
+/* Review Toolbar (preview only) */
+.dsp-page {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+.dsp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  background-color: rgba(11, 13, 17, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dsp-bar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}
+
+.dsp-bar__pill {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  color: var(--brand-orange-warm);
+  border: 1px solid rgba(255, 159, 28, 0.3);
+}
+
+.dsp-bar__title {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+}
+
+.dsp-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dsp-select,
+.dsp-replay {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-on-dark);
+  background-color: var(--bg-dark-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 0.38rem 0.68rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.dsp-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.dsp-select:hover,
+.dsp-replay:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================================
+   Shared Continuous #0E1116 Dark Environment
+   ========================================================================== */
+.dsp-band {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Extremely understated neutral light falloff so translucent glass reads
+   against #0E1116 with real material depth (strictly monochrome, no color) */
+.dsp-ambient {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: min(1180px, 96vw);
+  height: 620px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 42%,
+    rgba(255, 255, 255, 0.048) 0%,
+    rgba(255, 255, 255, 0.015) 48%,
+    rgba(14, 17, 22, 0) 78%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dsp-container {
+  position: relative;
+  z-index: 1;
+  max-inline-size: 1280px;
+}
+
+/* Shared Editorial Section Headers */
+.dsp-section-head {
+  max-inline-size: 46rem;
+}
+
+.dsp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: lowercase;
+  color: var(--brand-aqua);
+}
+
+.dsp-heading {
+  margin-top: 0.85rem;
+  color: var(--ink-on-dark);
+}
+
+.dsp-sub {
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  line-height: 1.62;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 54ch;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   SECTION 03 — WHAT YOU GET (Restrained Dark Glass-Inspired Cards)
+   Zero neon border strips, zero glowing dots, zero bright progress lines.
+   ========================================================================== */
+.dsp-wyg {
+  padding-block: clamp(5rem, 8.5vw, 8rem) clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.dsp-wyg__grid {
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(1.1rem, 1.9vw, 1.5rem);
+}
+
+.dsp-glass-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(1.65rem, 2.5vw, 2.15rem);
+  border-radius: 14px;
+  /* Translucent layered charcoal glass with gentle top surface reflection */
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.018) 38%,
+      rgba(255, 255, 255, 0.01) 100%
+    ),
+    rgba(23, 27, 34, 0.64);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.02),
+    0 14px 32px -18px rgba(0, 0, 0, 0.62);
+  transition:
+    transform 0.36s var(--ease-out-expo),
+    background-color 0.32s ease,
+    border-color 0.3s ease,
+    box-shadow 0.36s var(--ease-out-expo);
+}
+
+.dsp-glass-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dsp-glass-card__num {
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.46);
+  transition: color 0.28s ease;
+}
+
+.dsp-glass-card__arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.54);
+  transition:
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    color 0.28s ease;
+}
+
+.dsp-glass-card__arrow-icon {
+  transition: transform 0.32s var(--ease-out-expo);
+}
+
+.dsp-glass-card__title {
+  margin-top: 2.1rem;
+  font-size: clamp(1.125rem, 1.02rem + 0.32vw, 1.26rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink-on-dark);
+  text-wrap: balance;
+}
+
+.dsp-glass-card__desc {
+  margin-top: 0.72rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body-medium);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 38ch;
+  text-wrap: pretty;
+}
+
+/* Tactile glass hover — slight brightness lift, refined border, whisper of brand teal */
+@media (hover: hover) {
+  .dsp-glass-card:hover {
+    transform: translateY(-5px);
+    background-color: rgba(31, 37, 47, 0.72);
+    border-color: rgba(255, 255, 255, 0.17);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+      0 22px 44px -18px rgba(0, 0, 0, 0.72);
+  }
+
+  .dsp-glass-card:hover .dsp-glass-card__num {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .dsp-glass-card:hover .dsp-glass-card__arrow {
+    background-color: rgba(46, 196, 182, 0.09);
+    border-color: rgba(46, 196, 182, 0.38);
+    color: var(--brand-aqua);
+  }
+
+  .dsp-glass-card:hover .dsp-glass-card__arrow-icon {
+    transform: translateX(3px);
+  }
+}
+
+/* ==========================================================================
+   SECTION 04 — HOW WE DELIVER (Editorial Split Vertical Timeline)
+   Continuous #0E1116 ground — NO visible divider line above it.
+   ========================================================================== */
+.dsp-hwd {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem) clamp(5.5rem, 9.5vw, 8.75rem);
+}
+
+.dsp-hwd__layout {
+  margin-top: clamp(3.5rem, 6.5vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+/* Sticky Oversized Numeral (Left Column) */
+.dsp-hwd__rail-col {
+  position: relative;
+  height: 100%;
+}
+
+.dsp-hwd__sticky {
+  position: sticky;
+  top: clamp(6.5rem, 18vh, 11rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.65rem;
+}
+
+.dsp-hwd__counter-mask {
+  overflow: hidden;
+  font-size: clamp(5.5rem, 10.5vw, 9.5rem);
+  height: 1em;
+  line-height: 1;
+}
+
+.dsp-hwd__reel {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.dsp-hwd__counter {
+  display: flex;
+  align-items: center;
+  flex: 0 0 1em;
+  height: 1em;
+  line-height: 1;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: inherit;
+  letter-spacing: -0.055em;
+  color: var(--ink-on-dark);
+}
+
+.dsp-hwd__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(100%, 13rem);
+}
+
+.dsp-hwd__progress-num {
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-on-dark);
+}
+
+.dsp-hwd__progress-num--muted {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.dsp-hwd__progress-track {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.dsp-hwd__progress-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--brand-teal);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-out-expo);
+}
+
+/* Right Column: Vertical Rail & Step Entries */
+.dsp-hwd__timeline {
+  position: relative;
+  padding-inline-start: clamp(2.15rem, 4vw, 3.5rem);
+}
+
+.dsp-hwd__line-track {
+  position: absolute;
+  top: 1.8rem;
+  bottom: 4.75rem;
+  left: 4px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+.dsp-hwd__line-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background-color: var(--brand-teal);
+  transform-origin: top center;
+}
+
+.dsp-hwd__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vw, 1.45rem);
+}
+
+.dsp-hwd__item {
+  position: relative;
+}
+
+/* Crisp 8px circular marker — zero glow */
+.dsp-hwd__node {
+  position: absolute;
+  top: 2.05rem;
+  left: calc(-1 * clamp(2.15rem, 4vw, 3.5rem) + 0.5px);
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-dark);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease;
+  z-index: 2;
+}
+
+.dsp-hwd__item.is-past .dsp-hwd__node {
+  background-color: var(--brand-teal);
+  border-color: var(--brand-teal);
+}
+
+.dsp-hwd__item.is-active .dsp-hwd__node {
+  background-color: var(--brand-orange);
+  border-color: var(--brand-orange);
+}
+
+/* Identical padding & border width on active/inactive = zero layout shift */
+.dsp-hwd__step {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: clamp(1.6rem, 2.6vw, 2.25rem) clamp(1.4rem, 2.5vw, 2.3rem);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.34s var(--ease-out-expo),
+    border-color 0.34s var(--ease-out-expo);
+}
+
+.dsp-hwd__step:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dsp-hwd__item.is-active .dsp-hwd__step {
+  background-color: var(--bg-dark-elevated);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.dsp-hwd__step:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.dsp-hwd__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  transition: color 0.3s ease;
+}
+
+.dsp-hwd__meta-step,
+.dsp-hwd__meta-sep {
+  display: none;
+}
+
+.dsp-hwd__item.is-past .dsp-hwd__meta {
+  color: rgba(203, 243, 240, 0.54);
+}
+
+.dsp-hwd__item.is-active .dsp-hwd__meta {
+  color: var(--brand-aqua);
+}
+
+.dsp-hwd__title {
+  margin-top: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: var(--weight-heading);
+  font-size: clamp(1.25rem, 1.05rem + 0.66vw, 1.7rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: rgba(255, 255, 255, 0.44);
+  transition: color 0.3s ease;
+}
+
+.dsp-hwd__item.is-past .dsp-hwd__title {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.dsp-hwd__item.is-active .dsp-hwd__title {
+  color: var(--ink-on-dark);
+}
+
+.dsp-hwd__desc {
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body-medium);
+  font-size: clamp(0.95rem, 0.93rem + 0.14vw, 1.05rem);
+  line-height: 1.65;
+  color: rgba(169, 180, 194, 0.44);
+  max-inline-size: 56ch;
+  text-wrap: pretty;
+  transition: color 0.3s ease;
+}
+
+.dsp-hwd__item.is-past .dsp-hwd__desc {
+  color: rgba(169, 180, 194, 0.62);
+}
+
+.dsp-hwd__item.is-active .dsp-hwd__desc {
+  color: #C2CBD7;
+}
+
+.dsp-hwd__note {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-inline-start: clamp(1.4rem, 2.5vw, 2.3rem);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 56ch;
+}
+
+.dsp-footer {
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  color: rgba(169, 180, 194, 0.65);
+  background-color: var(--bg-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 960px) {
+  .dsp-wyg__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .dsp-hwd__layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: clamp(2.5rem, 5vw, 3.25rem);
+  }
+
+  .dsp-hwd__rail-col {
+    display: none;
+  }
+
+  .dsp-hwd__timeline {
+    padding-inline-start: 1.85rem;
+  }
+
+  .dsp-hwd__line-track {
+    left: 3.5px;
+    top: 1.65rem;
+    bottom: 4rem;
+  }
+
+  .dsp-hwd__node {
+    left: -1.85rem;
+    top: 1.82rem;
+  }
+
+  .dsp-hwd__step {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .dsp-hwd__meta-step,
+  .dsp-hwd__meta-sep {
+    display: inline;
+  }
+
+  .dsp-hwd__item.is-active .dsp-hwd__meta-step {
+    color: var(--brand-orange);
+  }
+
+  .dsp-hwd__note {
+    padding-inline-start: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .dsp-wyg__grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 0.95rem;
+  }
+
+  .dsp-glass-card {
+    padding: 1.45rem 1.35rem;
+  }
+
+  .dsp-glass-card__title {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dsp-glass-card,
+  .dsp-glass-card__arrow-icon,
+  .dsp-hwd__counter,
+  .dsp-hwd__progress-fill,
+  .dsp-hwd__node,
+  .dsp-hwd__step,
+  .dsp-hwd__meta,
+  .dsp-hwd__title,
+  .dsp-hwd__desc {
+    animation: none;
+    transition: none;
+  }
+
+  .dsp-glass-card:hover,
+  .dsp-glass-card:hover .dsp-glass-card__arrow-icon {
+    transform: none;
+  }
+
+  .dsp-hwd__title {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .dsp-hwd__desc {
+    color: var(--ink-on-dark-muted);
+  }
+}

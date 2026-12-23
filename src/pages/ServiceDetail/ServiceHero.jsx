@@ -1,43 +1,17 @@
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import ServiceHeroCards from './ServiceHeroCards';
 import './ServiceHero.css';
-
-const ASTERISK_ANGLES = [0, 51.43, 102.86, 154.29, 205.71, 257.14, 308.57];
-
-function AsteriskShape({ className }) {
-  return (
-    <svg
-      viewBox="0 0 240 240"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <circle cx="120" cy="120" r="24" />
-      {ASTERISK_ANGLES.map((angle) => (
-        <rect
-          key={angle}
-          x="106"
-          y="18"
-          width="28"
-          height="108"
-          rx="10"
-          transform={`rotate(${angle} 120 120)`}
-        />
-      ))}
-    </svg>
-  );
-}
 
 /**
  * Shared Section 01 Hero for all six individual SCALAROW service pages.
- * Full-screen (100svh minus fixed header), centred, typography-led composition
- * over a static fine grid and outer-edge geometric shapes with a subtle vertical
- * entrance animation:
+ * Full-screen (100svh minus fixed header), centred typography-led composition
+ * over a fine square grid and four floating abstract interface cards:
  * 1. Breadcrumb navigation (Services / <Service>)
  * 2. Main service headline
  * 3. Supporting description
- * 4. Primary CTA
+ * 4. Primary CTA ("Start a project")
  */
 export default function ServiceHero({ service, detailContent }) {
   const { hero } = detailContent;
@@ -59,7 +33,7 @@ export default function ServiceHero({ service, detailContent }) {
                 d="M 44 0 L 0 0 0 44"
                 fill="none"
                 stroke="#15171A"
-                strokeOpacity="0.045"
+                strokeOpacity="0.072"
                 strokeWidth="1"
               />
             </pattern>
@@ -67,14 +41,8 @@ export default function ServiceHero({ service, detailContent }) {
           <rect width="100%" height="100%" fill={`url(#${gridPatternId})`} />
         </svg>
 
-        <div className="sd-hero__shape-pos sd-hero__shape-pos--orange-tr">
-          <AsteriskShape className="sd-hero__shape sd-hero__shape--orange-tr" />
-        </div>
-        <div className="sd-hero__shape-pos sd-hero__shape-pos--orange-ml">
-          <AsteriskShape className="sd-hero__shape sd-hero__shape--orange-ml" />
-        </div>
-        <div className="sd-hero__shape-pos sd-hero__shape-pos--teal-br">
-          <AsteriskShape className="sd-hero__shape sd-hero__shape--teal-br" />
+        <div className="sd-hero__shapes">
+          <ServiceHeroCards serviceSlug={service.slug} variant="desktop" />
         </div>
       </div>
 
@@ -83,9 +51,7 @@ export default function ServiceHero({ service, detailContent }) {
           <nav className="sd-hero__breadcrumb" aria-label="Breadcrumb">
             <ol className="sd-hero__crumbs">
               <li>
-                <Link to="/services" className="sd-hero__crumb-link">
-                  Services
-                </Link>
+                <span className="sd-hero__crumb-static">Services</span>
               </li>
               <li>
                 <Link
@@ -107,10 +73,12 @@ export default function ServiceHero({ service, detailContent }) {
 
           <div className="sd-hero__actions">
             <Link to="/contact" className="btn btn--primary sd-hero__cta">
-              <span>Start a Project</span>
+              <span>Start a project</span>
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
+
+          <ServiceHeroCards serviceSlug={service.slug} variant="mobile" />
         </div>
       </div>
     </section>

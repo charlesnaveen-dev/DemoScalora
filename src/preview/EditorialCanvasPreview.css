@@ -1,0 +1,419 @@
+/* ==========================================================================
+   OPTION 4 — SCROLL-DRIVEN EDITORIAL CANVAS (Isolated Preview)
+   Zero modifications to Scalarow typography, colours, spacing, or identity.
+   Pure structural continuity: continuous canvas colour, Hero-only depth
+   parallax, tight descender-safe heading masks, scrubbed timeline rails,
+   subtle media counter-shift, sticky FAQ anchor & clean dark CTA handoff.
+   ========================================================================== */
+
+.ecp-root {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  overflow-x: clip;
+}
+
+/* Mobile device frame */
+.ecp-frame-shell {
+  min-height: 100vh;
+  background: #e9ecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5.25rem 1rem 3rem;
+}
+
+.ecp-mobile-device {
+  width: 390px;
+  max-width: 100%;
+  height: min(820px, calc(100vh - 6.75rem));
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 17, 22, 0.16);
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(14, 17, 22, 0.16);
+}
+
+.ecp-mobile-device iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Minimal Preview HUD
+   -------------------------------------------------------------------------- */
+.ecp-hud {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  width: min(calc(100% - 1.5rem), 1180px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  padding: 0.5rem 0.72rem;
+  border-radius: 14px;
+  background: rgba(14, 17, 22, 0.93);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(14, 17, 22, 0.22);
+  font-family: var(--font-display);
+}
+
+.ecp-hud__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ecp-hud__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand-aqua);
+  padding-inline: 0.25rem 0.55rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ecp-hud__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+}
+
+.ecp-hud__btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.74);
+  font-family: var(--font-display);
+  font-size: 0.73rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.42rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+
+.ecp-hud__btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ecp-hud__btn.is-active {
+  background: var(--brand-aqua);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.ecp-hud__btn--mode.is-active {
+  background: var(--brand-orange);
+  color: var(--ink-primary);
+}
+
+.ecp-hud__btn--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: rgba(255, 255, 255, 0.14);
+  padding: 0.42rem 0.55rem;
+}
+
+.ecp-hud__restore {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 17, 22, 0.9);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Bottom subtle live seam telemetry pill with scrubbed scroll rail */
+.ecp-pill {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 940;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.48rem 0.92rem;
+  border-radius: 999px;
+  background: rgba(14, 17, 22, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  max-width: calc(100% - 1.5rem);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ecp-pill__tag {
+  color: var(--brand-orange);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.67rem;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.ecp-pill__detail {
+  color: rgba(255, 255, 255, 0.78);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ecp-pill__track {
+  width: 50px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ecp-pill__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brand-aqua);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (max-width: 767px) {
+  .ecp-hud {
+    top: 0.5rem;
+    width: calc(100% - 1rem);
+    padding: 0.45rem 0.55rem;
+  }
+  .ecp-hud__brand {
+    display: none;
+  }
+  .ecp-hud__btn {
+    font-size: 0.68rem;
+    padding: 0.35rem 0.48rem;
+  }
+  .ecp-pill {
+    font-size: 0.67rem;
+    padding: 0.38rem 0.7rem;
+    bottom: 0.7rem;
+  }
+  .ecp-pill__track {
+    width: 34px;
+  }
+}
+
+/* ==========================================================================
+   OPTION 4 — CONTINUOUS LIVING CANVAS
+   ========================================================================== */
+
+/* Descender-safe horizontal line mask for h2 headings only */
+.ecp-h-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.ecp-h-inner {
+  display: block;
+}
+
+/* In Option 4 mode, light sections are transparent so the single living
+   <main> canvas smoothly shifts colour across the entire page. */
+.ecp-root--editorial .ecp-canvas {
+  background-color: #FAFAF8;
+  position: relative;
+}
+
+.ecp-root--editorial .sd-hero {
+  background-color: transparent;
+  border-block-end: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ecp-root--editorial .sd-hero__content {
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.ecp-root--editorial .sd-offer,
+.ecp-root--editorial .sd-get,
+.ecp-root--editorial .sd-process,
+.ecp-root--editorial .sd-projects,
+.ecp-root--editorial .sd-faq {
+  background-color: transparent;
+  border-bottom: 0;
+  border-block-end: 0;
+  position: relative;
+}
+
+/* Crisp scrubbed architectural hairline rules replacing hard box borders */
+.ecp-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(14, 17, 22, 0.11);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Deliverable top hairlines scrubbed in reading order */
+.ecp-root--editorial .sd-get__item {
+  border-top: 0;
+  position: relative;
+}
+
+.ecp-get-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background-color: var(--rule-strong);
+  transform-origin: left center;
+}
+
+/* Process step teal timeline rails scrubbed sequentially 01 → 05 */
+.ecp-root--editorial .sd-process__meta {
+  border-bottom: 0;
+  position: relative;
+}
+
+.ecp-step-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--brand-teal);
+  transform-origin: left center;
+}
+
+/* Work media frame subtle counter-shift */
+.ecp-root--editorial .sd-project-card__media {
+  overflow: hidden;
+}
+
+.ecp-root--editorial .sd-project-card__img {
+  will-change: transform;
+}
+
+/* FAQ sticky left intro — calm, zero competing animations while reading */
+@media (min-width: 961px) {
+  .ecp-root--editorial .sd-faq__intro {
+    position: sticky;
+    top: calc(var(--header-height) + 2.25rem);
+  }
+}
+
+/* Clean architectural handoff into the dark #0E1116 CTA + Footer */
+.ecp-root--editorial .sd-cta {
+  position: relative;
+  background-color: var(--bg-dark);
+}
+
+.ecp-cta-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--brand-teal);
+  transform-origin: left center;
+  opacity: 0.72;
+}
+
+.ecp-root--editorial .site-footer {
+  position: relative;
+  border-block-start: 0;
+}
+
+.ecp-footer-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  transform-origin: left center;
+}
+
+.ecp-root--editorial .site-footer__oversized-wordmark {
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Current Production Baseline Mode (honest contrast)
+   -------------------------------------------------------------------------- */
+.ecp-root--current .ecp-rule,
+.ecp-root--current .ecp-get-rail,
+.ecp-root--current .ecp-step-rail,
+.ecp-root--current .ecp-cta-rule,
+.ecp-root--current .ecp-footer-rule {
+  display: none;
+}
+
+.ecp-root--current .sd-get__item {
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.ecp-root--current .sd-process__meta {
+  border-bottom: 2px solid var(--brand-teal);
+}
+
+/* Framed mobile mode */
+.ecp-root--framed .sd-hero {
+  min-height: 100svh;
+}
+
+/* Strict reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .ecp-root--editorial .ecp-h-inner,
+  .ecp-root--editorial .sd-hero__content,
+  .ecp-root--editorial .sd-project-card__img,
+  .ecp-root--editorial .site-footer__oversized-wordmark {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .ecp-rule,
+  .ecp-get-rail,
+  .ecp-step-rail,
+  .ecp-cta-rule,
+  .ecp-footer-rule {
+    transform: scaleX(1) !important;
+  }
+}

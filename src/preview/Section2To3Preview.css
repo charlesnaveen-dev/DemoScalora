@@ -1,0 +1,248 @@
+/* ==========================================================================
+   SCALAROW — Section 2 -> Section 3 Transition Concepts Preview
+   Standalone review sandbox (not loaded in production routes).
+   ========================================================================== */
+.s23-preview {
+  min-height: 100vh;
+  background-color: #FAFAF8;
+  color: var(--ink-primary);
+}
+
+.s23-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14, 17, 22, 0.96);
+  color: var(--ink-on-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  backdrop-filter: blur(8px);
+}
+
+.s23-bar__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.s23-bar__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+}
+
+.s23-bar__tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 159, 28, 0.16);
+  color: var(--brand-orange-warm);
+  border: 1px solid rgba(255, 159, 28, 0.35);
+}
+
+.s23-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.s23-select,
+.s23-replay {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+  background: var(--bg-dark-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.72rem;
+  cursor: pointer;
+}
+
+.s23-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.s23-replay:hover,
+.s23-select:hover {
+  border-color: var(--brand-teal);
+}
+
+.s23-tabs {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.s23-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: var(--ink-on-dark-muted);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.s23-tab.is-active {
+  background: var(--bg-dark-elevated);
+  border-color: var(--brand-teal);
+  color: var(--ink-on-dark);
+}
+
+.s23-tab__badge {
+  font-size: 0.68rem;
+  padding: 0.12rem 0.42rem;
+  border-radius: var(--radius-pill);
+  background: rgba(46, 196, 182, 0.15);
+  color: var(--brand-aqua);
+}
+
+.s23-summary {
+  margin-top: 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-on-dark-muted);
+  max-width: 78ch;
+}
+
+.s23-lead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.4rem 1rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  background: #FAFAF8;
+  border-bottom: 1px solid rgba(14, 17, 22, 0.06);
+}
+
+.s23-stage {
+  position: relative;
+  overflow-x: clip;
+  background-color: #FAFAF8;
+}
+
+.s23-stage--recede {
+  background-color: var(--bg-dark);
+}
+
+.s23-offer {
+  border-block-end: 0;
+}
+
+.s23-stage--recede .s23-offer {
+  background-color: #FAFAF8;
+  box-shadow: 0 18px 40px -24px rgba(14, 17, 22, 0.22);
+  will-change: transform, opacity;
+}
+
+/* Concept A — Aperture Threshold Horizon Rule */
+.s23-seam {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.s23-seam__rule-wrap {
+  position: relative;
+  height: 0;
+}
+
+.s23-seam__rule {
+  position: relative;
+  top: 0;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.22);
+  transform-origin: center center;
+}
+
+.s23-seam__tip {
+  position: absolute;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+}
+
+.s23-seam__tip--teal {
+  left: 0;
+  background-color: var(--brand-teal);
+}
+
+.s23-seam__tip--orange {
+  right: 0;
+  background-color: var(--brand-orange);
+}
+
+/* Concept B — Drafting Rail (smooth light #FAFAF8 -> dark #0E1116 transition) */
+.s23-seam__rail-wrap {
+  position: relative;
+  height: 112px;
+  background: linear-gradient(to bottom, #FAFAF8 0%, #1C212A 58%, var(--bg-dark) 100%);
+  display: flex;
+  align-items: stretch;
+}
+
+.s23-seam__rail-track {
+  width: 2px;
+  margin-left: 4px;
+  background-color: rgba(255, 255, 255, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+
+.s23-seam__rail-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  background: linear-gradient(to bottom, var(--brand-teal) 0%, var(--brand-orange) 100%);
+}
+
+.s23-stage--aperture .s23-wyg {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-dark);
+  will-change: clip-path;
+}
+
+.s23-stage--recede .s23-wyg {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  will-change: transform;
+}
+
+.s23-stage--rail .s23-wyg {
+  padding-top: 2.25rem;
+}
+
+.s23-foot {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  color: var(--ink-on-dark-muted);
+  background: var(--bg-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}

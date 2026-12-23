@@ -8,10 +8,10 @@ import HomeReveal, {
   clearHomeRevealTargets,
   shouldRunHomeReveal,
 } from './components/HomeReveal/HomeReveal';
+import CustomCursor from './components/CustomCursor/CustomCursor';
 import HomePage from './pages/Home/HomePage';
 import { initLenis, scrollToTop } from './utils/motion';
 
-const ServicesPage = lazy(() => import('./pages/Services/ServicesPage'));
 const ServiceDetailPage = lazy(() =>
   import('./pages/ServiceDetail/ServiceDetailPage')
 );
@@ -164,6 +164,7 @@ function AppShell() {
 
   return (
     <>
+      <CustomCursor />
       <ScrollToTop />
       {homeRevealActive && pathname === '/' && (
         <HomeReveal onComplete={() => setHomeRevealActive(false)} />
@@ -176,11 +177,7 @@ function AppShell() {
         <RouteErrorBoundary>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
-              <Route
-                path="/"
-                element={<HomePage deferHeroEntrance={homeRevealActive} />}
-              />
-              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/" element={<HomePage deferHeroEntrance={homeRevealActive} />} />
               <Route path="/services/:slug" element={<ServiceDetailPage />} />
               <Route path="/work" element={<WorkPage />} />
               <Route path="/projects" element={<WorkPage />} />

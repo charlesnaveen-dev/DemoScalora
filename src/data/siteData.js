@@ -19,11 +19,6 @@ export const seoRoutes = {
     description:
       'SCALAROW designs and engineers high-performing websites, custom applications, business automation, AI workflows, and digital growth systems.',
   },
-  '/services': {
-    title: 'Services — BUILD, AUTOMATE, GROW | SCALAROW',
-    description:
-      "Explore SCALAROW's six core capabilities across BUILD (Web, App, Software), AUTOMATE (Business Automation, AI), and GROW (Digital Growth & Optimization).",
-  },
   '/services/web-development': {
     title: 'Web Development Services — Fast, Accessible Websites | SCALAROW',
     description:

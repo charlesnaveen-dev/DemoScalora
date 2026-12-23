@@ -226,6 +226,11 @@
   border-radius: var(--radius-sm);
 }
 
+/* Mobile-only progress indicator (hidden on desktop where pin scroll drives cards) */
+.wwd-mobile-bar {
+  display: none;
+}
+
 /* ==========================================================================
    MOBILE (< 768px) & COMPACT VIEWPORT HEIGHT (< 520px)
    Natural horizontal swipe navigation without forced pinning.
@@ -237,8 +242,8 @@
 
   .wwd-pin {
     min-block-size: auto;
-    gap: 1.75rem;
-    padding-block: clamp(3.5rem, 8vw, 4.5rem) clamp(4rem, 10vw, 5rem);
+    gap: 1.5rem;
+    padding-block: clamp(3.5rem, 8vw, 4.5rem) clamp(3.75rem, 9vw, 4.75rem);
     overflow: visible;
   }
 
@@ -247,6 +252,7 @@
     overflow-y: visible;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     padding-inline: var(--gutter);
     scroll-padding-inline: var(--gutter);
@@ -257,19 +263,98 @@
   }
 
   .wwd-track {
-    gap: 1rem;
+    gap: 0.9rem;
+    align-items: stretch;
   }
 
   .wwd-card {
-    inline-size: calc(100vw - (2 * var(--gutter)));
+    inline-size: min(340px, calc(100vw - (2 * var(--gutter))));
     max-inline-size: 340px;
-    block-size: 310px;
+    block-size: auto;
+    min-block-size: 295px;
     scroll-snap-align: center;
+    scroll-snap-stop: normal;
   }
 
   .wwd-card__inner {
-    padding: 1.65rem;
+    padding: 1.5rem;
     gap: 1rem;
+    transform: scale(0.965);
+    transition:
+      transform 0.34s var(--ease-out-expo),
+      background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.34s ease;
+  }
+
+  .wwd-card.is-active .wwd-card__inner {
+    transform: scale(1);
+  }
+
+  .wwd-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .wwd-mobile-bar__dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .wwd-mobile-bar__dot {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 28px;
+    min-block-size: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .wwd-mobile-bar__dot::after {
+    content: '';
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 9999px;
+    background-color: rgba(14, 17, 22, 0.22);
+    transition:
+      inline-size 0.26s var(--ease-out-expo),
+      background-color 0.2s ease;
+  }
+
+  .wwd-mobile-bar__dot.is-active::after {
+    inline-size: 22px;
+    background-color: var(--brand-orange);
+  }
+
+  .wwd-mobile-bar__dot:focus-visible {
+    outline: 2px solid var(--brand-orange);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  .wwd-mobile-bar__counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .wwd-mobile-bar__current {
+    color: var(--accent-amber-text);
+  }
+
+  .wwd-mobile-bar__sep {
+    opacity: 0.45;
   }
 }
 
@@ -298,7 +383,12 @@
   .wwd-card__title,
   .wwd-card__description,
   .wwd-card__footer,
-  .wwd-card__link {
+  .wwd-card__link,
+  .wwd-mobile-bar__dot::after {
     transition: none;
+  }
+
+  .wwd-card__inner {
+    transform: none !important;
   }
 }

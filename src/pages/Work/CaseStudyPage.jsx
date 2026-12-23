@@ -96,8 +96,8 @@ function CaseStudyNotFound() {
               <ArrowLeft size={16} aria-hidden="true" />
               <span>Back to Work</span>
             </Link>
-            <Link to="/services" className="btn btn--outline">
-              <span>Explore Services</span>
+            <Link to="/contact" className="btn btn--outline">
+              <span>Start a Project</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>

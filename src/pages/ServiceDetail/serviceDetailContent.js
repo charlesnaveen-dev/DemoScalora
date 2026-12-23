@@ -2,9 +2,9 @@
  * Standardized content for all six individual SCALAROW service pages.
  *
  * Follows the finalized section sequence on every service page:
- *   Hero -> 01 What We Offer -> 02 Problem Storytelling (storytellingData.js)
- *   -> 03 What You Get -> 04 How We Deliver -> 05 Our Work
- *   -> 06 Frequently Asked Questions (6 items) -> Final Call to Action
+ *   Hero -> 01 What We Offer -> 02 What You Get -> 03 How We Deliver
+ *   -> 04 Our Work -> 05 Frequently Asked Questions (6 items)
+ *   -> Final Call to Action
  *
  * Written for business owners and decision-makers: plain language, realistic
  * timelines, honest project labels, zero technical jargon, and no unsupported

@@ -207,10 +207,24 @@ export function initLenis(options = {}) {
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
+  let orientationTimer = null;
+  const onOrientationChange = () => {
+    window.clearTimeout(orientationTimer);
+    orientationTimer = window.setTimeout(() => {
+      scheduleScrollTriggerRefresh();
+    }, 220);
+  };
+
+  window.addEventListener('orientationchange', onOrientationChange, {
+    passive: true,
+  });
+
   return () => {
     if (activeLenis === lenis) {
       activeLenis = null;
     }
+    window.clearTimeout(orientationTimer);
+    window.removeEventListener('orientationchange', onOrientationChange);
     gsap.ticker.remove(tick);
     lenis.off('scroll', onLenisScroll);
     lenis.destroy();

@@ -12,7 +12,6 @@ import './Footer.css';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
   { label: 'Contact', to: '/contact' },
 ];

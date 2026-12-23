@@ -29,6 +29,7 @@ export default function WhyToBuildTransition() {
   const whyWordRef = useRef(null);
   const portalRef = useRef(null);
   const bridgeInRef = useRef(null);
+  const bridgeInHeadlineRef = useRef(null);
   const buildLine1Ref = useRef(null);
   const buildLine2Ref = useRef(null);
 
@@ -41,6 +42,7 @@ export default function WhyToBuildTransition() {
     const bridgeOut = bridgeOutRef.current;
     const whyWord = whyWordRef.current;
     const bridgeIn = bridgeInRef.current;
+    const bridgeInHeadline = bridgeInHeadlineRef.current;
     const buildLine1 = buildLine1Ref.current;
     const buildLine2 = buildLine2Ref.current;
 
@@ -53,6 +55,7 @@ export default function WhyToBuildTransition() {
       !bridgeOut ||
       !whyWord ||
       !bridgeIn ||
+      !bridgeInHeadline ||
       !buildLine1 ||
       !buildLine2 ||
       prefersReducedMotion()
@@ -89,7 +92,8 @@ export default function WhyToBuildTransition() {
         portalState.radius
       );
 
-      gsap.set(bridgeIn, { scale: 1.07, y: 42, opacity: 1 });
+      gsap.set(bridgeIn, { y: 42, opacity: 1 });
+      gsap.set(bridgeInHeadline, { scale: 1.07 });
       gsap.set(buildLine1, { yPercent: 112 });
       gsap.set(buildLine2, { yPercent: 112 });
 
@@ -207,7 +211,12 @@ export default function WhyToBuildTransition() {
       // Reveal WHAT WE BUILD once portal has widened cleanly
       pinTl.to(
         bridgeIn,
-        { scale: 1, y: 0, duration: 0.32, ease: 'power2.out' },
+        { y: 0, duration: 0.32, ease: 'power2.out' },
+        0.46
+      );
+      pinTl.to(
+        bridgeInHeadline,
+        { scale: 1, duration: 0.32, ease: 'power2.out' },
         0.46
       );
 
@@ -250,7 +259,8 @@ export default function WhyToBuildTransition() {
         portalState.radius
       );
 
-      gsap.set(bridgeIn, { scale: 1.04, y: 36, opacity: 1 });
+      gsap.set(bridgeIn, { y: 36, opacity: 1 });
+      gsap.set(bridgeInHeadline, { scale: 1.04 });
       gsap.set(buildLine1, { yPercent: 108 });
       gsap.set(buildLine2, { yPercent: 108 });
 
@@ -326,7 +336,12 @@ export default function WhyToBuildTransition() {
 
       pinTl.to(
         bridgeIn,
-        { scale: 1, y: 0, duration: 0.46, ease: 'power2.out' },
+        { y: 0, duration: 0.46, ease: 'power2.out' },
+        0.24
+      );
+      pinTl.to(
+        bridgeInHeadline,
+        { scale: 1, duration: 0.46, ease: 'power2.out' },
         0.24
       );
 
@@ -386,7 +401,11 @@ export default function WhyToBuildTransition() {
         {/* Layer 2: Expanding Off-White Architectural Portal (#F7FAFA) */}
         <div ref={portalRef} className="wtb-portal">
           <div ref={bridgeInRef} className="container wtb-bridge-in">
-            <div className="wtb-bridge-in__headline" aria-hidden="true">
+            <div
+              ref={bridgeInHeadlineRef}
+              className="wtb-bridge-in__headline"
+              aria-hidden="true"
+            >
               <div className="wtb-line-mask">
                 <span ref={buildLine1Ref} className="wtb-line">
                   what we

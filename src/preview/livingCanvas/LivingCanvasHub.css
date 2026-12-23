@@ -1,0 +1,116 @@
+.lch-page {
+  min-block-size: 100svh;
+  background-color: #FAFAF8;
+  color: var(--ink-primary);
+}
+
+.lch-inner {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(3rem, 6vw, 5.25rem);
+}
+
+.lch-header {
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 48rem;
+}
+
+.lch-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.3rem + 3vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.lch-lead {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1.03125rem, 0.96rem + 0.2vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-inline-size: 54ch;
+  margin: 0;
+}
+
+.lch-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .lch-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding: clamp(1.65rem, 2.8vw, 2.25rem);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(14, 17, 22, 0.12);
+  color: inherit;
+  transition: border-color 0.25s ease, transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+}
+
+.lch-card:hover {
+  border-color: var(--ink-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 40px -24px rgba(14, 17, 22, 0.2);
+}
+
+.lch-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent-teal-text);
+}
+
+.lch-card__id {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lch-card__arrow {
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.lch-card:hover .lch-card__arrow {
+  transform: translate(2px, -2px);
+}
+
+.lch-card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 1.1rem + 0.5vw, 1.55rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.lch-card__summary {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 0.96875rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.lch-card__mood {
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid rgba(14, 17, 22, 0.09);
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}

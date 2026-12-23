@@ -2,17 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import SeoHead from '../../components/SeoHead/SeoHead';
 import MagneticButton from '../../components/MagneticButton/MagneticButton';
 import MediaPicture from '../../components/work/MediaPicture';
 import ServiceHero from './ServiceHero';
 import ServiceOfferings from './ServiceOfferings';
-import ServiceProblemStory from './ServiceProblemStory';
+import ServiceWhatYouGet from './ServiceWhatYouGet';
+import ServiceHowWeDeliver from './ServiceHowWeDeliver';
 import { SERVICE_DETAIL_CONTENT } from './serviceDetailContent';
 import { conceptProjects, servicesData } from '../../data/siteData';
 import { projects } from '../../data/projects';
-import { scrollToTarget, useGsapReveal } from '../../utils/motion';
+import {
+  prefersReducedMotion,
+  scheduleScrollTriggerRefresh,
+  scrollToTarget,
+  useGsapReveal,
+} from '../../utils/motion';
 import './ServiceDetailPage.css';
 
 if (typeof window !== 'undefined') {
@@ -62,6 +68,10 @@ function resolveWorkShowcase(workConfig = []) {
 export default function ServiceDetailPage() {
   const { slug } = useParams();
   const pageRef = useRef(null);
+  const heroTransitionRef = useRef(null);
+  const apertureSeamRef = useRef(null);
+  const apertureRuleRef = useRef(null);
+  const apertureShellRef = useRef(null);
   const faqTriggerRefs = useRef([]);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
@@ -90,10 +100,221 @@ export default function ServiceDetailPage() {
 
   useGsapReveal(pageRef);
 
+  // Reuses the exact Homepage Hero -> Section 2 scroll transition across all six service pages
+  useEffect(() => {
+    const transitionEl = heroTransitionRef.current;
+    if (!transitionEl || prefersReducedMotion()) return undefined;
+
+    const mm = gsap.matchMedia(transitionEl);
+
+    const registerTransition = (isDesktop) => {
+      const offerEl = transitionEl.querySelector('#what-we-offer');
+      const heroStack = transitionEl.querySelector('.sd-hero__content');
+      const heroShapes = transitionEl.querySelector('.sd-hero__shapes');
+      const heroGrid = transitionEl.querySelector('.sd-hero__grid-svg');
+
+      if (!offerEl) return;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: offerEl,
+          start: 'top bottom',
+          end: 'top top',
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      if (heroGrid) {
+        tl.to(
+          heroGrid,
+          { y: isDesktop ? -28 : -12, duration: 0.85, ease: 'none' },
+          0
+        );
+      }
+
+      if (heroShapes) {
+        tl.to(
+          heroShapes,
+          {
+            y: isDesktop ? -78 : -32,
+            scale: isDesktop ? 0.955 : 0.975,
+            opacity: isDesktop ? 0.2 : 0.42,
+            duration: 0.82,
+            ease: 'none',
+          },
+          0
+        );
+      }
+
+      if (heroStack) {
+        tl.to(
+          heroStack,
+          {
+            y: isDesktop ? -134 : -48,
+            opacity: isDesktop ? 0.14 : 0.32,
+            duration: 0.78,
+            ease: 'none',
+          },
+          0
+        );
+      }
+    };
+
+    mm.add('(min-width: 960px) and (min-height: 740px)', () => {
+      registerTransition(true);
+    });
+
+    mm.add('(max-width: 959px), (max-height: 739px)', () => {
+      registerTransition(false);
+    });
+
+    scheduleScrollTriggerRefresh();
+
+    return () => {
+      mm.revert();
+    };
+  }, [slug]);
+
+  // Approved Section 2 -> Section 3 transition: Option 1 — Dark Aperture Horizon
+  useEffect(() => {
+    const seamEl = apertureSeamRef.current;
+    const ruleEl = apertureRuleRef.current;
+    const shellEl = apertureShellRef.current;
+    const heroTransitionEl = heroTransitionRef.current;
+    if (!shellEl || prefersReducedMotion()) return undefined;
+
+    const wygEl = shellEl.querySelector('#service-deliverables');
+    const offerInnerEl = heroTransitionEl?.querySelector('#what-we-offer .container');
+    if (!wygEl) return undefined;
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 768px)', () => {
+        if (ruleEl) {
+          gsap.fromTo(
+            ruleEl,
+            { scaleX: 0.08, opacity: 0.35 },
+            {
+              scaleX: 1,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: seamEl || wygEl,
+                start: 'top 92%',
+                end: 'top 42%',
+                scrub: 0.4,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }
+
+        if (offerInnerEl) {
+          gsap.fromTo(
+            offerInnerEl,
+            { y: 0, opacity: 1 },
+            {
+              y: -22,
+              opacity: 0.58,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: wygEl,
+                start: 'top 94%',
+                end: 'top 28%',
+                scrub: 0.4,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }
+
+        gsap.fromTo(
+          wygEl,
+          { clipPath: 'inset(0px 28px 0px 28px round 22px 22px 0px 0px)' },
+          {
+            clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: wygEl,
+              start: 'top 94%',
+              end: 'top 42%',
+              scrub: 0.4,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      });
+
+      mm.add('(max-width: 767px)', () => {
+        if (ruleEl) {
+          gsap.fromTo(
+            ruleEl,
+            { scaleX: 0.16, opacity: 0.4 },
+            {
+              scaleX: 1,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: wygEl,
+                start: 'top 94%',
+                end: 'top 56%',
+                scrub: 0.35,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }
+
+        if (offerInnerEl) {
+          gsap.fromTo(
+            offerInnerEl,
+            { y: 0, opacity: 1 },
+            {
+              y: -12,
+              opacity: 0.72,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: wygEl,
+                start: 'top 94%',
+                end: 'top 40%',
+                scrub: 0.35,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }
+
+        gsap.fromTo(
+          wygEl,
+          { clipPath: 'inset(0px 14px 0px 14px round 16px 16px 0px 0px)' },
+          {
+            clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: wygEl,
+              start: 'top 94%',
+              end: 'top 54%',
+              scrub: 0.35,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      });
+    });
+
+    scheduleScrollTriggerRefresh();
+
+    return () => {
+      ctx.revert();
+    };
+  }, [slug]);
+
   if (!service || !detailContent) {
     return (
       <div className="service-not-found">
-        <SeoHead route="/services" title="Service Not Found | SCALAROW" />
+        <SeoHead route="/404" title="Service Not Found | SCALAROW" />
         <div className="container service-not-found__inner">
           <span className="eyebrow eyebrow--amber">404 / SERVICE NOT FOUND</span>
           <h1 className="display-h1 service-not-found__title">
@@ -103,9 +324,9 @@ export default function ServiceDetailPage() {
             Explore all six SCALAROW capabilities across Build, Automate, and Grow.
           </p>
           <div className="service-not-found__actions">
-            <MagneticButton as={Link} to="/services" className="btn btn--primary">
+            <MagneticButton as={Link} to="/" className="btn btn--primary">
               <ArrowLeft size={16} aria-hidden="true" />
-              Back to All Services
+              Back to Home
             </MagneticButton>
           </div>
         </div>
@@ -115,7 +336,6 @@ export default function ServiceDetailPage() {
 
   const {
     whatWeOffer,
-    problemStory,
     whatYouGet,
     deliveryProcess,
     ourWork,
@@ -125,8 +345,6 @@ export default function ServiceDetailPage() {
 
   const workItems = resolveWorkShowcase(ourWork?.items);
   const faqItems = faqs || [];
-  const processSteps = deliveryProcess?.steps || [];
-  const benefitItems = whatYouGet?.items || [];
 
   const toggleFaq = (idx) => {
     setOpenFaqIndex((prev) => (prev === idx ? -1 : idx));
@@ -161,99 +379,36 @@ export default function ServiceDetailPage() {
         description={detailContent.seo?.description}
       />
 
-      {/* Hero — Service Introduction */}
-      <ServiceHero service={service} detailContent={detailContent} />
+      {/* Hero -> 01 What We Offer (exact Homepage sticky parallax transition) */}
+      <div ref={heroTransitionRef} className="sd-hero-transition">
+        <ServiceHero service={service} detailContent={detailContent} />
 
-      {/* 01 — What We Offer */}
-      <ServiceOfferings serviceSlug={service.slug} offerings={whatWeOffer} />
+        {/* 01 — What We Offer */}
+        <ServiceOfferings serviceSlug={service.slug} offerings={whatWeOffer} />
+      </div>
 
-      {/* 02 — Service-Specific Problem Storytelling */}
-      <ServiceProblemStory serviceSlug={service.slug} problemStory={problemStory} />
-
-      {/* 03 — What You Get (Consolidated Deliverables & Benefits) */}
-      <section
-        id="service-deliverables"
-        className="sd-get"
-        aria-labelledby={`sd-get-heading-${service.slug}`}
-      >
-        <div className="container">
-          <div className="sd-section-head" data-reveal>
-            <span className="eyebrow">03 / what you get</span>
-            <h2
-              id={`sd-get-heading-${service.slug}`}
-              className="display-h2 sd-section-head__title"
-            >
-              {whatYouGet?.heading || 'What you get'}
-            </h2>
-            {whatYouGet?.intro && (
-              <p className="sd-section-head__sub">{whatYouGet.intro}</p>
-            )}
+      {/* Approved Section 2 -> Section 3 transition: Dark Aperture Horizon */}
+      <div ref={apertureSeamRef} className="sd-aperture-seam" aria-hidden="true">
+        <div className="container sd-aperture-seam__wrap">
+          <div ref={apertureRuleRef} className="sd-aperture-seam__rule">
+            <span className="sd-aperture-seam__tip sd-aperture-seam__tip--teal" />
+            <span className="sd-aperture-seam__tip sd-aperture-seam__tip--orange" />
           </div>
-
-          <ul className="sd-get__grid" data-reveal-group>
-            {benefitItems.map((item) => (
-              <li key={item.title} className="sd-get__item" data-reveal-item>
-                <div className="sd-get__head">
-                  <Check
-                    size={17}
-                    className="sd-get__icon"
-                    aria-hidden="true"
-                  />
-                  <h3 className="display-h3 sd-get__title">{item.title}</h3>
-                </div>
-                <p className="sd-get__desc">{item.description}</p>
-              </li>
-            ))}
-          </ul>
         </div>
-      </section>
+      </div>
 
-      {/* 04 — How We Deliver */}
-      <section
-        id="how-we-deliver"
-        className="sd-process"
-        aria-labelledby={`sd-process-heading-${service.slug}`}
-      >
-        <div className="container">
-          <div className="sd-section-head" data-reveal>
-            <span className="eyebrow">04 / how we deliver</span>
-            <h2
-              id={`sd-process-heading-${service.slug}`}
-              className="display-h2 sd-section-head__title"
-            >
-              {deliveryProcess?.heading || 'How we deliver'}
-            </h2>
-            {deliveryProcess?.intro && (
-              <p className="sd-section-head__sub">{deliveryProcess.intro}</p>
-            )}
-          </div>
+      {/* 02 — What You Get (aperture target — clip-path stays scoped above sticky timeline) */}
+      <div ref={apertureShellRef} className="sd-aperture-shell">
+        <ServiceWhatYouGet serviceSlug={service.slug} whatYouGet={whatYouGet} />
+      </div>
 
-          <ol className="sd-process__grid" data-reveal-group>
-            {processSteps.map((item) => (
-              <li
-                key={item.step}
-                className="sd-process__step"
-                data-reveal-item
-              >
-                <div className="sd-process__meta">
-                  <span className="tabular-num sd-process__num">{item.step}</span>
-                  <span className="sd-process__timeline">{item.timeline}</span>
-                </div>
-                <h3 className="display-h3 sd-process__title">{item.title}</h3>
-                <p className="sd-process__desc">{item.description}</p>
-              </li>
-            ))}
-          </ol>
+      {/* 03 — How We Deliver (continuous #0E1116 dark ground, native sticky numeral reel) */}
+      <ServiceHowWeDeliver
+        serviceSlug={service.slug}
+        deliveryProcess={deliveryProcess}
+      />
 
-          {deliveryProcess?.note && (
-            <p className="sd-process__note" data-reveal>
-              {deliveryProcess.note}
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* 05 — Our Work */}
+      {/* 04 — Our Work */}
       {workItems.length > 0 && (
         <section
           id="service-work"
@@ -262,7 +417,7 @@ export default function ServiceDetailPage() {
         >
           <div className="container">
             <div className="sd-section-head" data-reveal>
-              <span className="eyebrow eyebrow--amber">05 / our work</span>
+              <span className="eyebrow eyebrow--amber">04 / our work</span>
               <h2
                 id={`sd-work-heading-${service.slug}`}
                 className="display-h2 sd-section-head__title"
@@ -343,7 +498,7 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
-      {/* 06 — Frequently Asked Questions (Exactly 6) */}
+      {/* 05 — Frequently Asked Questions (Exactly 6) */}
       <section
         id="service-faq"
         className="sd-faq"
@@ -351,7 +506,7 @@ export default function ServiceDetailPage() {
       >
         <div className="container sd-faq__grid">
           <div className="sd-faq__intro" data-reveal>
-            <span className="eyebrow">06 / frequently asked questions</span>
+            <span className="eyebrow">05 / frequently asked questions</span>
             <h2
               id={`sd-faq-heading-${service.slug}`}
               className="display-h2 sd-section-head__title"
@@ -430,8 +585,8 @@ export default function ServiceDetailPage() {
               <span>{cta?.primaryLabel || 'Start a Conversation'}</span>
               <ArrowRight size={17} aria-hidden="true" />
             </MagneticButton>
-            <MagneticButton as={Link} to="/services" className="btn btn--outline-dark">
-              Explore Other Services
+            <MagneticButton as={Link} to="/work" className="btn btn--outline-dark">
+              View Our Work
             </MagneticButton>
           </div>
         </div>

@@ -100,6 +100,17 @@
   text-align: end;
 }
 
+@media (max-width: 480px) {
+  .cs-meta-dl__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cs-meta-dl__val {
+    text-align: start;
+  }
+}
+
 /* ==========================================================================
    Section 3: The Challenge (#0E1116 Obsidian Contrast)
    ========================================================================== */
@@ -875,7 +886,7 @@
 
 .cs-ds-swatches {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
   gap: 1rem;
 }
 
@@ -1047,7 +1058,7 @@
 
 .cs-tech__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
   gap: 1rem;
   max-inline-size: 56rem;
   margin-inline: auto;
@@ -1123,7 +1134,7 @@
 .cs-outcome__metrics {
   margin: 0.75rem 0 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
   gap: 1.25rem;
   padding-block-start: 1.5rem;
   border-block-start: 1px solid var(--rule-dark);

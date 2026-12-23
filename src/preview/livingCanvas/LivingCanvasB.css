@@ -1,0 +1,645 @@
+/* ==========================================================================
+   LIVING CANVAS — VARIATION B: Architectural Visual Environment
+   Soft stone pavilion, directional daylight lighting, bespoke sculptural
+   spatial models, and crisp vertical/horizontal service rail.
+   ========================================================================== */
+
+.lcb-page {
+  min-block-size: 100svh;
+  background-color: #F3F1EC;
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+.lcb-section {
+  padding-block: clamp(3rem, 5.5vw, 5rem) clamp(3.5rem, 6vw, 5.5rem);
+}
+
+/* 1. Opening Header */
+.lcb-header {
+  margin-block-end: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.lcb-header__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-block-end: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.lcb-variation-tag {
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.lcb-header__main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: end;
+}
+
+@media (min-width: 960px) {
+  .lcb-header__main {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.72fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+.lcb-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.25rem + 3.4vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.lcb-headline__second {
+  display: block;
+  color: rgba(14, 17, 22, 0.48);
+}
+
+.lcb-intro-block {
+  display: grid;
+  gap: 0.9rem;
+  padding-block-end: 0.25rem;
+}
+
+.lcb-intro-rule {
+  inline-size: 44px;
+  block-size: 1.5px;
+  background-color: var(--lcb-accent, var(--brand-teal));
+  transition: background-color 0.35s ease;
+}
+
+.lcb-intro-copy {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(0.98rem, 0.94rem + 0.16vw, 1.0625rem);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-inline-size: 38ch;
+  margin: 0;
+}
+
+/* 2. Architectural Split Showcase */
+.lcb-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2rem);
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .lcb-showcase {
+    grid-template-columns: minmax(250px, 0.31fr) minmax(0, 0.69fr);
+    gap: clamp(1.75rem, 3vw, 2.75rem);
+  }
+}
+
+/* Service Rail */
+.lcb-rail {
+  display: flex;
+  flex-direction: row;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-block-end: 1px solid rgba(14, 17, 22, 0.12);
+  padding-block-end: 0.35rem;
+}
+
+.lcb-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .lcb-rail {
+    flex-direction: column;
+    overflow-x: visible;
+    border-block-end: 0;
+    border-block-start: 1px solid rgba(14, 17, 22, 0.12);
+    padding-block-end: 0;
+    gap: 0;
+  }
+}
+
+.lcb-rail__btn {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem 0.85rem 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink-muted);
+  transition: color 0.24s ease, padding-inline-start 0.32s var(--ease-out-expo);
+}
+
+@media (min-width: 1024px) {
+  .lcb-rail__btn {
+    padding: 1.25rem 0.75rem 1.25rem 0;
+    border-block-end: 1px solid rgba(14, 17, 22, 0.12);
+    gap: 0.9rem;
+  }
+}
+
+.lcb-rail__btn::before {
+  content: '';
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 2px;
+  background-color: var(--lcb-accent, var(--brand-teal));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s var(--ease-out-expo), background-color 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+  .lcb-rail__btn::before {
+    inset-block-end: auto;
+    inset-block-start: 50%;
+    inline-size: 14px;
+    block-size: 2px;
+    transform: translateY(-50%) scaleX(0);
+  }
+}
+
+.lcb-rail__btn:hover,
+.lcb-rail__btn.is-active {
+  color: var(--ink-primary);
+}
+
+.lcb-rail__btn.is-active::before {
+  transform: scaleX(1);
+}
+
+@media (min-width: 1024px) {
+  .lcb-rail__btn.is-active {
+    padding-inline-start: 1.5rem;
+  }
+
+  .lcb-rail__btn.is-active::before {
+    transform: translateY(-50%) scaleX(1);
+  }
+}
+
+.lcb-rail__btn:focus-visible {
+  outline: 2.5px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.lcb-rail__num {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color 0.24s ease;
+}
+
+.lcb-rail__btn.is-active .lcb-rail__num {
+  color: var(--lcb-accent-text, var(--accent-teal-text));
+}
+
+.lcb-rail__title {
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 0.88rem + 0.14vw, 1.03125rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .lcb-rail__title {
+    white-space: normal;
+  }
+}
+
+/* Monumental Daylight Gallery Chamber */
+.lcb-chamber {
+  background-color: #FAFAF8;
+  border: 1px solid rgba(14, 17, 22, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-inline-size: 0;
+}
+
+.lcb-chamber__visual {
+  position: relative;
+  min-block-size: clamp(300px, 42svh, 400px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(155deg, #F8F7F3 0%, #EAE6DD 100%);
+  border-block-end: 1px solid rgba(14, 17, 22, 0.08);
+  perspective: 1100px;
+}
+
+.lcb-chamber__light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 58% 64% at 68% 24%,
+    var(--lcb-wash, rgba(46, 196, 182, 0.08)) 0%,
+    rgba(255, 255, 255, 0.55) 38%,
+    transparent 74%
+  );
+  transition: background 0.65s ease;
+}
+
+.lcb-chamber__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(14, 17, 22, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 17, 22, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.lcb-chamber__coord {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-start: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(14, 17, 22, 0.42);
+}
+
+/* Grounded Plinth Copy Area */
+.lcb-chamber__plinth {
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem 2.5rem;
+  align-items: start;
+  background-color: #FAFAF8;
+}
+
+@media (min-width: 720px) {
+  .lcb-chamber__plinth {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+}
+
+.lcb-plinth-head {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.lcb-plinth-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--lcb-accent-text, var(--accent-teal-text));
+  transition: color 0.3s ease;
+}
+
+.lcb-plinth-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.15rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.lcb-plinth-body {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lcb-plinth-angle {
+  font-family: var(--font-display);
+  font-size: 1.03125rem;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.lcb-plinth-desc {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  margin: 0;
+  max-inline-size: 46ch;
+}
+
+/* ==========================================================================
+   BESPOKE SCULPTURAL ARCHITECTURAL MODELS (Pure CSS Geometry & Soft Shadow)
+   ========================================================================== */
+.lcb-model {
+  position: relative;
+  inline-size: min(360px, 84%);
+  block-size: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.lcb-shadow {
+  position: absolute;
+  inset-block-end: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(14, 17, 22, 0.14) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.lcb-shadow--wide {
+  inline-size: 86%;
+  block-size: 36px;
+}
+
+.lcb-shadow--focus {
+  inline-size: 56%;
+  block-size: 28px;
+}
+
+/* 01 — Business Websites: Courtyard Slabs */
+.lcb-slab {
+  position: absolute;
+  background: linear-gradient(145deg, #FFFFFF 0%, #E7E3DA 100%);
+  border: 1px solid rgba(14, 17, 22, 0.1);
+}
+
+.lcb-slab--base {
+  inline-size: 250px;
+  block-size: 130px;
+  inset-block-end: 36px;
+  transform: rotateX(58deg) rotateZ(-28deg);
+  box-shadow: 0 18px 28px -18px rgba(14, 17, 22, 0.25);
+}
+
+.lcb-slab--wall {
+  inline-size: 130px;
+  block-size: 112px;
+  inset-block-end: 62px;
+  inset-inline-start: 78px;
+  transform: skewY(-14deg);
+  background: linear-gradient(160deg, #FBFBF9 0%, #DEDAD0 100%);
+}
+
+.lcb-slab--canopy {
+  inline-size: 170px;
+  block-size: 74px;
+  inset-block-start: 42px;
+  inset-inline-end: 64px;
+  transform: rotateX(56deg) rotateZ(-28deg);
+  background: linear-gradient(135deg, #FFFFFF 0%, #ECE8DF 100%);
+}
+
+.lcb-beam--horizontal {
+  position: absolute;
+  inline-size: 152px;
+  block-size: 4px;
+  inset-block-start: 88px;
+  inset-inline-start: 88px;
+  transform: rotate(-14deg);
+}
+
+.lcb-plinth--pillar {
+  position: absolute;
+  inline-size: 36px;
+  block-size: 88px;
+  inset-block-end: 50px;
+  inset-inline-end: 94px;
+  background: linear-gradient(180deg, #21262E 0%, #0E1116 100%);
+}
+
+/* 02 — Landing Pages: Converging Light Corridor */
+.lcb-wing {
+  position: absolute;
+  inline-size: 132px;
+  block-size: 152px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #E5E0D7 100%);
+  border: 1px solid rgba(14, 17, 22, 0.08);
+}
+
+.lcb-wing--left {
+  inset-inline-start: 28px;
+  transform: perspective(600px) rotateY(38deg);
+}
+
+.lcb-wing--right {
+  inset-inline-end: 28px;
+  transform: perspective(600px) rotateY(-38deg);
+}
+
+.lcb-beacon {
+  position: relative;
+  z-index: 2;
+  inline-size: 70px;
+  block-size: 170px;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(14, 17, 22, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 24px 44px -22px rgba(14, 17, 22, 0.25);
+}
+
+.lcb-beacon__core {
+  inline-size: 8px;
+  block-size: 96px;
+  border-radius: 999px;
+}
+
+.lcb-datum-ring {
+  position: absolute;
+  inline-size: 158px;
+  block-size: 46px;
+  inset-block-end: 26px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  opacity: 0.7;
+}
+
+/* 03 — Online Stores: Gallery Display Plinths */
+.lcb-pedestal {
+  position: absolute;
+  inset-block-end: 42px;
+  border: 1px solid rgba(14, 17, 22, 0.1);
+  background: linear-gradient(160deg, #FFFFFF 0%, #E2E6E2 100%);
+  box-shadow: 0 20px 30px -20px rgba(14, 17, 22, 0.24);
+}
+
+.lcb-pedestal--1 {
+  inline-size: 74px;
+  block-size: 108px;
+  inset-inline-start: 42px;
+}
+
+.lcb-pedestal--2 {
+  inline-size: 86px;
+  block-size: 156px;
+  z-index: 2;
+  background: linear-gradient(160deg, #FFFFFF 0%, #D9DFDA 100%);
+}
+
+.lcb-pedestal__cap {
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline: 0;
+  block-size: 4px;
+}
+
+.lcb-pedestal--3 {
+  inline-size: 74px;
+  block-size: 128px;
+  inset-inline-end: 42px;
+}
+
+.lcb-floor-line {
+  position: absolute;
+  inset-block-end: 41px;
+  inline-size: 92%;
+  block-size: 1px;
+  background-color: rgba(14, 17, 22, 0.2);
+}
+
+/* 04 — Service & Product Catalogues: Indexed Blades */
+.lcb-blade {
+  position: absolute;
+  inline-size: 186px;
+  block-size: 136px;
+  background: linear-gradient(155deg, #FFFFFF 0%, #E7E3DB 100%);
+  border: 1px solid rgba(14, 17, 22, 0.12);
+  box-shadow: -8px 10px 24px -18px rgba(14, 17, 22, 0.22);
+}
+
+.lcb-blade--1 { transform: translate(-56px, -18px) skewY(-6deg); }
+.lcb-blade--2 { transform: translate(-28px, -8px) skewY(-6deg); }
+.lcb-blade--3 { transform: translate(0px, 2px) skewY(-6deg); z-index: 3; }
+.lcb-blade--4 { transform: translate(28px, 12px) skewY(-6deg); z-index: 2; }
+.lcb-blade--5 { transform: translate(56px, 22px) skewY(-6deg); z-index: 1; }
+
+.lcb-blade__tab {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-start: 0;
+  inline-size: 5px;
+  block-size: 48px;
+}
+
+/* 05 — Website Redesigns: Misaligned Ghost -> Crisp Alignment */
+.lcb-ghost-frame {
+  position: absolute;
+  inline-size: 178px;
+  block-size: 144px;
+  border: 1.5px dashed rgba(14, 17, 22, 0.24);
+  transform: translate(-34px, -14px) rotate(-7deg);
+}
+
+.lcb-aligned-slab {
+  position: relative;
+  z-index: 2;
+  inline-size: 188px;
+  block-size: 150px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #E4E9E8 100%);
+  border: 1px solid rgba(14, 17, 22, 0.12);
+  transform: translate(28px, 8px);
+  box-shadow: 0 22px 38px -22px rgba(14, 17, 22, 0.24);
+}
+
+.lcb-aligned-slab__edge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 4px;
+}
+
+.lcb-guide-line {
+  position: absolute;
+  background-color: rgba(14, 17, 22, 0.14);
+}
+
+.lcb-guide-line--v {
+  inline-size: 1px;
+  block-size: 204px;
+  inset-inline-start: 114px;
+}
+
+.lcb-guide-line--h {
+  inline-size: 280px;
+  block-size: 1px;
+  inset-block-start: 52px;
+}
+
+/* 06 — Website Care & Updates: Concentric Balance */
+.lcb-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 17, 22, 0.13);
+}
+
+.lcb-orbit--outer {
+  inline-size: 196px;
+  block-size: 196px;
+}
+
+.lcb-orbit--mid {
+  inline-size: 138px;
+  block-size: 138px;
+  border-color: rgba(14, 17, 22, 0.18);
+}
+
+.lcb-orbit--arc {
+  inline-size: 196px;
+  block-size: 196px;
+  border: 2px solid transparent;
+  transform: rotate(-32deg);
+}
+
+.lcb-core-disc {
+  inline-size: 68px;
+  block-size: 68px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFFFFF 0%, #E7E3DC 100%);
+  border: 1px solid rgba(14, 17, 22, 0.1);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 24px -14px rgba(14, 17, 22, 0.25);
+}
+
+.lcb-core-dot {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+}
+
+.lcb-balance-bar {
+  position: absolute;
+  inline-size: 256px;
+  block-size: 1px;
+  background-color: rgba(14, 17, 22, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcb-rail__btn,
+  .lcb-rail__btn::before,
+  .lcb-intro-rule,
+  .lcb-chamber__light {
+    transition: none;
+  }
+}

@@ -59,7 +59,7 @@ function RouteFallback() {
       style={{ paddingBlock: '6rem', minHeight: '60vh' }}
       aria-live="polite"
     >
-      <span className="eyebrow">LOADING</span>
+      <span className="eyebrow">Loading</span>
     </div>
   );
 }
@@ -82,7 +82,7 @@ function NotFoundPage() {
         title="Page Not Found | SCALAROW"
         description="The page you requested could not be found on SCALAROW."
       />
-      <span className="eyebrow eyebrow--amber">404 / NOT FOUND</span>
+      <span className="eyebrow eyebrow--amber">404 / Not found</span>
       <h1 id="not-found-heading" className="display-h1">
         This route doesn&apos;t exist.
       </h1>
@@ -92,7 +92,7 @@ function NotFoundPage() {
       </p>
       <Link to="/" className="btn btn--primary">
         <ArrowLeft size={16} aria-hidden="true" />
-        <span>Back to Home</span>
+        <span>Back to home</span>
       </Link>
     </section>
   );
@@ -121,7 +121,7 @@ class RouteErrorBoundary extends Component {
             gap: '1.25rem',
           }}
         >
-          <span className="eyebrow eyebrow--amber">NAVIGATION NOTICE</span>
+          <span className="eyebrow eyebrow--amber">Navigation notice</span>
           <h1 className="display-h2">Unable to load this view.</h1>
           <p className="lead-text" style={{ maxWidth: '46ch' }}>
             A newer version of this page may be available. Reload to continue.
@@ -131,7 +131,7 @@ class RouteErrorBoundary extends Component {
             className="btn btn--primary"
             onClick={() => window.location.reload()}
           >
-            Reload Page
+            Reload page
           </button>
         </section>
       );

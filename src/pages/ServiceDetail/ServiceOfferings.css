@@ -2,10 +2,10 @@
    SECTION 01 — WHAT WE OFFER (Shared Two-Column Editorial Layout)
    ========================================================================== */
 .sd-offer {
-  background-color: #FAFAF8;
+  background-color: var(--bg-warm);
   color: var(--ink-primary);
   padding-block: clamp(4rem, 7.5vw, 6.75rem) clamp(4.5rem, 8.5vw, 7.5rem);
-  border-block-end: 1px solid rgba(14, 17, 22, 0.09);
+  border-block-end: 1px solid var(--rule-light);
   scroll-margin-top: calc(var(--header-height) + 16px);
 }
 

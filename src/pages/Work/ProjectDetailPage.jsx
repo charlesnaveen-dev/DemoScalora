@@ -25,7 +25,7 @@ export default function ProjectDetailPage() {
         />
         <div className="container">
           <div className="project-not-found__box">
-            <span className="eyebrow eyebrow--amber">404 / PROJECT NOT FOUND</span>
+            <span className="eyebrow eyebrow--amber">404 / Project not found</span>
             <h1 className="display-h1">We couldn&apos;t find that concept project.</h1>
             <p className="lead-text">
               The architecture case study you requested may have moved or the URL may be
@@ -123,7 +123,7 @@ export default function ProjectDetailPage() {
       <section className="project-split-section" aria-label="Challenge and solution">
         <div className="container project-split-grid" data-reveal-group="true">
           <article className="project-split-card" data-reveal-item="true">
-            <span className="eyebrow eyebrow--amber">01 / THE CHALLENGE</span>
+            <span className="eyebrow eyebrow--amber">01 / The challenge</span>
             <h2 className="display-h3">Operational &amp; technical friction</h2>
             <p className="project-split-card__body">{project.challenge}</p>
           </article>
@@ -132,7 +132,7 @@ export default function ProjectDetailPage() {
             className="project-split-card project-split-card--solution"
             data-reveal-item="true"
           >
-            <span className="eyebrow">02 / THE SOLUTION</span>
+            <span className="eyebrow">02 / The solution</span>
             <h2 className="display-h3">Designed &amp; engineered response</h2>
             <p className="project-split-card__body">{project.solution}</p>
           </article>
@@ -160,7 +160,7 @@ export default function ProjectDetailPage() {
             aria-labelledby="deliverables-heading"
             data-reveal-item="true"
           >
-            <span className="eyebrow eyebrow--on-dark">CORE DELIVERABLES</span>
+            <span className="eyebrow eyebrow--on-dark">Core deliverables</span>
             <h3 id="deliverables-heading" className="display-h3">
               What this build includes
             </h3>
@@ -180,7 +180,7 @@ export default function ProjectDetailPage() {
         <div className="container project-next-grid" data-reveal-group="true">
           <div className="project-next-card" data-reveal-item="true">
             <div>
-              <span className="eyebrow">NEXT CONCEPT PROJECT</span>
+              <span className="eyebrow">Next concept project</span>
               <h2 className="display-h3" style={{ marginTop: '0.5rem' }}>
                 {nextProject.title}
               </h2>
@@ -207,7 +207,7 @@ export default function ProjectDetailPage() {
 
           <div className="project-enquiry-card" data-reveal-item="true">
             <div>
-              <span className="eyebrow eyebrow--on-dark">PROJECT ENQUIRY</span>
+              <span className="eyebrow eyebrow--on-dark">Project enquiry</span>
               <h2 className="display-h3" style={{ marginTop: '0.5rem' }}>
                 Need something like this for your team?
               </h2>

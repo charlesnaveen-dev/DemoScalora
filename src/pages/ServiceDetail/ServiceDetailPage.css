@@ -3,6 +3,11 @@
   overflow-x: clip;
 }
 
+/* Full-bleed hero sits behind the fixed header so sticky top: 0 never exposes a gap when the header hides */
+body:has(.service-detail-page) .page-main {
+  padding-top: 0;
+}
+
 /* ==========================================================================
    Hero -> 01 What We Offer (Exact Homepage Sticky Parallax Transition)
    ========================================================================== */
@@ -10,7 +15,7 @@
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  background-color: #FAFAF8;
+  background-color: var(--bg-warm);
 }
 
 .sd-hero-transition .sd-hero {
@@ -34,7 +39,7 @@
 @media (min-width: 960px) and (min-height: 740px) {
   .sd-hero-transition .sd-hero {
     position: sticky;
-    top: var(--header-height);
+    top: 0;
   }
 }
 
@@ -55,7 +60,7 @@
   position: relative;
   z-index: 3;
   pointer-events: none;
-  background-color: #FAFAF8;
+  background-color: var(--bg-warm);
 }
 
 .sd-aperture-seam__wrap {
@@ -354,7 +359,6 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--accent-teal-text);
-  text-transform: lowercase;
 }
 
 .sd-project-card__label--concept {

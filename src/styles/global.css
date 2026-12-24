@@ -129,7 +129,6 @@ ul, ol {
   font-size: var(--text-eyebrow);
   font-weight: 500;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--accent-teal-text);
 }
 
@@ -146,7 +145,6 @@ ul, ol {
   font-weight: var(--weight-display);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
-  text-transform: lowercase;
 }
 
 .display-h1 {
@@ -154,7 +152,6 @@ ul, ol {
   font-weight: var(--weight-display);
   line-height: 1.03;
   letter-spacing: var(--tracking-display);
-  text-transform: lowercase;
 }
 
 .display-h2 {
@@ -162,7 +159,6 @@ ul, ol {
   font-weight: var(--weight-heading);
   line-height: var(--leading-heading);
   letter-spacing: var(--tracking-heading);
-  text-transform: lowercase;
 }
 
 .display-h3 {
@@ -199,7 +195,6 @@ ul, ol {
   font-size: 0.95rem;
   font-weight: var(--weight-cta);
   letter-spacing: var(--tracking-cta);
-  text-transform: lowercase;
   border: 1.5px solid transparent;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-out-expo), box-shadow 0.2s ease;
@@ -233,7 +228,7 @@ ul, ol {
 }
 
 .btn--dark:hover {
-  background-color: #212731;
+  background-color: var(--bg-dark-elevated);
 }
 
 .btn--teal {

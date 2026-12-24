@@ -5,8 +5,8 @@
 
 .hw-section {
   scroll-margin-top: var(--header-height);
-  background-color: #FAFAF8;
-  color: #15171A;
+  background-color: var(--bg-warm);
+  color: var(--ink-primary);
   padding-block: clamp(5rem, 8.5vw, 7.5rem);
   overflow-x: clip;
 }
@@ -43,7 +43,7 @@
   font-size: clamp(2.05rem, 1.35rem + 2.35vw, 3.45rem);
   line-height: 1.05;
   letter-spacing: var(--tracking-display);
-  color: #15171A;
+  color: var(--ink-primary);
   max-inline-size: 19ch;
   text-wrap: balance;
 }
@@ -51,9 +51,9 @@
 .hw-header__subtext {
   font-family: var(--font-body);
   font-size: clamp(0.98rem, 0.94rem + 0.16vw, 1.0625rem);
-  font-weight: var(--weight-body-medium);
+  font-weight: var(--weight-body);
   line-height: var(--leading-body);
-  color: #4A5260;
+  color: var(--ink-secondary);
   max-inline-size: 42ch;
   text-wrap: pretty;
 }
@@ -61,7 +61,7 @@
 .hw-rule {
   inline-size: 100%;
   block-size: 1px;
-  background-color: rgba(21, 23, 26, 0.1);
+  background-color: var(--rule-light);
   margin-block: clamp(2.25rem, 4.25vw, 3.5rem);
   transform-origin: left center;
 }
@@ -91,9 +91,9 @@
 
 .hw-stage__num {
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: var(--weight-body-medium);
   letter-spacing: 0.08em;
-  color: #6A6F77;
+  color: var(--ink-muted);
 }
 
 .hw-stage__title {
@@ -102,15 +102,15 @@
   font-weight: var(--weight-heading);
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: #15171A;
+  color: var(--ink-primary);
 }
 
 .hw-stage__desc {
   font-family: var(--font-body);
   font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
-  font-weight: var(--weight-body-medium);
+  font-weight: var(--weight-body);
   line-height: var(--leading-body);
-  color: #4E5561;
+  color: var(--ink-secondary);
   max-inline-size: 34ch;
   text-wrap: pretty;
   margin-block-start: 0.25rem;

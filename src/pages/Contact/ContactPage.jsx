@@ -346,8 +346,8 @@ export default function ContactPage() {
 
       <div className="contact-container">
         <header className="contact-hero">
-          <span className="contact-eyebrow" data-contact-anim>
-            GET IN TOUCH
+          <span className="eyebrow" data-contact-anim>
+            Get in touch
           </span>
           <h1 className="contact-hero__title" data-contact-anim>
             Let&apos;s talk about your next project.
@@ -438,8 +438,8 @@ export default function ContactPage() {
 
                 <div className="contact-field">
                   <label htmlFor="contact-phone" className="contact-field__label">
-                    Phone Number
-                    <span className="contact-field__optional">(Optional)</span>
+                    Phone number
+                    <span className="contact-field__optional">(optional)</span>
                   </label>
                   <input
                     id="contact-phone"
@@ -456,7 +456,7 @@ export default function ContactPage() {
 
                 <div className="contact-field">
                   <label htmlFor="contact-description" className="contact-field__label">
-                    Project Description
+                    Project description
                     <span className="contact-field__required" aria-hidden="true">
                       *
                     </span>
@@ -483,7 +483,7 @@ export default function ContactPage() {
 
                 <div className="contact-form__actions">
                   <button type="submit" className="contact-submit-btn">
-                    <span>Send Enquiry</span>
+                    <span>Send enquiry</span>
                     <span className="contact-submit-btn__arrow" aria-hidden="true">
                       →
                     </span>
@@ -496,7 +496,7 @@ export default function ContactPage() {
               <div className="contact-confirmation__header">
                 <span className="contact-confirmation__badge">
                   <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>Enquiry Summary Ready</span>
+                  <span>Enquiry summary ready</span>
                 </span>
                 <h2
                   id="enquiry-heading"
@@ -524,12 +524,12 @@ export default function ContactPage() {
                 </div>
                 {submittedData.phone && (
                   <div className="contact-summary-item">
-                    <dt>Phone Number</dt>
+                    <dt>Phone number</dt>
                     <dd>{submittedData.phone}</dd>
                   </div>
                 )}
                 <div className="contact-summary-item">
-                  <dt>Project Description</dt>
+                  <dt>Project description</dt>
                   <dd>{submittedData.description}</dd>
                 </div>
               </dl>
@@ -537,7 +537,7 @@ export default function ContactPage() {
               <div className="contact-confirmation__actions">
                 <a href={mailtoHref} className="contact-submit-btn">
                   <Mail size={17} aria-hidden="true" />
-                  <span>Open Pre-filled Email</span>
+                  <span>Open pre-filled email</span>
                 </a>
                 <a
                   href={whatsappHref}
@@ -558,7 +558,7 @@ export default function ContactPage() {
                   ) : (
                     <Copy size={17} aria-hidden="true" />
                   )}
-                  <span>{copied ? 'Copied Summary' : 'Copy Summary'}</span>
+                  <span>{copied ? 'Copied summary' : 'Copy summary'}</span>
                 </button>
               </div>
 
@@ -568,14 +568,14 @@ export default function ContactPage() {
                   className="contact-text-btn"
                   onClick={handleEditForm}
                 >
-                  Edit Details
+                  Edit details
                 </button>
                 <button
                   type="button"
                   className="contact-text-btn"
                   onClick={handleResetForm}
                 >
-                  Reset Form
+                  Reset form
                 </button>
               </div>
             </div>

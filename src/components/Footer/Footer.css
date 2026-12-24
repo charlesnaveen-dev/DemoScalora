@@ -27,7 +27,6 @@
   font-size: 0.84rem;
   font-weight: 500;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--ink-on-dark-muted);
 }
 
@@ -155,7 +154,6 @@
   font-size: var(--text-eyebrow);
   font-weight: 700;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--brand-orange-warm);
   margin-block-end: 1rem;
 }
@@ -179,7 +177,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--brand-teal);
   margin-block-end: 0.6rem;
 }
@@ -203,6 +200,12 @@
 
 .site-footer__link:hover {
   color: var(--ink-on-dark);
+}
+
+@media (pointer: coarse) {
+  .site-footer__link {
+    padding-block: 0.2rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -247,7 +250,6 @@
   font-size: var(--text-small);
   font-weight: var(--weight-cta);
   letter-spacing: var(--tracking-cta);
-  text-transform: lowercase;
   cursor: pointer;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }

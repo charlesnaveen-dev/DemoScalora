@@ -78,10 +78,10 @@ export default function WhyToBuildTransition() {
 
     const mm = gsap.matchMedia(stage);
 
-    // DESKTOP CHOREOGRAPHY (>= 960px)
+    // DESKTOP & TABLET CHOREOGRAPHY (>= 768px)
     // Symmetrical 22px-rounded off-white architectural aperture expanding
     // outward from the Why Scalarow orange field into full-bleed #F7FAFA.
-    mm.add('(min-width: 960px)', () => {
+    mm.add('(min-width: 768px)', () => {
       const bento = getBento();
       const portalState = { top: 48.5, side: 36, bottom: 48.5, radius: 22 };
       applyClip(
@@ -246,10 +246,10 @@ export default function WhyToBuildTransition() {
       };
     });
 
-    // TABLET & MOBILE CHOREOGRAPHY (< 960px)
+    // MOBILE CHOREOGRAPHY (< 768px)
     // Rising full-width curved architectural sheet sweeping vertically
     // to match natural thumb momentum, with tighter scroll budget.
-    mm.add('(max-width: 959px)', () => {
+    mm.add('(max-width: 767px)', () => {
       const portalState = { top: 88, side: 4, bottom: 0, radius: 26 };
       applyClip(
         portalState.top,
@@ -392,7 +392,7 @@ export default function WhyToBuildTransition() {
           <div ref={bridgeOutRef} className="container wtb-bridge-out">
             <div className="wtb-bridge-word-mask">
               <span ref={whyWordRef} className="wtb-bridge-word--why">
-                WHY<span className="wtb-bridge-q">?</span>
+                Why<span className="wtb-bridge-q">?</span>
               </span>
             </div>
           </div>
@@ -408,7 +408,7 @@ export default function WhyToBuildTransition() {
             >
               <div className="wtb-line-mask">
                 <span ref={buildLine1Ref} className="wtb-line">
-                  what we
+                  What we
                 </span>
               </div>
               <div className="wtb-line-mask">

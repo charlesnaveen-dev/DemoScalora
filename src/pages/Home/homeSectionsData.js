@@ -1,10 +1,10 @@
 export const whatWeDoSectionContent = {
-  eyebrow: 'WHAT WE BUILD',
+  eyebrow: 'What we build',
   headingLead: 'Technology that builds',
   headingHighlight: 'your next advantage.',
   subtext:
     'From websites and applications to intelligent automation, we create digital solutions that solve real business challenges and help companies grow.',
-  ctaLabel: 'Explore Service',
+  ctaLabel: 'Explore service',
   services: [
     {
       id: 'web-development',
@@ -83,7 +83,7 @@ export const whatWeDoSectionContent = {
 };
 
 export const whatWeBuildSectionContent = {
-  heading: 'What We Build',
+  heading: 'What we build',
   ctaLabel: 'Explore service',
   services: [
     {
@@ -138,15 +138,15 @@ export const whatWeBuildSectionContent = {
 };
 
 export const studioWorkSectionContent = {
-  eyebrow: '02 / SELECTED WORK',
+  eyebrow: '02 / Selected work',
   headingLead: 'Our',
-  headingHighlight: 'Selected Work',
+  headingHighlight: 'selected work',
   subtext:
     'A closer look at digital experiences and technology across different industries.',
 };
 
 export const processBlueprintContent = {
-  eyebrow: '05 / HOW WE WORK',
+  eyebrow: '05 / How we work',
   headingLead: 'A clear process. From',
   headingHighlight: 'idea to impact.',
   subtext:
@@ -184,7 +184,7 @@ export const processBlueprintContent = {
 };
 
 export const differentiationContent = {
-  eyebrow: '04 / WHY SCALAROW',
+  eyebrow: '04 / Why SCALAROW',
   heading: 'Built to hold up under real-world use.',
   thesis:
     'Good technology does not announce itself. When a website explains your business in three seconds, an interface feels intuitive, and workflows sync automatically behind the scenes, your team moves without friction.',
@@ -228,7 +228,7 @@ export const differentiationContent = {
 };
 
 export const homeClosingContent = {
-  eyebrow: '06 / START A CONVERSATION',
+  eyebrow: '06 / Start a conversation',
   headline: "Have something worth building? Let's architect what comes next.",
   subtext:
     'Select a starting area below or share your goal directly. You will hear back from studio principals with practical perspective on scope, timeline, and approach.',
@@ -252,6 +252,6 @@ export const homeClosingContent = {
         'Improving technical search visibility, Core Web Vitals speed, conversion paths, and ongoing site care.',
     },
   ],
-  ctaLabel: 'Start a Project',
+  ctaLabel: 'Start a project',
   ctaHref: '/contact',
 };

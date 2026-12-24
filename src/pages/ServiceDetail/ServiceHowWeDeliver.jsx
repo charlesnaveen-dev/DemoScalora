@@ -189,7 +189,7 @@ export default function ServiceHowWeDeliver({ serviceSlug, deliveryProcess }) {
     >
       <div className="container sd-hwd__container">
         <header ref={headRef} className="sd-hwd__head">
-          <span className="eyebrow eyebrow--on-dark">03 / how we deliver</span>
+          <span className="eyebrow eyebrow--on-dark">03 / How we deliver</span>
           <h2 id={headingId} className="display-h2 sd-hwd__heading">
             {deliveryProcess?.heading || 'How we deliver'}
           </h2>

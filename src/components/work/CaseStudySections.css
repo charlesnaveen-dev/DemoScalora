@@ -530,7 +530,6 @@
   font-weight: var(--weight-heading);
   line-height: 1.15;
   letter-spacing: var(--tracking-heading);
-  text-transform: lowercase;
   color: var(--ink-primary);
 }
 
@@ -802,7 +801,6 @@
   font-weight: var(--weight-heading);
   line-height: 1.18;
   letter-spacing: var(--tracking-heading);
-  text-transform: lowercase;
   color: var(--ink-primary);
 }
 
@@ -811,7 +809,6 @@
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   padding: 0.24rem 0.65rem;
   border-radius: var(--radius-pill);
   background-color: var(--bg-subtle);
@@ -880,7 +877,6 @@
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--ink-muted);
 }
 
@@ -1221,7 +1217,6 @@
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  text-transform: lowercase;
   color: var(--ink-on-dark);
   border-block-end: 1.5px solid rgba(255, 255, 255, 0.34);
   padding-block: 0.2rem;

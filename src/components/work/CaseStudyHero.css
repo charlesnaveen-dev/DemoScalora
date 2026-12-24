@@ -77,7 +77,6 @@
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--ink-secondary);
 }
 
@@ -133,7 +132,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--accent-teal-text);
 }
 
@@ -143,8 +141,7 @@
   font-size: clamp(2.25rem, 1.3rem + 3.1vw, 4.25rem);
   line-height: 1.02;
   letter-spacing: var(--tracking-display);
-  text-transform: lowercase;
-  color: #15171A;
+  color: var(--ink-primary);
   text-wrap: balance;
   max-inline-size: 15ch;
 }
@@ -183,7 +180,6 @@
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--ink-muted);
 }
 

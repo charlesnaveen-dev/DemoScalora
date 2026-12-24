@@ -26,7 +26,7 @@ export default function Footer() {
       <div className="container site-footer__inner">
         <div className="site-footer__status-bar">
           <span className="site-footer__studio-tag">
-            Creative Technology Studio
+            Creative technology studio
           </span>
           <span className="site-footer__availability">
             <span className="site-footer__availability-dot" aria-hidden="true" />
@@ -88,7 +88,7 @@ export default function Footer() {
                 {pillars.map((pillar) => (
                   <div key={pillar.key} className="site-footer__pillar">
                     <span className="site-footer__pillar-title">
-                      {pillar.number} · {pillar.key}
+                      {pillar.number} · {pillar.title}
                     </span>
                     <ul className="site-footer__links">
                       {pillar.services.map((service) => (

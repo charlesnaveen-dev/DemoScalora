@@ -272,7 +272,7 @@ export default function CinematicStoryStage({ scenario, buildTimeline, renderSce
         {/* Editorial Header */}
         <header className="cine-header">
           <div className="cine-header__lead">
-            <span className="cine-eyebrow">{scenario.eyebrow}</span>
+            <span className="eyebrow eyebrow--on-dark">{scenario.eyebrow}</span>
             <h2 id={headingId} className="cine-title">
               {scenario.headline}
             </h2>
@@ -355,7 +355,7 @@ export default function CinematicStoryStage({ scenario, buildTimeline, renderSce
               className={`cine-ending${isEndingVisible ? ' is-visible' : ''}`}
               aria-hidden={!isEndingVisible}
             >
-              <span className="cine-ending__eyebrow">{scenario.closingLabel}</span>
+              <span className="eyebrow eyebrow--on-dark">{scenario.closingLabel}</span>
               <h3 className="cine-ending__headline">{scenario.closingHeadline}</h3>
               <p className="cine-ending__note">{scenario.closingNote}</p>
               <div className="cine-ending__actions">

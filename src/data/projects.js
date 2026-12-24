@@ -43,16 +43,16 @@ export const workPageContent = {
       'Explore SCALAROW work across independent brand experiences, client platforms, and concept demonstrations, including Hutomate, Bexley LifeScience, and D-Wings.',
   },
   hero: {
-    eyebrow: 'OUR WORK',
-    title: 'Recent Projects',
+    eyebrow: 'Our work',
+    title: 'Recent projects',
     description: "Websites we've designed and built, from first idea to launch.",
   },
   closing: {
     eyebrow: null,
     title: 'Have a project in mind?',
     description: "Let's build something that moves your business forward.",
-    primaryCta: { label: 'start a project', href: '/contact' },
-    secondaryCta: { label: 'book a call', href: '/contact' },
+    primaryCta: { label: 'Start a project', href: '/contact' },
+    secondaryCta: { label: 'Book a call', href: '/contact' },
     secondaryVariant: 'link',
   },
 };
@@ -274,7 +274,7 @@ export const projects = [
       ],
     },
     challenge: {
-      eyebrow: '02 / DESIGN OBJECTIVES',
+      eyebrow: '02 / Design objectives',
       heading: 'Making multi-tool AI workflows concrete and inspectable.',
       description:
         'Automation and AI websites often hide operational mechanics behind vague claims. Hutomate set out to express concrete engineering patterns—multichannel ingestion, API routing, human-in-the-loop governance, and staged cutovers—through calm visual hierarchy and interactive state diagrams.',
@@ -288,7 +288,7 @@ export const projects = [
       secondaryVisual: hutomateMedia.integratedExecutionDesktop,
     },
     approach: {
-      eyebrow: '03 / DESIGN APPROACH',
+      eyebrow: '03 / Design approach',
       heading: 'Atmospheric dark framing balanced with architectural system diagrams.',
       description:
         'The experience opens on a deep midnight navy canvas (#071923) with electric cyan accents (#83DDE2) before transitioning into crisp light surfaces (#F4F7F7) anchored by deep teal (#167C80) interactive diagrams, radial sector maps, and stage-gate process cards.',
@@ -304,7 +304,7 @@ export const projects = [
       },
     },
     experienceShowcase: {
-      eyebrow: '04 / EXPERIENCE SHOWCASE',
+      eyebrow: '04 / Experience showcase',
       heading: 'Homepage, capability flows, sector mapping & process architecture',
       subheading:
         'Selected visual compositions across the desktop and mobile experience, maintaining Hutomate’s native dark-navy and teal interface palette.',
@@ -356,7 +356,7 @@ export const projects = [
       },
     },
     features: {
-      eyebrow: '05 / IMPLEMENTED ARCHITECTURE',
+      eyebrow: '05 / Implemented architecture',
       heading: 'Interactive structure built across every route',
       intro:
         'Each page pairs clean editorial hierarchy with interactive UI components built to clarify technical scope.',
@@ -392,7 +392,7 @@ export const projects = [
       ],
     },
     designSystem: {
-      eyebrow: '06 / VISUAL DIRECTION',
+      eyebrow: '06 / Visual direction',
       heading: 'Hutomate interface palette & typography tokens',
       description:
         'Extracted directly from the live stylesheet: deep midnight navy grounds paired with clinical cloud-white surfaces, deep teal controls, and electric cyan dark-mode accents.',
@@ -425,7 +425,7 @@ export const projects = [
       ],
     },
     techStack: {
-      eyebrow: '07 / TECHNICAL FOUNDATION',
+      eyebrow: '07 / Technical foundation',
       heading: 'Frontend architecture observed in production',
       description:
         'Built as a responsive single-page React application with scroll-triggered GSAP motion and modular CSS tokens.',
@@ -441,7 +441,7 @@ export const projects = [
       ],
     },
     outcome: {
-      eyebrow: '08 / CONCLUSION',
+      eyebrow: '08 / Conclusion',
       heading: 'A cohesive digital blueprint for applied AI systems.',
       summary:
         'Hutomate brings together interactive capability flows, 12 industry routes, and a transparent 5-phase delivery framework into a single, inspectable web experience—clarifying complex automation engineering without generic hype.',
@@ -514,7 +514,7 @@ export const projects = [
       ],
     },
     challenge: {
-      eyebrow: '02 / CONCEPT OBJECTIVES',
+      eyebrow: '02 / Concept objectives',
       heading: 'Organizing formulation data, statutory trust, and fast B2B enquiries.',
       description:
         'Regional pharmaceutical distribution websites frequently rely on static brochure layouts or unformatted PDF lists. This concept demonstrates how structured product pages, visible licensing details, and mobile-first trade enquiries can create immediate clarity for clinical buyers.',
@@ -528,7 +528,7 @@ export const projects = [
       secondaryVisual: bexleyMedia.productDetailDesktop,
     },
     approach: {
-      eyebrow: '03 / ARCHITECTURAL APPROACH',
+      eyebrow: '03 / Architectural approach',
       heading: 'Clinical typography, structured product specs, and direct trade contact.',
       description:
         'Built around deep clinical navy (#0A2540) and medical emerald (#00A65A) over crisp off-white grounds, the layout guides procurement teams cleanly from formulation discovery to regional logistics verification and WhatsApp enquiry.',
@@ -544,7 +544,7 @@ export const projects = [
       },
     },
     experienceShowcase: {
-      eyebrow: '04 / EXPERIENCE SHOWCASE',
+      eyebrow: '04 / Experience showcase',
       heading: 'Product catalog architecture, logistics clarity & mobile procurement',
       subheading:
         'Key desktop and mobile interfaces captured directly from the live demonstration site, preserving Bexley LifeScience’s navy-and-emerald identity.',
@@ -596,7 +596,7 @@ export const projects = [
       },
     },
     features: {
-      eyebrow: '05 / DEMONSTRATED FUNCTIONALITY',
+      eyebrow: '05 / Demonstrated functionality',
       heading: 'Structured features built into the demonstration',
       intro:
         'Designed around practical B2B browsing and enquiry flows, while keeping scope transparent without backend CRM claims.',
@@ -632,7 +632,7 @@ export const projects = [
       ],
     },
     designSystem: {
-      eyebrow: '06 / VISUAL DIRECTION',
+      eyebrow: '06 / Visual direction',
       heading: 'Clinical palette & typographic structure',
       description:
         'Extracted from the live CSS system: high-contrast navy anchors paired with emerald medical accents and crisp white product cards.',
@@ -665,7 +665,7 @@ export const projects = [
       ],
     },
     techStack: {
-      eyebrow: '07 / TECHNICAL FOUNDATION',
+      eyebrow: '07 / Technical foundation',
       heading: 'Frontend implementation details',
       description:
         'Delivered as a lightweight React + Vite application utilizing optimized WebP media and client-side enquiry formatting.',
@@ -681,7 +681,7 @@ export const projects = [
       ],
     },
     outcome: {
-      eyebrow: '08 / CONCLUSION',
+      eyebrow: '08 / Conclusion',
       heading: 'Structured pharmaceutical discovery built for clinical buyers.',
       summary:
         'By pairing transparent statutory credentials, dedicated formulation specification routes, and a direct WhatsApp enquiry builder, Bexley LifeScience demonstrates how regional healthcare distribution can feel clear, trustworthy, and fast on any device.',
@@ -749,7 +749,7 @@ export const projects = [
       ],
     },
     challenge: {
-      eyebrow: '02 / CONCEPT OBJECTIVES',
+      eyebrow: '02 / Concept objectives',
       heading: 'Balancing editorial storytelling with effortless collection browsing.',
       description:
         'Fashion storefronts often force a trade-off between atmospheric brand campaigns and usable shopping flows. This concept demonstrates how editorial pacing and clean product presentation can coexist.',
@@ -762,7 +762,7 @@ export const projects = [
       visual: dwingsMedia.homeHeroDesktop,
     },
     approach: {
-      eyebrow: '03 / DESIGN APPROACH',
+      eyebrow: '03 / Design approach',
       heading: 'Warm editorial tones, disciplined whitespace, and tactile visual framing.',
       description:
         'The concept pairs high-contrast editorial typography with generous breathing room, allowing garment textures, silhouettes, and bespoke details to lead the visual hierarchy.',
@@ -777,7 +777,7 @@ export const projects = [
       },
     },
     experienceShowcase: {
-      eyebrow: '04 / EXPERIENCE SHOWCASE',
+      eyebrow: '04 / Experience showcase',
       heading: 'Editorial couture framing & restrained storefront pacing',
       subheading:
         'Captured from the live D-Wings concept demonstration at d-wings.vercel.app.',
@@ -790,7 +790,7 @@ export const projects = [
       },
     },
     features: {
-      eyebrow: '05 / DEMONSTRATED STRUCTURE',
+      eyebrow: '05 / Demonstrated structure',
       heading: 'Focused editorial storefront foundations',
       intro:
         'Every element in the concept is structured around visual restraint, typography, and clear browsing.',
@@ -812,7 +812,7 @@ export const projects = [
       ],
     },
     techStack: {
-      eyebrow: '06 / TECHNICAL FOUNDATION',
+      eyebrow: '06 / Technical foundation',
       heading: 'Frontend implementation details',
       description:
         'Delivered as a lightweight, responsive React web demonstration with optimized WebP campaign media.',
@@ -828,7 +828,7 @@ export const projects = [
       ],
     },
     outcome: {
-      eyebrow: '07 / CONCLUSION',
+      eyebrow: '07 / Conclusion',
       heading: 'A calm, editorial-first fashion storefront concept.',
       summary:
         'D-Wings demonstrates how contemporary fashion brands can unite atmospheric lookbook storytelling with clean, accessible digital storefront structure.',

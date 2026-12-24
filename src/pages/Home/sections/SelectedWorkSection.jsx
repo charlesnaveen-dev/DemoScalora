@@ -53,7 +53,7 @@ function ProjectSlide({ project, index, total, isOffscreen }) {
             className="sw-slide__cta"
             aria-label={`Explore ${project.name} website (opens in a new tab)`}
           >
-            <span>Explore Website</span>
+            <span>Explore website</span>
             <ArrowUpRight size={17} aria-hidden="true" className="sw-slide__cta-icon" />
           </a>
         </div>

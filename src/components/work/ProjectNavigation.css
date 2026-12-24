@@ -35,7 +35,6 @@
   font-size: 0.84375rem;
   font-weight: 500;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--ink-secondary);
 }
 
@@ -74,7 +73,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--accent-teal-text);
 }
 
@@ -108,7 +106,6 @@
   font-size: 0.9375rem;
   font-weight: var(--weight-cta);
   letter-spacing: var(--tracking-cta);
-  text-transform: lowercase;
   transition: background-color 0.2s ease;
 }
 

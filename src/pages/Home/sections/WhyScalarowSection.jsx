@@ -9,7 +9,7 @@ export default function WhyScalarowSection({ id = 'why-scalarow' }) {
       <div className="container">
         <div className="home-why-studio__top" data-reveal>
           <div className="home-why-studio__heading-col">
-            <span className="home-eyebrow">
+            <span className="eyebrow">
               <span className="home-eyebrow__dot home-eyebrow__dot--teal" aria-hidden="true" />
               <span>{differentiationContent.eyebrow}</span>
             </span>

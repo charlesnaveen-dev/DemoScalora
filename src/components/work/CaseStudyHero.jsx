@@ -137,7 +137,7 @@ export default function CaseStudyHero({ project }) {
         <nav className="cs-hero__breadcrumb" aria-label="Case study breadcrumb">
           <Link to="/work" className="cs-hero__back-link">
             <ArrowLeft size={16} aria-hidden="true" />
-            <span>Back to Work</span>
+            <span>Back to work</span>
           </Link>
         </nav>
 
@@ -199,7 +199,7 @@ export default function CaseStudyHero({ project }) {
                   className="cs-hero__live-cta"
                   aria-label={`Visit live website for ${project.title} (opens in a new tab)`}
                 >
-                  <span>Visit Live Website</span>
+                  <span>Visit live website</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               )}

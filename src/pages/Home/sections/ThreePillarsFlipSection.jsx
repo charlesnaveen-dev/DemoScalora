@@ -528,9 +528,9 @@ export default function ThreePillarsFlipSection({ id = 'what-we-do' }) {
       <div className="container">
         <header className="tp-header" data-reveal>
           <div className="tp-header__meta">
-            <span className="tp-header__eyebrow">
+            <span className="eyebrow">
               <span className="tp-header__dot" aria-hidden="true" />
-              <span>WHAT WE DO</span>
+              <span>What we do</span>
             </span>
             <span className="tp-header__cue">
               {canHover ? 'Hover a pillar to explore' : 'Tap a pillar to explore'}

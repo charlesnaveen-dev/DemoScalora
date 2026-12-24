@@ -140,9 +140,9 @@ export default function ProjectCard({
             <Link
               to={`/work/${slug}`}
               className="wc-btn wc-btn--primary"
-              aria-label={`read case study for ${title}`}
+              aria-label={`Read case study for ${title}`}
             >
-              <span>read case study</span>
+              <span>Read case study</span>
               <ArrowRight size={16} className="wc-btn__arrow" aria-hidden="true" />
             </Link>
 
@@ -152,9 +152,9 @@ export default function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="wc-btn wc-btn--secondary"
-                aria-label={`visit live website for ${title} (opens in a new tab)`}
+                aria-label={`Visit live website for ${title} (opens in a new tab)`}
               >
-                <span>visit live website</span>
+                <span>Visit live website</span>
                 <ArrowUpRight size={16} className="wc-btn__ext" aria-hidden="true" />
               </a>
             )}
@@ -183,7 +183,7 @@ export default function ProjectCard({
       <Link
         to={`/work/${slug}`}
         className="wc-grid-card__media"
-        aria-label={`view case study for ${displayTitle}`}
+        aria-label={`View case study for ${displayTitle}`}
       >
         <div className="wc-grid-card__browser">
           <BrowserMockup
@@ -207,7 +207,7 @@ export default function ProjectCard({
 
           {projectType && (
             <span className="wc-tag wc-tag--concept">
-              {projectType.toLowerCase()}
+              {projectType}
             </span>
           )}
         </div>
@@ -237,9 +237,9 @@ export default function ProjectCard({
           <Link
             to={`/work/${slug}`}
             className="wc-text-link"
-            aria-label={`view case study for ${displayTitle}`}
+            aria-label={`View case study for ${displayTitle}`}
           >
-            <span>view case study</span>
+            <span>View case study</span>
             <ArrowRight size={15} className="wc-text-link__arrow" aria-hidden="true" />
           </Link>
         </div>

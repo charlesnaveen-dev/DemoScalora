@@ -4,9 +4,9 @@
    ========================================================================== */
 
 .site-header {
-  --header-bg: #fafaf8;
-  --ledger-bg: #ffffff;
-  --ledger-hover-bg: #f4f7f6;
+  --header-bg: var(--bg-warm);
+  --ledger-bg: var(--bg-canvas);
+  --ledger-hover-bg: var(--bg-subtle);
 
   position: fixed;
   inset-block-start: 0;
@@ -23,9 +23,9 @@
 }
 
 .site-header[data-surface='white'] {
-  --header-bg: #ffffff;
-  --ledger-bg: #f7fafa;
-  --ledger-hover-bg: #ffffff;
+  --header-bg: var(--bg-canvas);
+  --ledger-bg: var(--bg-subtle);
+  --ledger-hover-bg: var(--bg-canvas);
 }
 
 .site-header.is-hidden {
@@ -173,7 +173,7 @@
   color: var(--ink-on-dark);
   font-family: var(--font-display);
   font-size: 0.855rem;
-  font-weight: 600;
+  font-weight: var(--weight-cta);
   letter-spacing: -0.015em;
   line-height: 1;
   white-space: nowrap;
@@ -222,7 +222,7 @@
 }
 
 .navbar-cta:hover {
-  background-color: #1c222b;
+  background-color: var(--bg-dark-elevated);
 }
 
 .navbar-cta:hover .navbar-cta__cap {
@@ -710,13 +710,13 @@
   color: var(--ink-on-dark);
   font-family: var(--font-display);
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: var(--weight-cta);
   letter-spacing: -0.015em;
   transition: background-color 0.18s ease;
 }
 
 .mobile-drawer__cta:hover {
-  background-color: #1c222b;
+  background-color: var(--bg-dark-elevated);
 }
 
 /* Reduced Motion */

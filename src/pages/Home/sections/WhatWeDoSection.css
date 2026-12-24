@@ -96,6 +96,19 @@
   }
 }
 
+/* Tall portrait tablet balance (reduces dead space above header after transition) */
+@media (min-width: 768px) and (max-width: 959px) and (min-height: 900px) {
+  .wwd-pin {
+    justify-content: flex-start;
+    padding-block-start: calc(var(--header-height) + clamp(3rem, 7vh, 5.5rem));
+    gap: clamp(2rem, 3.5vh, 3rem);
+  }
+
+  .wwd-card {
+    block-size: clamp(350px, 44vh, 430px);
+  }
+}
+
 /* Guard for shorter laptop screens */
 @media (min-width: 768px) and (max-height: 720px) {
   .wwd-pin {

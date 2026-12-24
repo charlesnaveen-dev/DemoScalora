@@ -1,6 +1,7 @@
 :root {
-  /* Surfaces — Tropical Sunrise distribution */
+  /* Surfaces — Scalarow unified palette */
   --bg-canvas: #FFFFFF;
+  --bg-warm: #FAFAF8;
   --bg-subtle: #F7FAFA;
   --bg-aqua: #CBF3F0;
   --bg-aqua-soft: #E9FAF8;
@@ -34,17 +35,18 @@
   --rule-strong: rgba(14, 17, 22, 0.24);
   --rule-dark: rgba(255, 255, 255, 0.16);
 
-  /* Typography — Avant Garde Gothic Bold + Aktiv Grotesk Light inspired system */
-  --font-display: 'Satoshi', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Typography — Satoshi unified system + Instrument Serif Italic accent */
+  --font-display: 'Satoshi', system-ui, -apple-system, sans-serif;
+  --font-body: 'Satoshi', system-ui, -apple-system, sans-serif;
+  --font-serif-accent: 'Instrument Serif', Georgia, serif;
 
   /* Weights */
   --weight-display: 700;
   --weight-heading: 700;
-  --weight-subheading: 600;
-  --weight-body: 300;
-  --weight-body-medium: 400;
-  --weight-cta: 700;
+  --weight-subheading: 500;
+  --weight-body: 400;
+  --weight-body-medium: 500;
+  --weight-cta: 500;
 
   /* Line Heights */
   --leading-display: 1;

@@ -385,7 +385,7 @@ export default function Navbar() {
             to="/contact"
             className="navbar-cta"
           >
-            <span className="navbar-cta__label">Book a Call</span>
+            <span className="navbar-cta__label">Book a call</span>
             <span className="navbar-cta__cap" aria-hidden="true">
               <span className="navbar-cta__dot" />
               <ArrowRight
@@ -432,7 +432,7 @@ export default function Navbar() {
                 <span className="navbar-ledger__num tabular-num">
                   {column.number}
                 </span>
-                <span className="navbar-ledger__title">{column.key}</span>
+                <span className="navbar-ledger__title">{column.title}</span>
               </div>
 
               <ul className="navbar-ledger__list">
@@ -535,7 +535,7 @@ export default function Navbar() {
                   {SERVICE_COLUMNS.map((column) => (
                     <div key={column.key} className="mobile-drawer__pillar">
                       <span className="mobile-drawer__pillar-label">
-                        {column.number} · {column.key}
+                        {column.number} · {column.title}
                       </span>
                       <ul className="mobile-drawer__pillar-list">
                         {column.services.map((service) => (
@@ -592,7 +592,7 @@ export default function Navbar() {
               <span>Booking January 2027 · Founder-led</span>
             </p>
             <Link to="/contact" className="mobile-drawer__cta">
-              <span>Book a Call</span>
+              <span>Book a call</span>
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>

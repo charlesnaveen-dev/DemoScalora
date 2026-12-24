@@ -56,7 +56,7 @@ export function CaseStudyOverview({ project }) {
     >
       <div className="container cs-overview__grid">
         <div className="cs-overview__narrative" data-reveal="true">
-          <span className="eyebrow">01 / PROJECT OVERVIEW</span>
+          <span className="eyebrow">01 / Project overview</span>
           <h2 id="cs-overview-heading" className="display-h2 cs-overview__heading">
             {overview?.heading || 'Context & objectives'}
           </h2>
@@ -106,7 +106,7 @@ export function CaseStudyChallenge({ challenge }) {
       >
         <div className="cs-challenge__copy" data-reveal="true">
           <span className="eyebrow cs-eyebrow--warm">
-            {challenge.eyebrow || '02 / DESIGN OBJECTIVES'}
+            {challenge.eyebrow || '02 / Design objectives'}
           </span>
           <h2 id="cs-challenge-heading" className="display-h2 cs-challenge__heading">
             {challenge.heading}
@@ -199,7 +199,7 @@ export function CaseStudyApproach({ approach }) {
       >
         <div className="cs-approach__copy" data-reveal="true">
           <span className="eyebrow">
-            {approach.eyebrow || '03 / APPROACH & STRATEGY'}
+            {approach.eyebrow || '03 / Approach & strategy'}
           </span>
           <h2 id="cs-approach-heading" className="display-h2 cs-approach__heading">
             {approach.heading}
@@ -491,7 +491,7 @@ export function CaseStudyExperienceShowcase({ showcase }) {
       <div className="container cs-showcase__container">
         <header className="cs-showcase__header" data-reveal="true">
           <span className="eyebrow">
-            {showcase.eyebrow || '04 / PRODUCT EXPERIENCE'}
+            {showcase.eyebrow || '04 / Product experience'}
           </span>
           <h2 id="cs-showcase-heading" className="display-h2 cs-showcase__heading">
             {showcase.heading || 'Crafted interface & interaction'}
@@ -589,7 +589,7 @@ export function CaseStudyFeatures({ features }) {
       <div className="container cs-features__grid">
         <header className="cs-features__intro" data-reveal="true">
           <span className="eyebrow">
-            {features.eyebrow || '05 / FEATURES & FUNCTIONALITY'}
+            {features.eyebrow || '05 / Features & functionality'}
           </span>
           <h2 id="cs-features-heading" className="display-h2 cs-features__heading">
             {features.heading || 'Engineered for everyday usability'}
@@ -642,7 +642,7 @@ export function CaseStudyDesignSystem({ designSystem }) {
       <div className="container">
         <header className="cs-design-system__header" data-reveal="true">
           <span className="eyebrow">
-            {designSystem.eyebrow || '06 / DESIGN SYSTEM'}
+            {designSystem.eyebrow || '06 / Design system'}
           </span>
           <h2 id="cs-ds-heading" className="display-h2 cs-design-system__heading">
             {designSystem.heading || 'Visual direction & tokens'}
@@ -745,7 +745,7 @@ export function CaseStudyTechStack({ techStack }) {
       <div className="container">
         <header className="cs-tech__header" data-reveal="true">
           <span className="eyebrow">
-            {techStack.eyebrow || '07 / TECHNOLOGY STACK'}
+            {techStack.eyebrow || '07 / Technology stack'}
           </span>
           <h2 id="cs-tech-heading" className="display-h2 cs-tech__heading">
             {techStack.heading || 'Tools & architecture'}
@@ -824,7 +824,7 @@ export function CaseStudyOutcome({ outcome }) {
       >
         <div className="cs-outcome__copy" data-reveal="true">
           <span className="eyebrow eyebrow--on-dark">
-            {outcome.eyebrow || '08 / PROJECT OUTCOME'}
+            {outcome.eyebrow || '08 / Project outcome'}
           </span>
           <h2 id="cs-outcome-heading" className="display-h2 cs-outcome__heading">
             {outcome.heading}
@@ -875,14 +875,14 @@ export function CaseStudyOutcome({ outcome }) {
    ========================================================================== */
 export function WorkClosingCta({ content }) {
   const hasEyebrow = content?.eyebrow !== null;
-  const eyebrow = content?.eyebrow || 'START A CONVERSATION';
+  const eyebrow = content?.eyebrow || 'Start a conversation';
   const title = content?.title || 'Have something worth building?';
   const description =
     content?.description ||
     'Tell us what you are building or trying to simplify. We will respond with practical perspective on design, architecture, and scope.';
-  const primaryLabel = content?.primaryCta?.label || 'Start a Project';
+  const primaryLabel = content?.primaryCta?.label || 'Start a project';
   const primaryHref = content?.primaryCta?.href || '/contact';
-  const secondaryLabel = content?.secondaryCta?.label || 'View Our Work';
+  const secondaryLabel = content?.secondaryCta?.label || 'View our work';
   const secondaryHref = content?.secondaryCta?.href || '/work';
   const secondaryAsLink = content?.secondaryVariant === 'link';
 

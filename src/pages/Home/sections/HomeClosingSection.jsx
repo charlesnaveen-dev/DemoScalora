@@ -27,7 +27,7 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
             <p className="home-closing__subtext">{homeClosingContent.subtext}</p>
 
             <div className="home-closing__composer">
-              <span className="home-closing__composer-label">Focus Area</span>
+              <span className="home-closing__composer-label">Focus area</span>
               <div
                 className="home-closing__topics"
                 role="group"
@@ -68,7 +68,7 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
             </div>
 
             <div className="home-closing__channels">
-              <span className="home-closing__channels-label">Direct Channels</span>
+              <span className="home-closing__channels-label">Direct channels</span>
               <a href={`mailto:${siteConfig.email}`} className="home-closing__channel">
                 <Mail size={16} aria-hidden="true" />
                 <span>{siteConfig.email}</span>

@@ -38,7 +38,6 @@
   font-size: clamp(2rem, 1.35rem + 2.3vw, 3.35rem);
   line-height: 1.06;
   letter-spacing: var(--tracking-display);
-  text-transform: lowercase;
   color: var(--ink-primary);
   text-wrap: balance;
 }
@@ -241,7 +240,6 @@
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
 }
 
 .sw-slide__index {
@@ -303,7 +301,6 @@
   font-weight: var(--weight-display);
   line-height: 1.03;
   letter-spacing: var(--tracking-display);
-  text-transform: lowercase;
 }
 
 .sw-slide--hutomate .sw-slide__title {
@@ -353,7 +350,6 @@
   font-size: 0.9375rem;
   font-weight: var(--weight-cta);
   letter-spacing: var(--tracking-cta);
-  text-transform: lowercase;
   white-space: nowrap;
   touch-action: manipulation;
   transition:

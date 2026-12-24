@@ -46,19 +46,19 @@ function adaptConceptProject(concept, idx) {
       ],
     },
     challenge: {
-      eyebrow: '02 / THE PROBLEM',
+      eyebrow: '02 / The problem',
       heading: 'Operational bottleneck addressed',
       description: concept.challenge,
     },
     approach: {
-      eyebrow: '03 / THE SOLUTION',
+      eyebrow: '03 / The solution',
       heading: 'Proposed system architecture',
       description: concept.solution,
       pillars: concept.deliverables || [],
     },
     techStack: concept.techStack?.length
       ? {
-          eyebrow: '04 / TECHNOLOGY STACK',
+          eyebrow: '04 / Technology stack',
           heading: 'Recommended tools & layers',
           groups: [
             {
@@ -69,7 +69,7 @@ function adaptConceptProject(concept, idx) {
         }
       : null,
     outcome: {
-      eyebrow: '05 / CONCLUSION',
+      eyebrow: '05 / Conclusion',
       heading: 'Built as a blueprint for scalable execution.',
       summary: concept.architecture || concept.solution,
     },
@@ -85,7 +85,7 @@ function CaseStudyNotFound() {
       />
       <div className="container">
         <div className="case-study-not-found__inner">
-          <span className="eyebrow eyebrow--amber">404 / CASE STUDY NOT FOUND</span>
+          <span className="eyebrow eyebrow--amber">404 / Case study not found</span>
           <h1 className="display-h1">This case study doesn&apos;t exist.</h1>
           <p className="lead-text case-study-not-found__desc">
             The project page you requested may have moved or is not currently published.

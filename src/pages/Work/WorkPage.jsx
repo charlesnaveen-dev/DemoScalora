@@ -50,7 +50,7 @@ export default function WorkPage() {
       >
         <div className="container work-header__inner">
           {hero.eyebrow && (
-            <span className="work-header__eyebrow" data-work-header-item>
+            <span className="eyebrow" data-work-header-item>
               <span className="work-header__eyebrow-dot" aria-hidden="true" />
               <span>{hero.eyebrow}</span>
             </span>

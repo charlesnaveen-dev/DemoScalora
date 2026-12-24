@@ -722,12 +722,12 @@ export const conceptProjects = [
 
 export const homeContent = {
   hero: {
-    eyebrow: 'CREATIVE TECHNOLOGY STUDIO',
+    eyebrow: 'Creative technology studio',
     headline: 'Building solutions that move business forward.',
     subheadline:
       'Websites, software and automation for teams that want to grow without the busywork.',
-    primaryCta: { label: 'See Our Work', href: '/work' },
-    secondaryCta: { label: 'Start a Project', href: '/contact' },
+    primaryCta: { label: 'See our work', href: '/work' },
+    secondaryCta: { label: 'Start a project', href: '/contact' },
     trustLine:
       'Now booking projects for January 2027 · Founder-led · Replies within 24 hours',
     servicesStrip: {
@@ -743,7 +743,7 @@ export const homeContent = {
     },
   },
   intro: {
-    eyebrow: '01 / THE STUDIO',
+    eyebrow: '01 / The studio',
     headline: 'Digital systems built to work in the real world.',
     body: 'Most businesses outgrow their tools long before they outgrow their ambition. Disconnected spreadsheets, slow websites, and rigid off-the-shelf software quietly drain time every day. SCALAROW brings design, software engineering, and automation under one roof so your digital foundation supports where you are going next.',
     highlights: [
@@ -753,7 +753,7 @@ export const homeContent = {
     ],
   },
   approach: {
-    eyebrow: '05 / OUR APPROACH',
+    eyebrow: '05 / Our approach',
     headline: 'Clear scope. Clean execution.',
     subheadline:
       'How we take digital challenges from ambiguity to dependable production.',
@@ -785,7 +785,7 @@ export const homeContent = {
     ],
   },
   whyWorkWithUs: {
-    eyebrow: '06 / WHY SCALAROW',
+    eyebrow: '06 / Why SCALAROW',
     headline: 'Built for clarity, not complexity.',
     quote:
       'Good technology should feel quiet. When your website loads instantly, your app feels intuitive, and your workflows run without supervision, your team can focus on the work that matters.',
@@ -813,10 +813,10 @@ export const homeContent = {
     ],
   },
   enquiryCta: {
-    eyebrow: 'READY WHEN YOU ARE',
+    eyebrow: 'Ready when you are',
     headline: 'Have a project, bottleneck, or idea in mind?',
     body: "Tell us what you're trying to build or simplify. We'll respond with a clear, honest perspective on scope, timeline, and next steps.",
-    primaryCta: { label: "Let's Talk", href: '/contact' },
-    secondaryCta: { label: 'View Concept Projects', href: '/work' },
+    primaryCta: { label: "Let's talk", href: '/contact' },
+    secondaryCta: { label: 'View concept projects', href: '/work' },
   },
 };

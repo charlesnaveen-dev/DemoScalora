@@ -7,10 +7,10 @@
   justify-content: center;
   min-height: min(calc(100vh - var(--header-height)), 760px);
   min-height: min(calc(100svh - var(--header-height)), 760px);
-  background-color: #FAFAF8;
-  color: #15171A;
+  background-color: var(--bg-warm);
+  color: var(--ink-primary);
   padding-block: clamp(2.5rem, 5svh, 4rem);
-  border-block-end: 1px solid rgba(21, 23, 26, 0.09);
+  border-block-end: 1px solid var(--rule-light);
   overflow: hidden;
   isolation: isolate;
 }
@@ -93,12 +93,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #464D59;
+  font-family: var(--font-display);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-body-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--ink-secondary);
   margin-block-end: 20px;
 }
 
@@ -107,17 +106,17 @@
   inline-size: 6px;
   block-size: 6px;
   border-radius: 50%;
-  background-color: #FF9F1C;
+  background-color: var(--brand-orange);
   flex-shrink: 0;
 }
 
 .centred-hero__title {
-  font-family: 'General Sans', 'Satoshi', 'Inter', system-ui, sans-serif;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
   font-size: clamp(2.5rem, 1.4rem + 3.4vw, 4.65rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  color: #15171A;
+  color: var(--ink-primary);
   text-wrap: balance;
   margin: 0;
 }
@@ -131,16 +130,16 @@
 }
 
 .centred-hero__period {
-  color: #FF9F1C;
+  color: var(--brand-orange);
 }
 
 .centred-hero__sub {
   margin-block-start: 24px;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
   font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
   line-height: 1.5;
-  color: #3E4552;
+  color: var(--ink-secondary);
   max-inline-size: 40ch;
   text-wrap: balance;
 }
@@ -169,21 +168,20 @@
   max-inline-size: 100%;
   padding: 0.78rem 1.75rem;
   border-radius: var(--radius-pill);
-  border: 1.5px solid #FF9F1C;
-  background-color: #FF9F1C;
-  color: #15171A;
+  border: 1.5px solid var(--brand-orange);
+  background-color: var(--brand-orange);
+  color: var(--ink-primary);
   font-family: var(--font-display);
   font-size: 0.96875rem;
   font-weight: var(--weight-cta);
   letter-spacing: var(--tracking-cta);
-  text-transform: lowercase;
   box-shadow: 0 12px 28px -12px rgba(255, 159, 28, 0.5);
   transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.28s var(--ease-out-expo), box-shadow 0.22s ease;
 }
 
 .centred-hero__cta-primary:hover {
-  background-color: #FFAE3F;
-  border-color: #FFAE3F;
+  background-color: var(--brand-orange-warm);
+  border-color: var(--brand-orange-warm);
   box-shadow: 0 16px 32px -12px rgba(255, 159, 28, 0.62);
   transform: translateY(-1.5px);
 }
@@ -197,20 +195,19 @@
   max-inline-size: 100%;
   padding: 0.78rem 1.5rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(21, 23, 26, 0.22);
-  background-color: rgba(250, 250, 248, 0.88);
-  color: #15171A;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--bg-warm);
+  color: var(--ink-primary);
   font-family: var(--font-display);
   font-size: 0.96875rem;
   font-weight: var(--weight-cta);
   letter-spacing: var(--tracking-cta);
-  text-transform: lowercase;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .centred-hero__cta-secondary:hover {
-  border-color: #15171A;
-  background-color: rgba(21, 23, 26, 0.05);
+  border-color: var(--ink-primary);
+  background-color: rgba(14, 17, 22, 0.05);
 }
 
 @media (max-width: 480px) {
@@ -228,9 +225,9 @@
 
 .centred-hero__trust {
   margin-block-start: 28px;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: var(--weight-body-medium);
   line-height: 1.5;
   color: var(--ink-muted);
   max-inline-size: min(100%, 38rem);
@@ -242,7 +239,7 @@
   inline-size: 6px;
   block-size: 6px;
   border-radius: 50%;
-  background-color: #FF9F1C;
+  background-color: var(--brand-orange);
   vertical-align: middle;
   margin-inline-end: 0.5rem;
   transform: translateY(-0.08em);

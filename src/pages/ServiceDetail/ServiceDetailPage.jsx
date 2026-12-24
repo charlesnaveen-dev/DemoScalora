@@ -316,7 +316,7 @@ export default function ServiceDetailPage() {
       <div className="service-not-found">
         <SeoHead route="/404" title="Service Not Found | SCALAROW" />
         <div className="container service-not-found__inner">
-          <span className="eyebrow eyebrow--amber">404 / SERVICE NOT FOUND</span>
+          <span className="eyebrow eyebrow--amber">404 / Service not found</span>
           <h1 className="display-h1 service-not-found__title">
             We couldn&apos;t find that service page.
           </h1>
@@ -326,7 +326,7 @@ export default function ServiceDetailPage() {
           <div className="service-not-found__actions">
             <MagneticButton as={Link} to="/" className="btn btn--primary">
               <ArrowLeft size={16} aria-hidden="true" />
-              Back to Home
+              Back to home
             </MagneticButton>
           </div>
         </div>
@@ -417,7 +417,7 @@ export default function ServiceDetailPage() {
         >
           <div className="container">
             <div className="sd-section-head" data-reveal>
-              <span className="eyebrow eyebrow--amber">04 / our work</span>
+              <span className="eyebrow eyebrow--amber">04 / Our work</span>
               <h2
                 id={`sd-work-heading-${service.slug}`}
                 className="display-h2 sd-section-head__title"
@@ -506,7 +506,7 @@ export default function ServiceDetailPage() {
       >
         <div className="container sd-faq__grid">
           <div className="sd-faq__intro" data-reveal>
-            <span className="eyebrow">05 / frequently asked questions</span>
+            <span className="eyebrow">05 / Frequently asked questions</span>
             <h2
               id={`sd-faq-heading-${service.slug}`}
               className="display-h2 sd-section-head__title"
@@ -582,11 +582,11 @@ export default function ServiceDetailPage() {
           </div>
           <div className="sd-cta__actions">
             <MagneticButton as={Link} to="/contact" className="btn btn--primary">
-              <span>{cta?.primaryLabel || 'Start a Conversation'}</span>
+              <span>{cta?.primaryLabel || 'Start a conversation'}</span>
               <ArrowRight size={17} aria-hidden="true" />
             </MagneticButton>
             <MagneticButton as={Link} to="/work" className="btn btn--outline-dark">
-              View Our Work
+              View our work
             </MagneticButton>
           </div>
         </div>

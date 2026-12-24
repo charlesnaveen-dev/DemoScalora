@@ -129,7 +129,6 @@
   font-size: clamp(3rem, 1.4rem + 8vw, 8.75rem);
   line-height: 0.92;
   letter-spacing: -0.045em;
-  text-transform: lowercase;
   color: var(--ink-primary);
   transform-origin: center center;
   will-change: transform;
@@ -172,9 +171,9 @@
 }
 
 /* ==========================================================================
-   TABLET & MOBILE ADAPTATIONS (< 960px)
+   MOBILE ADAPTATIONS (< 768px)
    ========================================================================== */
-@media (max-width: 959px) {
+@media (max-width: 767px) {
   .wtb-bridge-word--why {
     font-size: clamp(4.1rem, 22vw, 7.5rem);
   }

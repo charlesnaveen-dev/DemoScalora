@@ -18,7 +18,7 @@ export default function ProjectNavigation({ nextProject }) {
         {nextProject ? (
           <div className="cs-next-nav__grid" data-reveal="true">
             <div className="cs-next-nav__copy">
-              <span className="eyebrow">NEXT CASE STUDY</span>
+              <span className="eyebrow">Next case study</span>
 
               <div className="cs-next-nav__meta">
                 {nextProject.number && (
@@ -58,13 +58,13 @@ export default function ProjectNavigation({ nextProject }) {
                   to={`/work/${nextProject.slug}`}
                   className="cs-next-nav__cta"
                 >
-                  <span>View Case Study</span>
+                  <span>View case study</span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
 
                 <Link to="/work" className="cs-next-nav__all">
                   <ArrowLeft size={15} aria-hidden="true" />
-                  <span>All Work</span>
+                  <span>All work</span>
                 </Link>
               </div>
             </div>
@@ -90,7 +90,7 @@ export default function ProjectNavigation({ nextProject }) {
         ) : (
           <div className="cs-next-nav__solo" data-reveal="true">
             <div>
-              <span className="eyebrow">CONTINUE EXPLORING</span>
+              <span className="eyebrow">Continue exploring</span>
               <h2 className="display-h3 cs-next-nav__solo-title">
                 Explore SCALAROW&apos;s capabilities and studio practice
               </h2>
@@ -99,10 +99,10 @@ export default function ProjectNavigation({ nextProject }) {
             <div className="cs-next-nav__solo-links">
               <Link to="/work" className="btn btn--outline">
                 <ArrowLeft size={16} aria-hidden="true" />
-                <span>Back to Work</span>
+                <span>Back to work</span>
               </Link>
               <Link to="/contact" className="btn btn--dark">
-                <span>Start a Project</span>
+                <span>Start a project</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>

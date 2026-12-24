@@ -54,7 +54,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
 }
 
 .project-badge-pillar {
@@ -69,7 +68,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
 }
 
 .project-hero__title {
@@ -117,7 +115,6 @@
   font-size: var(--text-eyebrow);
   font-weight: 500;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: lowercase;
   color: var(--ink-muted);
 }
 

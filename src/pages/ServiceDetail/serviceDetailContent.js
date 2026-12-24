@@ -22,8 +22,35 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     hero: {
       headline: 'Websites designed around your business, not the other way around.',
+      accentWord: 'business',
       description:
         'We take the time to understand your business, your customers, and what you need from your website. From business websites and landing pages to online stores, we build clear, dependable sites that make it easy for people to trust you and get in touch.',
+      cards: [
+        {
+          label: 'Design',
+          statement: 'Look credible',
+          description: 'Make a strong first impression',
+          tone: 'white',
+        },
+        {
+          label: 'Speed',
+          statement: 'Loads fast',
+          description: 'Keep visitors from leaving',
+          tone: 'orange',
+        },
+        {
+          label: 'SEO',
+          statement: 'Get found',
+          description: 'Built for search',
+          tone: 'black',
+        },
+        {
+          label: 'Leads',
+          statement: 'Turn visits into enquiries',
+          description: 'Clear calls to action',
+          tone: 'teal',
+        },
+      ],
     },
     whatWeOffer: {
       introduction:
@@ -208,7 +235,7 @@ export const SERVICE_DETAIL_CONTENT = {
       headline: 'Ready to build a website that works for your business?',
       description:
         'Tell us about what you need to launch or improve. We will reply with practical next steps, a realistic timeline, and a clear estimate.',
-      primaryLabel: 'Discuss Your Website',
+      primaryLabel: 'Discuss your website',
     },
   },
 
@@ -222,8 +249,35 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     hero: {
       headline: 'Applications built around how your customers and teams actually work.',
+      accentWord: 'actually',
       description:
         'Whether you need a customer portal, a web platform, or a mobile app, we design around the way you deliver your services. The result is an intuitive product that makes everyday tasks easier for people to access, complete, and manage.',
+      cards: [
+        {
+          label: 'Platforms',
+          statement: 'iOS and Android',
+          description: 'Reach customers on both',
+          tone: 'white',
+        },
+        {
+          label: 'Engage',
+          statement: 'Stay in their pocket',
+          description: 'Timely notifications',
+          tone: 'orange',
+        },
+        {
+          label: 'Easy',
+          statement: 'Simple to use',
+          description: 'Less friction, more action',
+          tone: 'black',
+        },
+        {
+          label: 'Growth',
+          statement: 'Ready to scale',
+          description: 'Add features as you grow',
+          tone: 'teal',
+        },
+      ],
     },
     whatWeOffer: {
       introduction:
@@ -399,7 +453,7 @@ export const SERVICE_DETAIL_CONTENT = {
       headline: 'Planning an app or portal for your customers or team?',
       description:
         'Share what you want people to be able to do. We will help you narrow the right first release and outline realistic timelines.',
-      primaryLabel: 'Discuss Your App Idea',
+      primaryLabel: 'Discuss your app idea',
     },
   },
 
@@ -413,8 +467,35 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     hero: {
       headline: 'Custom software shaped around the way your business operates.',
+      accentWord: 'operates',
       description:
         'When standard tools force your team into awkward workarounds, we build software around your specific workflows, rules, and reporting needs. Having the right system in place helps you coordinate work clearly and manage day-to-day operations more effectively.',
+      cards: [
+        {
+          label: 'Research',
+          statement: 'Know your users',
+          description: 'Design around real needs',
+          tone: 'white',
+        },
+        {
+          label: 'Flow',
+          statement: 'Fewer drop-offs',
+          description: 'Clear, simple journeys',
+          tone: 'orange',
+        },
+        {
+          label: 'Prototype',
+          statement: 'See it before you build',
+          description: 'Clickable previews',
+          tone: 'black',
+        },
+        {
+          label: 'Brand',
+          statement: 'Look consistent',
+          description: 'One design system',
+          tone: 'teal',
+        },
+      ],
     },
     whatWeOffer: {
       introduction:
@@ -599,7 +680,7 @@ export const SERVICE_DETAIL_CONTENT = {
       headline: 'Outgrowing spreadsheets and rigid software?',
       description:
         'Tell us which part of your operations feels hardest to manage. We will help map a practical first step tailored to your team.',
-      primaryLabel: 'Discuss Your System',
+      primaryLabel: 'Discuss your system',
     },
   },
 
@@ -613,8 +694,35 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     hero: {
       headline: 'Connected processes that take repetitive admin off your team’s plate.',
+      accentWord: 'repetitive',
       description:
         'We map out your everyday tasks and connect the tools your business already relies on, from enquiries and CRM updates to billing and follow-ups. Automating routine handoffs reduces manual work, keeps details consistent, and makes operations easier to oversee.',
+      cards: [
+        {
+          label: 'Leads',
+          statement: 'Reply to leads faster',
+          description: 'Instant responses',
+          tone: 'white',
+        },
+        {
+          label: 'Billing',
+          statement: 'Get paid faster',
+          description: 'Auto invoices and reminders',
+          tone: 'orange',
+        },
+        {
+          label: 'CRM',
+          statement: 'No more copy-paste',
+          description: 'Records update themselves',
+          tone: 'black',
+        },
+        {
+          label: 'Follow-ups',
+          statement: 'Fewer missed follow-ups',
+          description: 'Sent on time',
+          tone: 'teal',
+        },
+      ],
     },
     whatWeOffer: {
       introduction:
@@ -798,7 +906,7 @@ export const SERVICE_DETAIL_CONTENT = {
       headline: 'Ready to stop copying the same details by hand?',
       description:
         'Show us one workflow that drains your week. We will outline how it can run smoothly in the background and what it takes to set up.',
-      primaryLabel: 'Discuss Your Workflow',
+      primaryLabel: 'Discuss your workflow',
     },
   },
 
@@ -812,8 +920,35 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     hero: {
       headline: 'Practical AI built to solve real problems across your business.',
+      accentWord: 'real',
       description:
         'Instead of adding AI for show, we focus on areas where it makes a measurable difference to your team and customers. From answering routine enquiries and sorting incoming requests to surfacing information from your own records, our tools help you work faster with confidence.',
+      cards: [
+        {
+          label: 'Support',
+          statement: 'Answers any hour',
+          description: 'AI chat assistant',
+          tone: 'white',
+        },
+        {
+          label: 'Documents',
+          statement: 'Less manual reading',
+          description: 'Key details pulled out',
+          tone: 'orange',
+        },
+        {
+          label: 'Insights',
+          statement: 'Decide with clarity',
+          description: 'Patterns in your data',
+          tone: 'black',
+        },
+        {
+          label: 'Team',
+          statement: 'More time for real work',
+          description: 'Routine tasks handled',
+          tone: 'teal',
+        },
+      ],
     },
     whatWeOffer: {
       introduction:
@@ -997,7 +1132,7 @@ export const SERVICE_DETAIL_CONTENT = {
       headline: 'Curious where AI can genuinely help your team?',
       description:
         'Share one time-consuming task involving documents, enquiries, or internal answers. We will give you an honest view on whether AI is the right fit.',
-      primaryLabel: 'Discuss an AI Use Case',
+      primaryLabel: 'Discuss an AI use case',
     },
   },
 
@@ -1011,8 +1146,35 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     hero: {
       headline: 'Help the right customers find your business and take action.',
+      accentWord: 'right',
       description:
         'A strong online presence depends on being easy to discover and effortless to use once visitors arrive. By combining clear search foundations, smoother website performance, and practical conversion improvements, we help you attract relevant visitors and turn more visits into enquiries.',
+      cards: [
+        {
+          label: 'Search',
+          statement: 'Show up when it counts',
+          description: 'SEO and ads',
+          tone: 'white',
+        },
+        {
+          label: 'Social',
+          statement: 'Stay remembered',
+          description: 'Consistent content',
+          tone: 'orange',
+        },
+        {
+          label: 'Leads',
+          statement: 'Better enquiries',
+          description: 'Targeted campaigns',
+          tone: 'black',
+        },
+        {
+          label: 'Reports',
+          statement: 'Know what works',
+          description: 'Clear monthly numbers',
+          tone: 'teal',
+        },
+      ],
     },
     whatWeOffer: {
       introduction:
@@ -1196,7 +1358,7 @@ export const SERVICE_DETAIL_CONTENT = {
       headline: 'Want more of the right visitors to get in touch?',
       description:
         'Send us your website link and tell us what you want to improve. We will point out practical next steps clearly and honestly.',
-      primaryLabel: 'Discuss Your Website',
+      primaryLabel: 'Discuss your website',
     },
   },
 };

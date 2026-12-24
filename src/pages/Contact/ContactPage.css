@@ -22,10 +22,9 @@
 
 .contact-eyebrow {
   font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
   color: var(--accent-teal-text);
 }
 
@@ -188,7 +187,7 @@
   color: var(--ink-on-dark);
   font-family: var(--font-display);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: var(--weight-cta);
   letter-spacing: var(--tracking-cta);
   cursor: pointer;
   touch-action: manipulation;
@@ -216,7 +215,7 @@
 }
 
 .contact-submit-btn:hover {
-  background-color: #1a2029;
+  background-color: var(--bg-dark-elevated);
   border-color: var(--brand-teal);
 }
 
@@ -267,7 +266,6 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .contact-confirmation__desc {
@@ -294,7 +292,6 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-muted);
 }
 
@@ -323,7 +320,7 @@
   color: var(--ink-primary);
   font-family: var(--font-display);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: var(--weight-cta);
   letter-spacing: var(--tracking-cta);
   transition: background-color 0.2s ease;
 }

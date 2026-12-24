@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SeoHead from '../../components/SeoHead/SeoHead';
-import CentredHero from '../../components/CentredHeroExploration/CentredHero';
+import HomeHero from './sections/HomeHero';
 import {
   prefersReducedMotion,
   scheduleScrollTriggerRefresh,
@@ -36,27 +36,26 @@ export default function HomePage({ deferHeroEntrance = false }) {
       // mode: 'desktop' | 'mobile-sticky' | 'fallback'
       const isDesktop = mode === 'desktop';
       const isMobileSticky = mode === 'mobile-sticky';
-      const workEl = transitionEl.querySelector('#selected-work');
-      const heroStack = transitionEl.querySelector('.centred-hero__stack');
-      const heroVisualSvg = transitionEl.querySelector('.hero-editorial-svg');
-      const heroGrain = transitionEl.querySelector('.centred-hero__grain');
-      const heroStrip = transitionEl.querySelector('.centred-hero__bottom');
+      const heroEl = transitionEl.querySelector('.home-hero');
+      const heroContent = transitionEl.querySelector('.home-hero__content');
+      const heroGrid = transitionEl.querySelector('.home-hero__grid');
+      const heroStrip = transitionEl.querySelector('.home-hero__services');
 
-      if (!workEl) return;
+      if (!heroEl) return;
 
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: workEl,
-          start: 'top bottom',
-          end: 'top top',
+          trigger: transitionEl,
+          start: 'top top',
+          end: () => `+=${Math.max(heroEl.offsetHeight, 320)}`,
           scrub: isMobileSticky ? 0.18 : 0.35,
           invalidateOnRefresh: true,
         },
       });
 
-      if (heroGrain) {
+      if (heroGrid) {
         tl.to(
-          heroGrain,
+          heroGrid,
           {
             y: isDesktop ? -28 : isMobileSticky ? -22 : -12,
             duration: 0.85,
@@ -66,30 +65,14 @@ export default function HomePage({ deferHeroEntrance = false }) {
         );
       }
 
-      if (heroVisualSvg) {
+      if (heroContent) {
         tl.to(
-          heroVisualSvg,
+          heroContent,
           {
             ...(isMobileSticky
-              ? { yPercent: -16 }
-              : { y: isDesktop ? -78 : -32 }),
-            scale: isDesktop ? 0.955 : isMobileSticky ? 0.96 : 0.975,
-            opacity: isDesktop ? 0.2 : isMobileSticky ? 0.22 : 0.42,
-            duration: 0.82,
-            ease: 'none',
-          },
-          0
-        );
-      }
-
-      if (heroStack) {
-        tl.to(
-          heroStack,
-          {
-            ...(isMobileSticky
-              ? { yPercent: -22 }
-              : { y: isDesktop ? -134 : -48 }),
-            opacity: isDesktop ? 0.14 : isMobileSticky ? 0.16 : 0.32,
+              ? { yPercent: -20 }
+              : { y: isDesktop ? -120 : -44 }),
+            opacity: isDesktop ? 0.16 : isMobileSticky ? 0.18 : 0.34,
             duration: 0.78,
             ease: 'none',
           },
@@ -111,22 +94,12 @@ export default function HomePage({ deferHeroEntrance = false }) {
       }
     };
 
-    const heroFitsViewport = () => {
-      const heroEl = transitionEl.querySelector('.centred-hero');
+    const heroFillsViewport = () => {
+      const heroEl = transitionEl.querySelector('.home-hero');
       if (!heroEl) return false;
       const vh = window.innerHeight || document.documentElement.clientHeight;
       if (vh < 560) return false;
-      const containerEl = heroEl.querySelector('.centred-hero__container');
-      const bottomEl = heroEl.querySelector('.centred-hero__bottom');
-      const styles = window.getComputedStyle(heroEl);
-      const padTop = parseFloat(styles.paddingTop) || 0;
-      const padBottom = parseFloat(styles.paddingBottom) || 0;
-      const flowHeight =
-        padTop +
-        padBottom +
-        (containerEl ? containerEl.offsetHeight : heroEl.offsetHeight) +
-        (bottomEl ? bottomEl.offsetHeight : 0);
-      return flowHeight <= vh + 2;
+      return heroEl.offsetHeight >= vh - 2;
     };
 
     mm.add('(min-width: 960px) and (min-height: 740px)', () => {
@@ -152,14 +125,14 @@ export default function HomePage({ deferHeroEntrance = false }) {
 
       const evaluate = () => {
         if (!alive) return;
-        const nextSticky = isNarrowViewport && heroFitsViewport();
+        const nextSticky = isNarrowViewport && heroFillsViewport();
         if (nextSticky !== currentSticky) {
           mount(nextSticky);
           scheduleScrollTriggerRefresh();
         }
       };
 
-      mount(isNarrowViewport && heroFitsViewport());
+      mount(isNarrowViewport && heroFillsViewport());
 
       const onResize = () => {
         if (rafId !== null) return;
@@ -198,16 +171,7 @@ export default function HomePage({ deferHeroEntrance = false }) {
       <SeoHead route="/" />
 
       <div ref={transitionRef} className="home-hero-transition">
-        <CentredHero
-          bgVariant="none"
-          showEditorialVisual
-          deferEntrance={deferHeroEntrance}
-          showEyebrow={false}
-          showTrustLine={false}
-          showServicesStrip
-          showScrollIndicator
-          scrollTargetId="selected-work"
-        />
+        <HomeHero deferEntrance={deferHeroEntrance} />
         {/* Section 2: Our Work */}
         <SelectedWorkSection id="selected-work" />
       </div>

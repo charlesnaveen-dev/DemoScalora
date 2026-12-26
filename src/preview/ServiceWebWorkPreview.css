@@ -1,0 +1,745 @@
+/* ==========================================================================
+   SCALAROW — /services/web-development: 04 Our Work Preview (Isolated)
+   Pure solid surfaces, editorial typography, hairlines & proportions.
+   Zero gradients, zero grid textures, zero glows, zero decorative shapes.
+   ========================================================================== */
+
+.swwp-root {
+  min-block-size: 100dvb;
+  background-color: var(--bg-dark);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+.swwp-canvas {
+  overflow-x: clip;
+}
+
+/* Uniform 1280px container matching ServiceHowWeDeliver */
+.swwp-container {
+  max-inline-size: 1280px;
+}
+
+@media (max-width: 767px) {
+  .swwp-root {
+    --gutter: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Preview-Only Toolbar
+   -------------------------------------------------------------------------- */
+.swwp-toolbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 60;
+  background-color: rgba(250, 249, 245, 0.96);
+  border-block-end: 1px solid rgba(14, 17, 22, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.swwp-toolbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  inline-size: 100%;
+  max-inline-size: 1280px;
+  margin-inline: auto;
+  padding: 0.7rem var(--gutter);
+}
+
+.swwp-toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.swwp-toolbar__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background-color: var(--bg-dark);
+  color: var(--brand-orange);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.swwp-toolbar__name {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.swwp-toolbar__tabs {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 9999px;
+  background-color: #efeee8;
+  border: 1px solid rgba(14, 17, 22, 0.08);
+}
+
+.swwp-toolbar__tab {
+  min-block-size: 32px;
+  padding: 0.35rem 0.85rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.swwp-toolbar__tab:hover {
+  color: var(--ink-primary);
+}
+
+.swwp-toolbar__tab.is-active {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.swwp-toolbar__viewport {
+  gap: 0.25rem;
+}
+
+.swwp-toolbar__view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 34px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(14, 17, 22, 0.14);
+  background-color: #ffffff;
+  color: var(--ink-secondary);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.swwp-toolbar__view-btn:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.swwp-toolbar__view-btn.is-active {
+  background-color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: #ffffff;
+}
+
+.swwp-toolbar__note {
+  border-block-start: 1px solid rgba(14, 17, 22, 0.06);
+  background-color: #f4f3ee;
+}
+
+.swwp-toolbar__note p {
+  max-inline-size: 1280px;
+  margin-inline: auto;
+  padding: 0.42rem var(--gutter);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile 390px Frame Stage (Real iframe triggers authentic media queries)
+   -------------------------------------------------------------------------- */
+.swwp-device-stage {
+  display: grid;
+  place-items: start center;
+  padding: clamp(1.5rem, 4vw, 2.75rem) 1rem 3.5rem;
+  background-color: #171b22;
+  min-block-size: calc(100dvb - 110px);
+}
+
+.swwp-phone-frame {
+  inline-size: 100%;
+  max-inline-size: 390px;
+  border-radius: 26px;
+  background-color: #0b0d11;
+  padding: 10px;
+  box-shadow: 0 30px 64px -26px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.swwp-phone-frame__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 4px 10px;
+}
+
+.swwp-phone-frame__label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: 0.02em;
+}
+
+.swwp-phone-frame__iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: min(844px, calc(100dvb - 190px));
+  min-block-size: 640px;
+  border: 0;
+  border-radius: 18px;
+  background-color: #0e1116;
+}
+
+/* --------------------------------------------------------------------------
+   Previous Section Context: Bottom of 03 / How we deliver (#0E1116)
+   -------------------------------------------------------------------------- */
+.swwp-prev-hwd {
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem) clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.swwp-prev-hwd__grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 0.66fr);
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+.swwp-prev-hwd__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.swwp-prev-hwd__num {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: clamp(3.5rem, 6.2vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  color: var(--ink-on-dark);
+}
+
+.swwp-prev-hwd__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: min(100%, 12rem);
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+}
+
+.swwp-prev-hwd__muted {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.swwp-prev-hwd__track {
+  flex: 1;
+  block-size: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+  position: relative;
+}
+
+.swwp-prev-hwd__fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--brand-teal);
+}
+
+.swwp-prev-hwd__step-wrap {
+  position: relative;
+  padding-inline-start: clamp(2rem, 4vw, 3.25rem);
+}
+
+.swwp-prev-hwd__line {
+  position: absolute;
+  inset-block: -1.5rem 2.25rem;
+  inset-inline-start: 4px;
+  inline-size: 1px;
+  background-color: var(--brand-teal);
+}
+
+.swwp-prev-hwd__node {
+  position: absolute;
+  inset-block-start: 1.95rem;
+  inset-inline-start: 0.5px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 9999px;
+  background-color: var(--brand-orange);
+}
+
+.swwp-prev-hwd__card {
+  padding: clamp(1.35rem, 2.4vw, 1.95rem) clamp(1.25rem, 2.4vw, 2.1rem);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-dark-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.swwp-prev-hwd__meta {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--brand-aqua);
+}
+
+.swwp-prev-hwd__title {
+  margin-block-start: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.02rem + 0.6vw, 1.6rem);
+  font-weight: var(--weight-heading);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink-on-dark);
+}
+
+.swwp-prev-hwd__desc {
+  margin-block-start: 0.55rem;
+  font-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1.02rem);
+  line-height: 1.6;
+  color: #c2cbd7;
+  max-inline-size: 56ch;
+}
+
+.swwp-prev-hwd__note {
+  margin-block-start: 1.1rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-on-dark-muted);
+  max-inline-size: 56ch;
+}
+
+/* ==========================================================================
+   TARGET: 04 / Our work — Shared Editorial Structure
+   ========================================================================== */
+.swwp-work {
+  position: relative;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.swwp-work__inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Asymmetric editorial masthead aligned directly with the 3-card row */
+.swwp-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem 2rem;
+  align-items: end;
+  padding-block-end: clamp(1.5rem, 2.5vw, 2.15rem);
+  margin-block-end: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 960px) {
+  .swwp-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.5rem clamp(2rem, 4vw, 4rem);
+  }
+}
+
+.swwp-head__left {
+  display: grid;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.swwp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.2;
+}
+
+.swwp-eyebrow__dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 1.5px;
+  background-color: var(--brand-orange);
+  flex-shrink: 0;
+}
+
+.swwp-head__title {
+  text-wrap: balance;
+  max-inline-size: 16ch;
+}
+
+.swwp-head__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-block-end: 0.2rem;
+  min-inline-size: 0;
+}
+
+@media (min-width: 960px) {
+  .swwp-head__right {
+    align-items: flex-end;
+    text-align: end;
+  }
+}
+
+.swwp-head__intro {
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 0.94rem + 0.18vw, 1.09375rem);
+  line-height: 1.58;
+  max-inline-size: 40ch;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.swwp-head__count {
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Override only margin-top from ServiceDetailPage.css so masthead connects tightly */
+.swwp-work .swwp-grid {
+  margin-block-start: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2vw, 1.65rem);
+  align-items: stretch;
+}
+
+/* Keep .sd-project-card 90-95% unchanged: crisp white surface lifts cleanly off tinted/dark grounds */
+.swwp-work .sd-project-card {
+  background-color: #ffffff;
+}
+
+/* Quiet editorial continuation strip before 05 / FAQ */
+.swwp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-block-start: clamp(2rem, 3.5vw, 2.85rem);
+  padding-block-start: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+}
+
+.swwp-foot__next {
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   DIRECTION 1 — HORIZON BRIDGE (Default)
+   Dark #0E1116 continues seamlessly behind the masthead, then steps cleanly
+   into #FAFAF8 warm paper behind the lower 3-card showcase -> #FFFFFF FAQ.
+   ========================================================================== */
+.swwp-work--horizon-bridge {
+  background-color: var(--bg-warm);
+  padding-block: clamp(3.75rem, 6.2vw, 5.25rem) clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.swwp-work__dark-band {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 48%;
+  background-color: var(--bg-dark);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .swwp-work__dark-band {
+    block-size: 56%;
+  }
+}
+
+.swwp-work--horizon-bridge .swwp-head {
+  border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.swwp-work--horizon-bridge .swwp-eyebrow {
+  color: #e6ebf2;
+}
+
+.swwp-work--horizon-bridge .swwp-head__title {
+  color: var(--ink-on-dark);
+}
+
+.swwp-work--horizon-bridge .swwp-head__intro {
+  color: var(--ink-on-dark-muted);
+}
+
+.swwp-work--horizon-bridge .swwp-head__count {
+  color: var(--brand-orange);
+}
+
+.swwp-work--horizon-bridge .sd-project-card {
+  border-color: rgba(14, 17, 22, 0.1);
+  box-shadow: 0 22px 46px -28px rgba(14, 17, 22, 0.24);
+}
+
+.swwp-work--horizon-bridge .swwp-foot {
+  border-block-start: 1px solid rgba(14, 17, 22, 0.12);
+}
+
+.swwp-work--horizon-bridge .swwp-foot__label {
+  color: var(--ink-muted);
+}
+
+.swwp-work--horizon-bridge .swwp-foot__next {
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   DIRECTION 2 — AQUA CHAPTER (#E9FAF8)
+   Dedicated cool-aqua surface distinctly framing Our work between
+   #0E1116 (03 How we deliver) and #FFFFFF (05 FAQ).
+   ========================================================================== */
+.swwp-work--aqua-chapter {
+  background-color: var(--bg-aqua-soft);
+  border-block-start: 1px solid rgba(14, 17, 22, 0.08);
+  border-block-end: 1px solid rgba(11, 110, 101, 0.14);
+  padding-block: clamp(4rem, 6.8vw, 5.75rem) clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.swwp-work--aqua-chapter .swwp-head {
+  border-block-end: 1px solid rgba(11, 110, 101, 0.2);
+}
+
+.swwp-work--aqua-chapter .swwp-eyebrow {
+  color: var(--accent-teal-text);
+}
+
+.swwp-work--aqua-chapter .swwp-eyebrow__dot {
+  background-color: var(--brand-teal);
+}
+
+.swwp-work--aqua-chapter .swwp-head__title {
+  color: var(--ink-primary);
+}
+
+.swwp-work--aqua-chapter .swwp-head__intro {
+  color: var(--ink-secondary);
+}
+
+.swwp-work--aqua-chapter .swwp-head__count {
+  color: var(--accent-teal-text);
+}
+
+.swwp-work--aqua-chapter .sd-project-card {
+  border-color: rgba(11, 110, 101, 0.14);
+  box-shadow: 0 18px 38px -28px rgba(14, 17, 22, 0.16);
+}
+
+.swwp-work--aqua-chapter .swwp-foot {
+  border-block-start: 1px solid rgba(11, 110, 101, 0.18);
+}
+
+.swwp-work--aqua-chapter .swwp-foot__label {
+  color: var(--ink-secondary);
+}
+
+.swwp-work--aqua-chapter .swwp-foot__next {
+  color: var(--accent-teal-text);
+}
+
+/* ==========================================================================
+   DIRECTION 3 — OBSIDIAN GALLERY (#0E1116 Continuous Dark Chapter)
+   Zero seam after How we deliver; white project plates pop cleanly before FAQ.
+   ========================================================================== */
+.swwp-work--obsidian-gallery {
+  background-color: var(--bg-dark);
+  padding-block: clamp(3.75rem, 6.2vw, 5.25rem) clamp(2.5rem, 4.2vw, 3.5rem);
+}
+
+.swwp-work--obsidian-gallery .swwp-head {
+  border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.swwp-work--obsidian-gallery .swwp-work__inner::before {
+  content: '';
+  display: block;
+  inline-size: 100%;
+  block-size: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin-block-end: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.swwp-work--obsidian-gallery .swwp-eyebrow {
+  color: #e6ebf2;
+}
+
+.swwp-work--obsidian-gallery .swwp-head__title {
+  color: var(--ink-on-dark);
+}
+
+.swwp-work--obsidian-gallery .swwp-head__intro {
+  color: var(--ink-on-dark-muted);
+}
+
+.swwp-work--obsidian-gallery .swwp-head__count {
+  color: var(--brand-orange);
+}
+
+.swwp-work--obsidian-gallery .sd-project-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 52px -28px rgba(0, 0, 0, 0.52);
+}
+
+.swwp-work--obsidian-gallery .swwp-foot {
+  border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.swwp-work--obsidian-gallery .swwp-foot__label {
+  color: var(--ink-on-dark-muted);
+}
+
+.swwp-work--obsidian-gallery .swwp-foot__next {
+  color: var(--brand-orange);
+}
+
+/* --------------------------------------------------------------------------
+   Following Section Context: 05 / FAQ (#FFFFFF)
+   -------------------------------------------------------------------------- */
+.swwp-faq {
+  background-color: var(--bg-canvas);
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Rules (Zero horizontal overflow down to 360px/390px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .swwp-work .swwp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .swwp-work--horizon-bridge .swwp-work__dark-band {
+    block-size: 38%;
+  }
+}
+
+@media (max-width: 899px) {
+  .swwp-prev-hwd__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .swwp-prev-hwd__rail {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .swwp-prev-hwd__num {
+    font-size: 2.5rem;
+  }
+
+  .swwp-prev-hwd__progress {
+    flex: 1;
+    inline-size: auto;
+    max-inline-size: none;
+  }
+
+  .swwp-prev-hwd__step-wrap {
+    padding-inline-start: 1.75rem;
+  }
+
+  .swwp-prev-hwd__line {
+    inset-block: -0.75rem 2rem;
+    inset-inline-start: 3.5px;
+  }
+
+  .swwp-prev-hwd__node {
+    inset-block-start: 1.75rem;
+    inset-inline-start: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .swwp-work .swwp-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .swwp-toolbar__inner {
+    padding-block: 0.6rem;
+    gap: 0.6rem;
+  }
+
+  .swwp-toolbar__tabs {
+    order: 3;
+    inline-size: 100%;
+    justify-content: space-between;
+    border-radius: 10px;
+  }
+
+  .swwp-toolbar__tab {
+    flex: 1 1 auto;
+    padding-inline: 0.4rem;
+    font-size: 0.74rem;
+    text-align: center;
+  }
+
+  .swwp-work--horizon-bridge,
+  .swwp-work--aqua-chapter,
+  .swwp-work--obsidian-gallery {
+    padding-block: 2.75rem 2.25rem;
+  }
+
+  /* On mobile stacked cards, stop dark horizon cleanly behind the first card's image */
+  .swwp-work--horizon-bridge .swwp-work__dark-band {
+    block-size: 21%;
+  }
+
+  .swwp-head {
+    gap: 0.85rem;
+    padding-block-end: 1.25rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .swwp-head__right {
+    gap: 0.5rem;
+  }
+
+  .swwp-foot {
+    margin-block-start: 1.75rem;
+    padding-block-start: 0.95rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swwp-toolbar__tab,
+  .swwp-toolbar__view-btn {
+    transition: none;
+  }
+}

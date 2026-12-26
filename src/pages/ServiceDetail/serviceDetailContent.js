@@ -201,34 +201,34 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     faqs: [
       {
-        question: 'What does a web development project include?',
+        question: 'What is included in a website project?',
         answer:
-          'A typical project covers planning your page structure, visual design, building responsive pages for mobile and desktop, setting up contact forms and basic search setup, testing before launch, and handing over the live website with full ownership.',
+          'Page planning, visual design, responsive development for mobile and desktop, contact forms, basic search setup, testing and launch. You get full ownership of the finished website and guidance on managing it.',
       },
       {
         question: 'How much does a website cost?',
         answer:
-          'Cost depends on the number of pages, design needs, whether you need online selling or content editing tools, and any extra integrations. After a short discovery call, we share a clear fixed quote before any work begins.',
+          'It depends on the number of pages, the level of design, and whether you need online selling, content editing tools or integrations. After a short discovery call, we give you a fixed quote before any work begins.',
       },
       {
-        question: 'How long does a website project take?',
+        question: 'How long does it take to build a website?',
         answer:
-          'A focused business website or landing page usually takes around 2 to 4 weeks from kickoff to launch. Larger multi-page sites or online stores can take longer depending on features and when copy and images are ready.',
+          'A focused business website or landing page usually takes about 3 to 5 weeks from kickoff to launch. Larger sites and online stores take longer. Having your text and images ready early helps avoid delays.',
       },
       {
-        question: 'Can I request changes during development?',
+        question: 'Can I ask for changes while the website is being built?',
         answer:
-          'Yes. You review the structure, design, and working website at each stage, with room for feedback and revisions before launch. If a new feature falls outside the agreed scope, we explain the impact clearly before adding it.',
+          'Yes. You review the structure, design and working website, and can request revisions before launch. If a request goes beyond the agreed scope, we explain the effect on cost and timing before adding it.',
       },
       {
-        question: 'Do you provide support after launch?',
+        question: 'Will you help after the website goes live?',
         answer:
-          'Yes. We stay available after launch to help with any immediate tweaks, and we can also support ongoing content updates, new pages, or improvements whenever your business needs them.',
+          'Yes. We help with immediate fixes and adjustments after launch, and can also handle content updates, new pages and improvements as your business grows.',
       },
       {
         question: 'What do you need from me to get started?',
         answer:
-          'Just a brief idea of your business, the services or products you want to highlight, your goals for the site, and any existing branding, photos, or copy you already have. We can help organize and refine the rest together.',
+          'A short description of your business, the products or services you want to highlight, and what you want the website to achieve. Share any logo, photos or text you already have. We can help organise and refine the rest.',
       },
     ],
     cta: {
@@ -419,34 +419,34 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     faqs: [
       {
-        question: 'What does application development include?',
+        question: 'What is included in an application project?',
         answer:
-          'It covers planning the user journeys and first-release scope, designing the interface, building the web or mobile app, setting up user accounts and data storage, testing key flows, and supporting launch with full ownership handover.',
+          'Planning user journeys and the first release, designing the screens, building the web or mobile app, setting up user accounts and data storage, testing key actions, and launch support with full ownership handover.',
       },
       {
-        question: 'How much does an application cost?',
+        question: 'How much does an app cost?',
         answer:
-          'Application costs vary widely based on whether you need a web portal, mobile apps for one or both platforms, user roles, payments, or external connections. After scoping your core features, we provide a clear estimate before work starts.',
+          'It depends on whether you need a web app, iOS, Android or a combination, and on the user roles, payments and outside connections involved. We agree the core features first, then give you a clear estimate before work starts.',
       },
       {
-        question: 'How long does an application project take?',
+        question: 'How long does it take to build an app?',
         answer:
-          'A focused customer portal or first-version web app often takes 5 to 8 weeks. More complex web and mobile applications typically take longer and are delivered in planned milestones so you see working progress throughout.',
+          'A focused customer portal or first-version web app usually takes about 6 to 11 weeks. Larger web and mobile apps take longer and are delivered in planned stages, so you can see progress along the way.',
       },
       {
-        question: 'Can I request changes during development?',
+        question: 'Can I ask for changes during development?',
         answer:
-          'Yes. Because we share working progress at milestones, you can test flows and suggest refinements along the way. If a request changes the core scope, we talk through time and cost clearly before proceeding.',
+          'Yes. We share working progress at each milestone, so you can try it and suggest improvements. If a change affects the agreed scope, we discuss the extra time and cost before going ahead.',
       },
       {
-        question: 'Do you provide support after delivery?',
+        question: 'Will you support the app after launch?',
         answer:
-          'Yes. We support you through initial user rollout and offer ongoing care for bug fixes, platform updates, and new features as your users give feedback.',
+          'Yes. We support you through the first user rollout and offer ongoing care, including bug fixes, updates for new phone and platform releases, and new features.',
       },
       {
-        question: 'What do you need from me to get started?',
+        question: 'Do I need a detailed specification to get started?',
         answer:
-          'An outline of the problem the app should solve, who will use it, and the key actions they need to complete. Sketches or notes are helpful, though we can shape the flow together from a short conversation.',
+          'No. Tell us the problem the app should solve, who will use it and what they need to do. Sketches or notes help, but we can shape the screens and features with you.',
       },
     ],
     cta: {
@@ -646,34 +646,34 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     faqs: [
       {
-        question: 'What does custom software development include?',
+        question: 'What is included in a custom software project?',
         answer:
-          'It includes reviewing your current process, planning the screens and user roles, building the software and any required tool connections, checking data migration if needed, testing real workflows, and training your team during handover.',
+          'Reviewing your current process, planning screens and user roles, building the system and any connections to your other tools, moving existing data if needed, testing real tasks, and training your team at handover.',
       },
       {
         question: 'How much does custom software cost?',
         answer:
-          'Because custom software varies from focused internal tools to multi-department platforms, pricing depends on scope and integrations. After reviewing your workflow, we outline phased options with transparent pricing.',
+          'It depends on the size of the system, the number of user roles, the data to be moved and the tools to be connected. After reviewing your workflow, we set out phased options with clear pricing.',
       },
       {
         question: 'How long does a software project take?',
         answer:
-          'Focused internal tools often take 6 to 10 weeks, while larger multi-role platforms take longer. Starting with a clear first phase helps you get practical value sooner without disrupting everything at once.',
+          'A focused internal tool usually takes about 8 to 14 weeks. Larger systems used by several teams take longer. Starting with your biggest bottleneck lets you benefit from the first phase sooner.',
       },
       {
-        question: 'Can I request changes during development?',
+        question: 'Can I ask for changes during development?',
         answer:
-          'Yes. Regular check-ins let you review working screens and refine details as your team tests them. Larger scope additions are discussed clearly upfront so timelines and budgets stay predictable.',
+          'Yes. Regular check-ins let your team try working screens and refine the details. We discuss larger additions in advance, including their effect on timeline and budget.',
       },
       {
-        question: 'Do you provide support after delivery?',
+        question: 'Will you support the software after launch?',
         answer:
-          'Yes. We support your team through rollout and remain available for fixes, improvements, and future phases as your business grows or processes change.',
+          'Yes. We support your team through rollout and remain available for fixes, improvements and later phases as your processes change.',
       },
       {
-        question: 'What do you need from me to get started?',
+        question: 'Do we have to replace all our current tools at once?',
         answer:
-          'A walkthrough of how your team handles the process today—including any spreadsheets, tools, or examples you rely on—and a clear sense of what currently takes the most time or causes mistakes.',
+          'No. We can start with the part causing the most trouble and connect it to the tools you want to keep, where those tools allow it. To begin, simply show us how your team handles the work today.',
       },
     ],
     cta: {
@@ -872,34 +872,34 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     faqs: [
       {
-        question: 'What does business automation include?',
+        question: 'What can you automate for my business?',
         answer:
-          'It includes mapping your repetitive manual steps, simplifying the process, connecting the tools you already use, building safeguards and alerts, testing with real examples, and handing over a clear guide explaining how everything runs.',
+          'Repetitive work such as logging enquiries, sending acknowledgements and follow-ups, updating your CRM, onboarding new clients, and preparing draft invoices or payment reminders.',
       },
       {
         question: 'How much does business automation cost?',
         answer:
-          'Cost depends on how many workflows you want automated, the tools involved, and how complex the rules are. After a brief review of your current steps, we give you a clear quote focused on the highest-impact workflows first.',
+          'It depends on the number of workflows, the tools involved and how complex the rules are. After reviewing your current steps, we give you a clear quote, starting with the work that will save the most time.',
       },
       {
         question: 'How long does an automation project take?',
         answer:
-          'Focused automations such as lead routing or onboarding setup typically take 1 to 3 weeks from review to go-live. Multi-department workflows involving several tools take longer and are launched step by step.',
+          'A focused workflow, such as lead routing or client onboarding, usually takes about 2 to 4 weeks from review to go-live. Workflows spanning several teams or tools take longer and are launched step by step.',
       },
       {
-        question: 'Can I request changes during development?',
+        question: 'Will I need to replace the tools we already use?',
         answer:
-          'Yes. We review the mapped workflow together before building and adjust rules, messages, or routing as you test the working steps before go-live.',
+          'Usually not. We aim to connect the software you already rely on. We check early whether each tool can be connected, and tell you if one is a limitation.',
       },
       {
-        question: 'Do you provide support after delivery?',
+        question: 'What happens if an automation fails?',
         answer:
-          'Yes. We check early live runs with you and can help update or expand your workflows whenever your tools, pricing, or team processes change.',
+          'We build checks and alerts so your team is told when a connected tool has a problem or unexpected information arrives. After launch, we check early live runs with you and can update workflows as your processes change.',
       },
       {
         question: 'What do you need from me to get started?',
         answer:
-          'A list of the tools you currently use and a quick walkthrough of the repetitive task that slows your team down most. You do not need technical documentation to begin.',
+          'A list of the tools you use and a short walkthrough of the task that takes up the most time. You can adjust rules and messages as you test, and no technical documents are needed.',
       },
     ],
     cta: {
@@ -1098,34 +1098,34 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     faqs: [
       {
-        question: 'What does an AI solutions project include?',
+        question: 'What can AI help my business with?',
         answer:
-          'It includes confirming the right use case, organizing your approved documents and safety boundaries, building the assistant or document workflow, testing it on real examples, and handing over clear instructions for managing it.',
+          'Common uses include answering routine questions, searching your company documents, pulling key details from PDFs and emails, sorting enquiries, and drafting replies for your team to check. If a simpler tool fits better, we will say so.',
       },
       {
         question: 'How much does an AI solution cost?',
         answer:
-          'Cost depends on the complexity of the task, how many documents or systems are connected, and ongoing usage needs. We start with a focused, practical scope and share a clear quote before building.',
+          'It depends on the task, the documents and systems to be connected, and how heavily the tool will be used. AI services can also carry ongoing usage charges. We agree a focused scope and share a clear quote before building.',
       },
       {
         question: 'How long does an AI project take?',
         answer:
-          'A focused internal knowledge assistant or document-summary workflow typically takes 2 to 5 weeks from review to launch, depending on document readiness and testing needs.',
+          'A focused knowledge assistant or document-summary tool usually takes about 3 to 6 weeks. The timing depends mainly on how ready your documents are and how much testing is needed.',
       },
       {
-        question: 'Can I request changes during development?',
+        question: 'Can AI give wrong answers?',
         answer:
-          'Yes. During testing you can review sample answers, refine tone, tighten what the tool should or should not answer, and adjust handoff steps before your team or customers start using it.',
+          'Yes, any AI tool can make mistakes. We reduce the risk by limiting answers to your approved information, showing sources where possible, testing with real examples and keeping people in charge of sensitive decisions.',
       },
       {
-        question: 'Do you provide support after delivery?',
+        question: 'Is my business data kept private?',
         answer:
-          'Yes. We can help review real-world results after launch, update rules as your policies change, and refine responses whenever your team notices gaps.',
+          'We set up access controls so people see only what their role allows, and use business-grade settings designed to keep your data private. Before building, we go through which services will process your information.',
       },
       {
         question: 'What do you need from me to get started?',
         answer:
-          'A clear example of the repetitive question, search, or document task you want to speed up, plus sample files or guides. You do not need a large dataset to begin.',
+          'One clear example of a repetitive task you want to speed up, plus some sample files or guides. You do not need a large dataset. You can review sample answers and ask for changes before launch.',
       },
     ],
     cta: {
@@ -1324,34 +1324,34 @@ export const SERVICE_DETAIL_CONTENT = {
     },
     faqs: [
       {
-        question: 'What does digital growth include?',
+        question: 'What is included in digital growth?',
         answer:
-          'It includes reviewing how easily customers find and use your website, improving search foundations and page speed, refining landing pages and enquiry paths, setting up trustworthy tracking, and sharing a clear plan for next steps.',
+          'Improving search foundations, page speed, mobile usability, landing pages and enquiry forms, and setting up tracking so you can see which pages and sources bring enquiries.',
       },
       {
         question: 'How much does it cost?',
         answer:
-          'Cost depends on whether you need a one-time audit and cleanup or ongoing monthly improvements across more pages. We review your site first and propose a clear scope and price with no guesswork.',
+          'It depends on your website\'s size and condition, and whether you want a one-time audit and fixes or ongoing monthly work. We review your site first, then propose a clear scope and price.',
       },
       {
-        question: 'How long does it take to complete and see results?',
+        question: 'How soon will I see results?',
         answer:
-          'Most initial audits and website improvements take 2 to 4 weeks to implement. Usability and tracking improvements take effect straight away, while search visibility naturally builds over the following weeks and months.',
+          'The initial work usually takes about 3 to 6 weeks. Speed, usability and tracking changes take effect once published. Search visibility builds gradually over weeks and months.',
       },
       {
-        question: 'Can I request changes during the project?',
+        question: 'Can you guarantee a top ranking on Google?',
         answer:
-          'Yes. You review our priority action plan before we make changes, and we share updated page copy and layouts for feedback before publishing live.',
+          'No. Search engines decide rankings and no agency can honestly guarantee a position. We focus on clear pages, sound technical setup and easier enquiries, then track what changes.',
       },
       {
-        question: 'Do you provide support after delivery?',
+        question: 'Do I need a new website?',
         answer:
-          'Yes. After the initial improvements are live, we can review performance with you periodically and help build out new pages or refinements as your business goals shift.',
+          'Often not. Many improvements can be made on your existing site. If your current platform is holding you back, we will explain why before suggesting a rebuild.',
       },
       {
         question: 'What do you need from me to get started?',
         answer:
-          'Your website address, the services or customers you most want to attract, and access to any existing analytics or search tools you already use. We guide you through everything else.',
+          'Your website address, the services and customers you most want to attract, and access to any analytics or search tools you use. You will review our action plan before we make changes.',
       },
     ],
     cta: {

@@ -8,6 +8,17 @@ body:has(.service-detail-page) .page-main {
   padding-top: 0;
 }
 
+/* Uniform 20px side padding across all service page sections and navbar below 768px */
+@media (max-width: 767px) {
+  body:has(.service-detail-page) {
+    --gutter: 20px;
+  }
+
+  body:has(.service-detail-page) .site-header__inner {
+    padding-inline: 20px;
+  }
+}
+
 /* ==========================================================================
    Hero -> 01 What We Offer (Exact Homepage Sticky Parallax Transition)
    ========================================================================== */
@@ -315,7 +326,9 @@ body:has(.service-detail-page) .page-main {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 100%;
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .sd-project-card__media {
@@ -571,7 +584,7 @@ body:has(.service-detail-page) .page-main {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .sd-get__grid,
   .sd-process__grid,
   .sd-projects__grid {

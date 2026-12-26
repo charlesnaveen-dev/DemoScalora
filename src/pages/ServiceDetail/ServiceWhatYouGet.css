@@ -142,6 +142,7 @@
   letter-spacing: -0.02em;
   color: var(--ink-on-dark);
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .sd-wyg-card__desc {
@@ -153,6 +154,7 @@
   color: var(--ink-on-dark-muted);
   max-inline-size: 38ch;
   text-wrap: pretty;
+  overflow-wrap: break-word;
 }
 
 @media (hover: hover) {
@@ -188,7 +190,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .sd-wyg__grid {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;

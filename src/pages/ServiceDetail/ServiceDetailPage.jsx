@@ -343,7 +343,11 @@ export default function ServiceDetailPage() {
     cta,
   } = detailContent;
 
-  const workItems = resolveWorkShowcase(ourWork?.items);
+  const workItems =
+    service.slug === 'web-development'
+      ? resolveWorkShowcase(ourWork?.items)
+      : [];
+  const showOurWork = service.slug === 'web-development' && workItems.length > 0;
   const faqItems = faqs || [];
 
   const toggleFaq = (idx) => {
@@ -408,8 +412,8 @@ export default function ServiceDetailPage() {
         deliveryProcess={deliveryProcess}
       />
 
-      {/* 04 — Our Work */}
-      {workItems.length > 0 && (
+      {/* 04 — Our Work (Web Development only) */}
+      {showOurWork && (
         <section
           id="service-work"
           className="sd-projects"
@@ -498,7 +502,7 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
-      {/* 05 — Frequently Asked Questions (Exactly 6) */}
+      {/* Frequently Asked Questions (Exactly 6) */}
       <section
         id="service-faq"
         className="sd-faq"
@@ -506,7 +510,9 @@ export default function ServiceDetailPage() {
       >
         <div className="container sd-faq__grid">
           <div className="sd-faq__intro" data-reveal>
-            <span className="eyebrow">05 / Frequently asked questions</span>
+            <span className="eyebrow">
+              {showOurWork ? '05' : '04'} / Frequently asked questions
+            </span>
             <h2
               id={`sd-faq-heading-${service.slug}`}
               className="display-h2 sd-section-head__title"

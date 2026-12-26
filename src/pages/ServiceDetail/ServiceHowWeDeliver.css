@@ -259,6 +259,7 @@
   line-height: 1.22;
   letter-spacing: -0.025em;
   color: rgba(255, 255, 255, 0.44);
+  overflow-wrap: break-word;
   transition: color 0.3s ease;
 }
 
@@ -279,6 +280,7 @@
   color: rgba(169, 180, 194, 0.44);
   max-inline-size: 56ch;
   text-wrap: pretty;
+  overflow-wrap: break-word;
   transition: color 0.3s ease;
 }
 

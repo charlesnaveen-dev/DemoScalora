@@ -589,24 +589,6 @@
   background-color: var(--brand-orange);
 }
 
-.sw-carousel__counter {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.25rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-}
-
-.sw-carousel__counter-current {
-  color: var(--accent-amber-text);
-}
-
-.sw-carousel__counter-sep {
-  opacity: 0.45;
-}
-
 /* --------------------------------------------------------------------------
    07. Mobile & Reduced Motion
    -------------------------------------------------------------------------- */

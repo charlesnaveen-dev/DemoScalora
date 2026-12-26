@@ -387,14 +387,6 @@ export default function SelectedWorkSection({ id = 'selected-work' }) {
               })}
             </nav>
 
-            <span className="tabular-num sw-carousel__counter" aria-hidden="true">
-              <span className="sw-carousel__counter-current">
-                {activeProject.number}
-              </span>
-              <span className="sw-carousel__counter-sep">/</span>
-              <span>{String(total).padStart(2, '0')}</span>
-            </span>
-
             <button
               type="button"
               className="sw-carousel__arrow sw-carousel__arrow--compact"

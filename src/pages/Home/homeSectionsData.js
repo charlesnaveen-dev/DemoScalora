@@ -228,30 +228,7 @@ export const differentiationContent = {
 };
 
 export const homeClosingContent = {
-  eyebrow: '06 / Start a conversation',
-  headline: "Have something worth building? Let's architect what comes next.",
+  headline: 'Tell us what you need.',
   subtext:
-    'Select a starting area below or share your goal directly. You will hear back from studio principals with practical perspective on scope, timeline, and approach.',
-  focusTopics: [
-    {
-      id: 'digital-development',
-      label: 'Websites & Digital Products',
-      prompt:
-        'Planning a company website, landing system, storefront, or custom web and mobile application.',
-    },
-    {
-      id: 'automation-ai',
-      label: 'AI & Business Automation',
-      prompt:
-        'Looking to connect CRMs, automate repetitive admin, streamline lead handling, or deploy grounded AI tools.',
-    },
-    {
-      id: 'optimisation-growth',
-      label: 'SEO & Digital Optimisation',
-      prompt:
-        'Improving technical search visibility, Core Web Vitals speed, conversion paths, and ongoing site care.',
-    },
-  ],
-  ctaLabel: 'Start a project',
-  ctaHref: '/contact',
+    "Have a project or an idea you'd like to discuss? Send us a message. Let's see how we can work together.",
 };

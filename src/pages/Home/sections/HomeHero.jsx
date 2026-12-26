@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { homeContent } from '../../../data/siteData';
@@ -9,9 +10,13 @@ const HERO_SERVICES = homeContent.hero.servicesStrip.items.map((item, idx) => ({
 }));
 
 export default function HomeHero({ deferEntrance = false }) {
+  // Lock initial mount state so HomeReveal calling onComplete (flipping
+  // deferEntrance true -> false) never triggers a second CSS fade-up replay.
+  const [shouldAnimateCss] = useState(() => !deferEntrance);
+
   return (
     <section
-      className={`home-hero${deferEntrance ? '' : ' home-hero--animate'}`}
+      className={`home-hero${shouldAnimateCss ? ' home-hero--animate' : ''}`}
       aria-labelledby="home-hero-heading"
     >
       <div className="home-hero__grid" aria-hidden="true" />

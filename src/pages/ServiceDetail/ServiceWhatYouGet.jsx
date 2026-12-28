@@ -11,8 +11,9 @@ if (typeof window !== 'undefined') {
 
 /**
  * Shared Section 02 ("What You Get") for all six individual SCALAROW service pages.
- * Approved full-dark (#0E1116) section with subtly translucent charcoal glass cards,
- * neutral borders, 01-06 tabular numbering, and scroll-triggered GSAP stagger reveal.
+ * Warm off-white (#F5F3EE) section with white (#FFFFFF) cards, subtle warm grey
+ * borders, 01-06 tabular numbering, restrained teal arrows, and scroll-triggered
+ * GSAP stagger reveal.
  */
 export default function ServiceWhatYouGet({ serviceSlug, whatYouGet }) {
   const sectionRef = useRef(null);
@@ -103,11 +104,9 @@ export default function ServiceWhatYouGet({ serviceSlug, whatYouGet }) {
       className="sd-wyg"
       aria-labelledby={headingId}
     >
-      <div className="sd-wyg__ambient" aria-hidden="true" />
-
       <div className="container sd-wyg__container">
         <header ref={headRef} className="sd-wyg__head">
-          <span className="eyebrow eyebrow--on-dark">02 / What you get</span>
+          <span className="eyebrow">02 / What you get</span>
           <h2 id={headingId} className="display-h2 sd-wyg__heading">
             {whatYouGet?.heading || 'What you get'}
           </h2>

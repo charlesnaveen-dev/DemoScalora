@@ -6,6 +6,7 @@ import Footer from './components/Footer/Footer';
 import SeoHead from './components/SeoHead/SeoHead';
 import HomeReveal, {
   clearHomeRevealTargets,
+  markHomeRevealPlayed,
   shouldRunHomeReveal,
 } from './components/HomeReveal/HomeReveal';
 import CustomCursor from './components/CustomCursor/CustomCursor';
@@ -150,6 +151,7 @@ function AppShell() {
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     if (pathname !== '/' && homeRevealActive) {
+      markHomeRevealPlayed();
       setHomeRevealActive(false);
     } else if (pathname === '/' && !homeRevealActive && shouldRunHomeReveal('/')) {
       setHomeRevealActive(true);

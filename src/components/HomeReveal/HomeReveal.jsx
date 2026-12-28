@@ -1,12 +1,25 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   prefersReducedMotion,
   scheduleScrollTriggerRefresh,
 } from '../../utils/motion';
 import './HomeReveal.css';
 
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 let hasIntroPlayed = false;
+
+export function hasHomeRevealPlayed() {
+  return hasIntroPlayed;
+}
+
+export function markHomeRevealPlayed() {
+  hasIntroPlayed = true;
+}
 
 export function shouldRunHomeReveal(pathname) {
   if (typeof window === 'undefined') return false;
@@ -69,6 +82,7 @@ export default function HomeReveal({ onComplete }) {
       }
       hasIntroPlayed = true;
       clearHomeRevealTargets();
+      ScrollTrigger.update();
       scheduleScrollTriggerRefresh();
       onCompleteRef.current?.();
     };

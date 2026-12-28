@@ -49,6 +49,11 @@ body:has(.home-page) .site-header:not(.is-scrolled):not(.is-menu-open) {
   overflow-x: clip;
 }
 
+/* Prevent What We Build from overlapping Why Scalarow when transition is bypassed */
+.home-why-to-build.is-wtb-bypassed .wwd-section--editorial {
+  margin-block-start: 0;
+}
+
 @media (min-width: 960px) and (min-height: 740px) {
   .home-hero-transition .home-hero {
     position: sticky;

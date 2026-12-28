@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { homeContent } from '../../../data/siteData';
+import { hasHomeRevealPlayed } from '../../../components/HomeReveal/HomeReveal';
 import './HomeHero.css';
 
 const HERO_SERVICES = homeContent.hero.servicesStrip.items.map((item, idx) => ({
@@ -11,8 +12,11 @@ const HERO_SERVICES = homeContent.hero.servicesStrip.items.map((item, idx) => ({
 
 export default function HomeHero({ deferEntrance = false }) {
   // Lock initial mount state so HomeReveal calling onComplete (flipping
-  // deferEntrance true -> false) never triggers a second CSS fade-up replay.
-  const [shouldAnimateCss] = useState(() => !deferEntrance);
+  // deferEntrance true -> false) never triggers a second CSS fade-up replay,
+  // and returning to "/" after the initial reveal has played keeps the hero settled.
+  const [shouldAnimateCss] = useState(
+    () => !deferEntrance && !hasHomeRevealPlayed()
+  );
 
   return (
     <section

@@ -1,0 +1,431 @@
+/* ==========================================================================
+   SCALAROW — 02 / What You Get (Orange Direction Preview)
+   Mirrors the Why SCALAROW? (#F08D0C) section identity:
+     - Full-bleed orange ground: #F08D0C
+     - Clean white cards: #FFFFFF with 1px subtle border (no heavy shadows)
+     - Dark charcoal headings: #0E1116 / #17191C
+     - Muted grey descriptions: var(--ink-muted) (#555E6D)
+     - Tinted number badges: Teal (#E9FAF8 / #0B6E65), Orange (#FFF3E0 / #A85500),
+       or Dark (#0E1116 / #FF9F1C)
+     - Dark charcoal arrow controls shifting to Scalarow teal on hover
+   ========================================================================== */
+
+.wygop-page {
+  min-height: 100vh;
+  background-color: var(--bg-warm);
+  color: var(--ink-primary);
+}
+
+/* Preview Control Bar (review only) */
+.wygop-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  background-color: #0E1116;
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wygop-bar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+}
+
+.wygop-bar__pill {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+  color: var(--brand-orange-warm);
+  border: 1px solid rgba(255, 159, 28, 0.4);
+}
+
+.wygop-bar__title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.wygop-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.wygop-bar__field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wygop-bar__label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #A9B4C2;
+}
+
+.wygop-bar__select {
+  appearance: auto;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  background-color: #171B22;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+
+.wygop-bar__seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  background-color: #171B22;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.wygop-bar__seg-btn {
+  border: 0;
+  background: transparent;
+  color: #A9B4C2;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.32rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wygop-bar__seg-btn:hover {
+  color: #FFFFFF;
+}
+
+.wygop-bar__seg-btn.is-active {
+  background-color: #F08D0C;
+  color: #0E1116;
+}
+
+/* Surrounding Section Context Strips */
+.wygop-context-top {
+  background-color: var(--bg-warm);
+  padding-block: 1.85rem;
+}
+
+.wygop-context-bottom {
+  background-color: var(--bg-dark);
+  padding-block: 3.5rem;
+}
+
+.wygop-context__inner {
+  max-inline-size: 1280px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.wygop-context__tag,
+.wygop-context__meta {
+  font-family: var(--font-display);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink-muted);
+}
+
+.wygop-context__tag--dark,
+.wygop-context__meta--dark {
+  color: var(--ink-on-dark-muted);
+}
+
+/* Leading Seam Edge */
+.wygop-seam {
+  position: relative;
+  z-index: 3;
+  background-color: var(--bg-warm);
+  pointer-events: none;
+}
+
+.wygop-seam__wrap {
+  position: relative;
+  height: 0;
+  max-inline-size: 1280px;
+}
+
+.wygop-seam__rule {
+  position: relative;
+  top: 0;
+  height: 2px;
+  background-color: rgba(14, 17, 22, 0.2);
+}
+
+.wygop-seam__tip {
+  position: absolute;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+}
+
+.wygop-seam__tip--teal {
+  left: 0;
+  background-color: var(--brand-teal);
+}
+
+.wygop-seam__tip--dark {
+  right: 0;
+  background-color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   TARGET SECTION: 02 — What You Get (Bold Scalarow Orange #F08D0C)
+   ========================================================================== */
+.wygop-section {
+  position: relative;
+  width: 100%;
+  background-color: #F08D0C;
+  color: var(--ink-primary);
+  padding-block: clamp(5rem, 8.5vw, 8rem);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.wygop-container {
+  position: relative;
+  z-index: 1;
+  max-inline-size: 1280px;
+}
+
+.wygop-head {
+  max-inline-size: 46rem;
+}
+
+.wygop-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--ink-primary);
+}
+
+.wygop-heading {
+  margin-top: 0.85rem;
+  color: var(--ink-primary);
+}
+
+.wygop-sub {
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  line-height: 1.62;
+  color: #14171C;
+  max-inline-size: 54ch;
+  text-wrap: pretty;
+}
+
+.wygop-grid {
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(1.1rem, 1.9vw, 1.5rem);
+}
+
+.wygop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(1.65rem, 2.5vw, 2.15rem);
+  border-radius: 14px;
+  background-color: var(--bg-canvas);
+  border: 1px solid rgba(14, 17, 22, 0.1);
+  box-shadow: none;
+  transition:
+    transform 0.36s var(--ease-out-expo),
+    border-color 0.3s ease;
+}
+
+.wygop-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Number indicator badge — exact Why SCALAROW? dimensions & tint tokens */
+.wygop-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 34px;
+  block-size: 26px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  background-color: var(--bg-aqua-soft);
+  color: var(--accent-teal-text);
+  border: 1px solid rgba(11, 110, 101, 0.14);
+}
+
+.wygop-card--orange .wygop-card__num {
+  background-color: #FFF3E0;
+  color: var(--accent-amber-text);
+  border-color: rgba(168, 85, 0, 0.16);
+}
+
+.wygop-card--dark .wygop-card__num {
+  background-color: var(--bg-dark);
+  color: var(--brand-orange);
+  border-color: transparent;
+}
+
+/* Arrow control — dark charcoal at rest, restrained Scalarow teal on hover */
+.wygop-card__arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: transparent;
+  border: 1px solid rgba(14, 17, 22, 0.16);
+  color: var(--ink-primary);
+  transition:
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    color 0.28s ease;
+}
+
+.wygop-card__arrow-icon {
+  transition: transform 0.32s var(--ease-out-expo);
+}
+
+.wygop-card__title {
+  margin-top: 2.1rem;
+  font-size: clamp(1.125rem, 1.02rem + 0.32vw, 1.26rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #17191C;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.wygop-card__desc {
+  margin-top: 0.72rem;
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+  max-inline-size: 38ch;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+@media (hover: hover) {
+  .wygop-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(14, 17, 22, 0.22);
+    box-shadow: none;
+  }
+
+  .wygop-card:hover .wygop-card__arrow {
+    background-color: var(--bg-aqua-soft);
+    border-color: rgba(11, 110, 101, 0.32);
+    color: var(--accent-teal-text);
+  }
+
+  .wygop-card:hover .wygop-card__arrow-icon {
+    transform: translateX(3px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .wygop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .wygop-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 0.95rem;
+  }
+
+  .wygop-card {
+    padding: 1.45rem 1.35rem;
+  }
+
+  .wygop-card__title {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Contrast & Forced Colors */
+@media (prefers-contrast: more) {
+  .wygop-card {
+    border-color: #0E1116;
+  }
+
+  .wygop-card__arrow {
+    border-color: #0E1116;
+  }
+}
+
+@media (forced-colors: active) {
+  .wygop-card {
+    border: 1px solid CanvasText;
+  }
+
+  .wygop-card__arrow {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .wygop-card,
+  .wygop-card__arrow-icon {
+    transition: none;
+  }
+
+  .wygop-card:hover,
+  .wygop-card:hover .wygop-card__arrow-icon {
+    transform: none;
+  }
+}

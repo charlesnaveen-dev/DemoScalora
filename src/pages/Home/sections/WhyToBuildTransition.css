@@ -170,10 +170,34 @@
   block-size: 46%;
 }
 
+/* Bypassed upward-scroll state: collapses into a light editorial feather
+   so scrolling up from What We Build returns gently to Why Scalarow without
+   replaying the pinned aperture in reverse. */
+.wtb-stage.is-bypassed {
+  block-size: clamp(2.5rem, 4.5vw, 4rem);
+  background: linear-gradient(
+    to bottom,
+    #F08D0C 0%,
+    rgba(240, 141, 12, 0.72) 26%,
+    rgba(240, 141, 12, 0.34) 58%,
+    rgba(240, 141, 12, 0.08) 82%,
+    var(--bg-subtle) 100%
+  );
+  pointer-events: none;
+}
+
+.wtb-stage.is-bypassed .wtb-stage__pin {
+  display: none;
+}
+
 /* ==========================================================================
    MOBILE ADAPTATIONS (< 768px)
    ========================================================================== */
 @media (max-width: 767px) {
+  .wtb-stage.is-bypassed {
+    block-size: clamp(2rem, 6vw, 3rem);
+  }
+
   .wtb-bridge-word--why {
     font-size: clamp(4.1rem, 22vw, 7.5rem);
   }

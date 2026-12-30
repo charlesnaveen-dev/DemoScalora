@@ -10,7 +10,7 @@
   --hero-btn-bg: #ffa52c;
   --hero-btn-hover: #ffae42;
   --hero-rule: rgba(20, 20, 22, 0.14);
-  --hero-grid-line: rgba(20, 20, 22, 0.06);
+  --hero-grid-line: rgba(20, 20, 22, 0.078);
   --hero-grid-cell: 40px;
   --hero-pad-x: 20px;
   --hero-font-condensed: 'Anton', 'Impact', system-ui, sans-serif;

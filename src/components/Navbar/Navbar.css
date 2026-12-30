@@ -54,23 +54,47 @@
   padding-inline: clamp(1.25rem, 4.5vw, 4.25rem);
 }
 
-/* LEFT — Brand Wordmark */
+/* LEFT — Official Brand Logo */
 .navbar-brand {
   justify-self: start;
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  padding-block: 0.2rem;
   border-radius: var(--radius-sm);
 }
 
-.navbar-wordmark {
-  font-family: var(--font-display);
-  font-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.125rem);
-  font-weight: var(--weight-display);
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--ink-primary);
-  white-space: nowrap;
+.navbar-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.navbar-logo__img {
+  display: block;
+  inline-size: clamp(150px, 41vw, 196px);
+  block-size: auto;
+  max-inline-size: none;
+  object-fit: contain;
+  transition: inline-size 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-scrolled .navbar-logo__img {
+  inline-size: clamp(140px, 38vw, 182px);
+}
+
+@media (min-width: 960px) {
+  .navbar-logo__img {
+    inline-size: clamp(182px, 15vw, 214px);
+  }
+
+  .site-header.is-scrolled .navbar-logo__img {
+    inline-size: clamp(168px, 13.8vw, 196px);
+  }
+}
+
+.navbar-logo--drawer .navbar-logo__img {
+  inline-size: 168px;
 }
 
 /* CENTRE — Primary Navigation */
@@ -722,6 +746,7 @@
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .site-header,
+  .navbar-logo__img,
   .navbar-chevron,
   .navbar-ledger,
   .navbar-marker,

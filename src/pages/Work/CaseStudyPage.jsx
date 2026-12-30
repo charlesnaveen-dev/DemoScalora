@@ -1,193 +1,149 @@
-import { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import SeoHead from '../../components/SeoHead/SeoHead';
-import CaseStudyHero from '../../components/work/CaseStudyHero';
-import {
-  CaseStudyApproach,
-  CaseStudyChallenge,
-  CaseStudyDesignSystem,
-  CaseStudyExperienceShowcase,
-  CaseStudyFeatures,
-  CaseStudyOutcome,
-  CaseStudyOverview,
-  CaseStudyTechStack,
-  WorkClosingCta,
-} from '../../components/work/CaseStudySections';
-import ProjectNavigation from '../../components/work/ProjectNavigation';
-import { useWorkParallax } from '../../components/work/useWorkMotion';
-import { getNextProject, getProjectBySlug, projects } from '../../data/projects';
+import { getProjectBySlug } from '../../data/projects';
 import { conceptProjects } from '../../data/siteData';
-import { useGsapReveal } from '../../utils/motion';
 import './CaseStudyPage.css';
 
-function adaptConceptProject(concept, idx) {
-  return {
-    slug: concept.slug,
-    number: String(idx + 1).padStart(2, '0'),
-    title: concept.title,
-    tagline: concept.title,
-    classification: 'Concept Architecture / Capability Demonstration',
-    shortDescription: concept.summary,
-    type: concept.pillar === 'AUTOMATE' ? 'automation' : 'platform',
-    accent: concept.accent || 'teal',
-    industry: `${concept.pillar} Practice`,
-    services: concept.deliverables || [],
-    overview: {
-      heading: 'Concept scope & architectural intent',
-      paragraphs: [concept.summary, concept.architecture].filter(Boolean),
-      metadata: [
-        { label: 'Classification', value: concept.label || 'Concept Project' },
-        { label: 'Practice Pillar', value: concept.pillar },
-        {
-          label: 'Deliverables',
-          value: `${concept.deliverables?.length || 0} Core Architecture Modules`,
-        },
-      ],
-    },
-    challenge: {
-      eyebrow: '02 / The problem',
-      heading: 'Operational bottleneck addressed',
-      description: concept.challenge,
-    },
-    approach: {
-      eyebrow: '03 / The solution',
-      heading: 'Proposed system architecture',
-      description: concept.solution,
-      pillars: concept.deliverables || [],
-    },
-    techStack: concept.techStack?.length
-      ? {
-          eyebrow: '04 / Technology stack',
-          heading: 'Recommended tools & layers',
-          groups: [
-            {
-              category: 'Architecture Stack',
-              items: concept.techStack,
-            },
-          ],
-        }
-      : null,
-    outcome: {
-      eyebrow: '05 / Conclusion',
-      heading: 'Built as a blueprint for scalable execution.',
-      summary: concept.architecture || concept.solution,
-    },
-  };
+function CaseStudyPaused({ project }) {
+  const { slug, title, liveUrl } = project;
+
+  return (
+    <section
+      className="case-study-paused"
+      aria-labelledby="case-study-paused-title"
+    >
+      <SeoHead
+        route={`/work/${slug}`}
+        title={`${title} — Case Study Coming Soon | SCALAROW`}
+        description={`We're currently preparing a closer look at the thinking, design and engineering behind ${title}.`}
+      />
+
+      <div className="container">
+        <div className="case-study-paused__inner">
+          <div className="case-study-paused__meta">
+            <span className="case-study-paused__dot" aria-hidden="true" />
+            <span className="case-study-paused__project">{title}</span>
+          </div>
+
+          <h1
+            id="case-study-paused-title"
+            className="case-study-paused__title"
+          >
+            We&apos;re putting the details together.
+          </h1>
+
+          <p className="case-study-paused__body">
+            We&apos;re currently preparing a closer look at the thinking, design
+            and engineering behind this project. Check back soon.
+          </p>
+
+          {liveUrl && (
+            <p className="case-study-paused__secondary">
+              In the meantime, explore the live website.
+            </p>
+          )}
+
+          <div className="case-study-paused__actions">
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="case-study-paused__cta"
+                aria-label={`Visit live website for ${title} (opens in a new tab)`}
+              >
+                <span>Visit Live Website</span>
+                <ArrowRight
+                  size={16}
+                  className="case-study-paused__cta-arrow"
+                  aria-hidden="true"
+                />
+              </a>
+            )}
+
+            <Link to="/work" className="case-study-paused__back">
+              <ArrowLeft size={16} aria-hidden="true" />
+              <span>Back to Work</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function CaseStudyNotFound() {
   return (
-    <div className="case-study-not-found">
+    <section
+      className="case-study-not-found"
+      aria-labelledby="case-study-not-found-title"
+    >
       <SeoHead
         title="Case Study Not Found | SCALAROW"
         description="The requested project case study could not be found."
       />
       <div className="container">
         <div className="case-study-not-found__inner">
-          <span className="eyebrow eyebrow--amber">404 / Case study not found</span>
-          <h1 className="display-h1">This case study doesn&apos;t exist.</h1>
-          <p className="lead-text case-study-not-found__desc">
-            The project page you requested may have moved or is not currently published.
-            Return to Work or explore SCALAROW&apos;s capabilities.
+          <span className="case-study-paused__meta">
+            <span className="case-study-paused__dot" aria-hidden="true" />
+            <span className="case-study-paused__project">Work</span>
+          </span>
+          <h1
+            id="case-study-not-found-title"
+            className="case-study-paused__title"
+          >
+            This project page isn&apos;t available.
+          </h1>
+          <p className="case-study-paused__body">
+            The link you opened may have moved or is no longer active. Browse our
+            live websites on the Work page.
           </p>
-          <div className="case-study-not-found__actions">
-            <Link to="/work" className="btn btn--dark">
+          <div className="case-study-paused__actions">
+            <Link to="/work" className="case-study-paused__cta">
               <ArrowLeft size={16} aria-hidden="true" />
               <span>Back to Work</span>
-            </Link>
-            <Link to="/contact" className="btn btn--outline">
-              <span>Start a Project</span>
-              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function CaseStudyContent({ project, nextProject }) {
-  const pageRef = useRef(null);
-
-  useGsapReveal(pageRef);
-  useWorkParallax(pageRef, project.slug);
-
-  return (
-    <div ref={pageRef} className="case-study-page">
-      <SeoHead
-        route={`/work/${project.slug}`}
-        title={`${project.title} — Case Study | SCALAROW`}
-        description={project.shortDescription}
-      />
-
-      <CaseStudyHero project={project} />
-      <CaseStudyOverview project={project} />
-      <CaseStudyChallenge challenge={project.challenge} />
-      <CaseStudyApproach approach={project.approach} />
-      <CaseStudyExperienceShowcase showcase={project.experienceShowcase} />
-      <CaseStudyFeatures features={project.features} />
-      <CaseStudyDesignSystem designSystem={project.designSystem} />
-      <CaseStudyTechStack techStack={project.techStack} />
-      <CaseStudyOutcome outcome={project.outcome} />
-      <ProjectNavigation nextProject={nextProject} />
-      <WorkClosingCta />
-    </div>
+    </section>
   );
 }
 
 /**
- * Data-driven, reusable Case Study page template mounted at `/work/:slug`.
- * Preserves existing `/work/:conceptSlug` concept architecture routes linked from ServiceDetailPage.
+ * Case study route (`/work/:slug`).
+ * Existing detailed case study data remains preserved in `src/data/projects.js`
+ * and `src/data/siteData.js` while the public presentation is intentionally paused.
  */
 export default function CaseStudyPage() {
   const { slug } = useParams();
 
   const publishedProject = getProjectBySlug(slug);
-  const conceptIndex = !publishedProject
-    ? conceptProjects.findIndex((item) => item.slug === slug)
-    : -1;
-
-  if (conceptIndex >= 0) {
-    const adaptedProject = adaptConceptProject(
-      conceptProjects[conceptIndex],
-      conceptIndex
-    );
-    const nextConcept =
-      conceptProjects[(conceptIndex + 1) % conceptProjects.length];
-    const nextAdapted = nextConcept
-      ? {
-          slug: nextConcept.slug,
-          number: String(
-            ((conceptIndex + 1) % conceptProjects.length) + 1
-          ).padStart(2, '0'),
-          title: nextConcept.title,
-          industry: `${nextConcept.pillar} Practice`,
-          classification: nextConcept.label || 'Concept Project',
-          shortDescription: nextConcept.summary,
-        }
-      : null;
-
+  if (publishedProject) {
     return (
-      <CaseStudyContent
-        key={adaptedProject.slug}
-        project={adaptedProject}
-        nextProject={nextAdapted}
+      <CaseStudyPaused
+        project={{
+          slug: publishedProject.slug,
+          title: publishedProject.cardTitle || publishedProject.title,
+          liveUrl: publishedProject.liveUrl,
+        }}
       />
     );
   }
 
-  if (!publishedProject) {
-    return <CaseStudyNotFound />;
+  const conceptProject = conceptProjects.find((item) => item.slug === slug);
+  if (conceptProject) {
+    return (
+      <CaseStudyPaused
+        project={{
+          slug: conceptProject.slug,
+          title: conceptProject.title,
+          liveUrl: null,
+        }}
+      />
+    );
   }
 
-  const nextProject = getNextProject(publishedProject.slug);
-
-  return (
-    <CaseStudyContent
-      key={publishedProject.slug}
-      project={publishedProject}
-      nextProject={nextProject}
-    />
-  );
+  return <CaseStudyNotFound />;
 }

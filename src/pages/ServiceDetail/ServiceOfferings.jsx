@@ -19,7 +19,6 @@ export default function ServiceOfferings({ serviceSlug, offerings }) {
       <div className="container">
         <header className="sd-offer__header">
           <div className="sd-offer__head-lead">
-            <span className="eyebrow">01 / What we offer</span>
             <h2 id={headingId} className="sd-offer__heading">
               What we offer
             </h2>

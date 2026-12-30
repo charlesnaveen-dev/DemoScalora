@@ -1,15 +1,24 @@
+export const INSTAGRAM_URL = 'https://www.instagram.com/scalarowdigital/';
+
 export const siteConfig = {
   brand: 'SCALAROW',
   email: 'hello@scalarow.com',
-  whatsappNumber: '15550192834',
+  whatsappNumber: '919384959626',
   whatsappDisplay: 'Chat on WhatsApp',
   whatsappUrl:
-    'https://wa.me/15550192834?text=Hi%20SCALAROW%2C%20I%27d%20like%20to%20discuss%20a%20project.',
+    'https://wa.me/919384959626?text=Hi%20SCALAROW%2C%20I%27d%20like%20to%20discuss%20a%20project.',
   location: 'Remote-first Studio · Global Delivery',
   socials: [
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'GitHub', href: 'https://github.com' },
-    { label: 'X / Twitter', href: 'https://x.com' },
+    {
+      key: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/scalarow/',
+    },
+    {
+      key: 'instagram',
+      label: 'Instagram',
+      href: INSTAGRAM_URL,
+    },
   ],
 };
 
@@ -50,9 +59,9 @@ export const seoRoutes = {
       'Technical SEO, Core Web Vitals optimization, analytics architecture, and conversion improvements grounded in real user behavior.',
   },
   '/work': {
-    title: 'Selected Work — Client Portfolio | SCALAROW',
+    title: 'Work — Websites & Projects | SCALAROW',
     description:
-      'Explore selected digital experiences designed and engineered by SCALAROW, including Hutomate and Bexley LifeScience.',
+      'Websites designed and built by SCALAROW, including Hutomate, Bexley LifeScience, and D-Wings.',
   },
   '/contact': {
     title: 'Contact SCALAROW — Start a Project or Discovery Call',
@@ -722,7 +731,7 @@ export const conceptProjects = [
 
 export const homeContent = {
   hero: {
-    eyebrow: 'Creative technology studio',
+    eyebrow: 'Digital Technology Agency',
     headline: 'Building solutions that move business forward.',
     subheadline:
       'Websites, software and automation for teams that want to grow without the busywork.',

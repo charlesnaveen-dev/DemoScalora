@@ -7,34 +7,35 @@
      4. Card 4 (br) — Teal (Scalarow brand teal)
    ========================================================================== */
 
-.shc-stage--desktop {
-  display: none;
+/* Unified editorial stage:
+   - Below 1024px: structured 2x2 CSS Grid inside .sd-hero with equal column
+     widths, equal row heights, and clean floating elevation shadows.
+   - 1024px and up: absolute overlay framing centred hero copy left & right. */
+.shc-stage {
+  position: relative;
+  z-index: 1;
 }
 
-.shc-stage--mobile {
-  margin-top: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: clamp(0.75rem, 2.6vw, 1.15rem);
-  width: 100%;
-  max-width: 100%;
-  margin-inline: auto;
-  text-align: left;
+.shc-card-wrap {
+  display: flex;
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 /* Shared Editorial Card Base */
 .shc-card {
   --card-rotate: 0deg;
+  --card-offset-y: 0px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-width: 0;
-  padding: clamp(1rem, 2vw, 1.35rem);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: clamp(0.75rem, 2.2vw, 1.35rem);
   border-radius: 16px;
   font-family: var(--font-display);
-  transform: rotate(var(--card-rotate));
+  transform: translateY(var(--card-offset-y)) rotate(var(--card-rotate));
   transition:
     transform 0.35s var(--ease-out-expo),
     box-shadow 0.35s var(--ease-out-expo);
@@ -146,61 +147,140 @@
   color: rgba(14, 17, 22, 0.8);
 }
 
-/* Mobile & Tablet Portrait (< 1024px) — Balanced 2×2 Grid Below Hero Copy */
-.shc-stage--mobile .shc-slot {
-  display: flex;
-  min-width: 0;
+/* ==========================================================================
+   Mobile & Tablet Portrait (< 1024px) — Structured 2x2 Floating Composition
+   Inside the Hero Section (Equal Widths, Equal Heights, Clean Alignment)
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .shc-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: clamp(0.75rem, 2.8vw, 0.95rem);
+    inline-size: 100%;
+    max-inline-size: 27rem;
+    margin-inline: auto;
+  }
+
+  .shc-slot {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .shc-card {
+    --card-rotate: 0deg;
+    --card-offset-y: 0px;
+    justify-content: flex-start;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 112px;
+    padding: 0.95rem 0.9rem;
+    border-radius: 14px;
+    text-align: left;
+    overflow-wrap: break-word;
+    transform: none;
+  }
+
+  .shc-card__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .shc-card__label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+  }
+
+  .shc-card__statement {
+    font-size: clamp(0.9375rem, 0.86rem + 0.36vw, 1.03125rem);
+    font-weight: 700;
+    letter-spacing: -0.024em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .shc-card__desc {
+    font-size: clamp(0.75rem, 0.71rem + 0.16vw, 0.8125rem);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    line-height: 1.4;
+    margin-block-start: 0.08rem;
+  }
+
+  /* Refined floating elevation shadows tuned to each card tone */
+  .shc-card--white {
+    border-color: rgba(14, 17, 22, 0.09);
+    box-shadow:
+      0 2px 4px rgba(14, 17, 22, 0.04),
+      0 12px 24px -14px rgba(14, 17, 22, 0.14);
+  }
+
+  .shc-card--orange {
+    box-shadow:
+      0 2px 6px rgba(168, 85, 0, 0.12),
+      0 14px 26px -14px rgba(168, 85, 0, 0.32);
+  }
+
+  .shc-card--black {
+    box-shadow:
+      0 3px 8px rgba(14, 17, 22, 0.16),
+      0 16px 28px -14px rgba(14, 17, 22, 0.42);
+  }
+
+  .shc-card--teal {
+    box-shadow:
+      0 2px 6px rgba(11, 110, 101, 0.12),
+      0 14px 26px -14px rgba(11, 110, 101, 0.3);
+  }
 }
 
-.shc-stage--mobile .shc-card {
-  width: 100%;
-  height: 100%;
-  min-height: 126px;
-  padding: 1rem 0.95rem;
-  border-radius: 14px;
-  overflow-wrap: break-word;
-  --card-rotate: 0deg;
-}
-
-/* Subtle editorial tilt on tablet portrait where there is extra breathing room */
+/* Tablet Portrait (768px–1023px): balanced spacious 2x2 composition */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .shc-stage--mobile {
-    max-width: 36rem;
+  .shc-stage {
+    max-inline-size: 34rem;
     gap: 1.15rem;
   }
 
-  .shc-stage--mobile .shc-card {
-    min-height: 138px;
+  .shc-card {
+    min-block-size: 132px;
     padding: 1.25rem 1.2rem;
+    border-radius: 16px;
   }
 
-  .shc-stage--mobile .shc-card--tl {
-    --card-rotate: -2deg;
+  .shc-card__inner {
+    gap: 0.42rem;
   }
 
-  .shc-stage--mobile .shc-card--tr {
-    --card-rotate: 2deg;
+  .shc-card__statement {
+    font-size: 1.09375rem;
   }
 
-  .shc-stage--mobile .shc-card--bl {
-    --card-rotate: 1.5deg;
-  }
-
-  .shc-stage--mobile .shc-card--br {
-    --card-rotate: -1.5deg;
+  .shc-card__desc {
+    font-size: 0.84375rem;
   }
 }
 
-/* Single column strictly below 360px */
+/* Subtle compaction for ultra-narrow phones (< 360px) while keeping 2x2 alignment */
 @media (max-width: 359px) {
-  .shc-stage--mobile {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
+  .shc-stage {
+    gap: 0.625rem;
   }
 
-  .shc-stage--mobile .shc-card {
-    min-height: 0;
-    padding: 1rem;
+  .shc-card {
+    min-block-size: 104px;
+    padding: 0.8rem 0.75rem;
+    border-radius: 12px;
+  }
+
+  .shc-card__statement {
+    font-size: 0.875rem;
+  }
+
+  .shc-card__desc {
+    font-size: 0.71875rem;
   }
 }
 
@@ -208,94 +288,94 @@
    Desktop (>= 1024px) — Two Left, Two Right Framing Centred Hero Content
    ========================================================================== */
 @media (min-width: 1024px) {
-  .shc-stage--mobile {
-    display: none;
-  }
-
-  .shc-stage--desktop {
+  .shc-stage {
     display: block;
     position: absolute;
     inset: 0;
+    z-index: 1;
     max-inline-size: 1400px;
     margin-inline: auto;
     pointer-events: none;
+    transform-origin: center center;
   }
 
-  .shc-stage--desktop .shc-slot {
+  .shc-slot {
     position: absolute;
     pointer-events: auto;
   }
 
-  .shc-stage--desktop .shc-card {
+  .shc-card {
     inline-size: 184px;
     min-block-size: 132px;
     padding: 1.15rem 1.15rem;
+    text-align: left;
+    --card-offset-y: 0px;
   }
 
   /* Left Upper — Card 1 (White) */
-  .shc-stage--desktop .shc-slot--tl {
+  .shc-slot--tl {
     inset-block-start: 16%;
     inset-inline-start: clamp(1rem, 2vw, 2rem);
   }
 
-  .shc-stage--desktop .shc-card--tl {
+  .shc-card--tl {
     --card-rotate: -4deg;
   }
 
   /* Right Upper — Card 2 (Orange) */
-  .shc-stage--desktop .shc-slot--tr {
+  .shc-slot--tr {
     inset-block-start: 15%;
     inset-inline-end: clamp(1rem, 2vw, 2rem);
   }
 
-  .shc-stage--desktop .shc-card--tr {
+  .shc-card--tr {
     --card-rotate: 3.5deg;
   }
 
   /* Left Lower — Card 3 (Black) */
-  .shc-stage--desktop .shc-slot--bl {
+  .shc-slot--bl {
     inset-block-end: 15%;
     inset-inline-start: clamp(1rem, 2vw, 2rem);
   }
 
-  .shc-stage--desktop .shc-card--bl {
+  .shc-card--bl {
     --card-rotate: 2.5deg;
   }
 
   /* Right Lower — Card 4 (Teal) */
-  .shc-stage--desktop .shc-slot--br {
+  .shc-slot--br {
     inset-block-end: 14%;
     inset-inline-end: clamp(1rem, 2vw, 2rem);
   }
 
-  .shc-stage--desktop .shc-card--br {
+  .shc-card--br {
     --card-rotate: -3deg;
   }
 }
 
 @media (min-width: 1280px) {
-  .shc-stage--desktop .shc-card {
+  .shc-card {
     inline-size: 218px;
     min-block-size: 150px;
     padding: 1.35rem 1.35rem;
   }
 
-  .shc-stage--desktop .shc-slot--tl {
+  .shc-slot--tl {
     inset-block-start: 18%;
     inset-inline-start: clamp(1.75rem, 3.2vw, 3.5rem);
   }
 
-  .shc-stage--desktop .shc-slot--tr {
+  .shc-slot--tr {
     inset-block-start: 17%;
     inset-inline-end: clamp(1.75rem, 3.2vw, 3.5rem);
   }
 
-  .shc-stage--desktop .shc-slot--bl {
+  .shc-slot--bl {
     inset-block-end: 17%;
     inset-inline-start: clamp(2.5rem, 4.4vw, 4.75rem);
   }
 
-  .shc-stage--desktop .shc-slot--br {
+  .shc-slot--br {
     inset-block-end: 16%;
     inset-inline-end: clamp(2.5rem, 4.4vw, 4.75rem);
   }
@@ -303,25 +383,25 @@
 
 /* Subtle hover lift on fine-pointer desktop devices */
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-  .shc-stage--desktop .shc-card:hover {
+  .shc-card:hover {
     transform: translateY(-4px) rotate(calc(var(--card-rotate) * 0.5));
   }
 
-  .shc-stage--desktop .shc-card--white:hover {
+  .shc-card--white:hover {
     box-shadow:
       0 2px 4px rgba(14, 17, 22, 0.05),
       0 24px 44px -18px rgba(14, 17, 22, 0.22);
   }
 
-  .shc-stage--desktop .shc-card--orange:hover {
+  .shc-card--orange:hover {
     box-shadow: 0 24px 44px -18px rgba(168, 85, 0, 0.4);
   }
 
-  .shc-stage--desktop .shc-card--black:hover {
+  .shc-card--black:hover {
     box-shadow: 0 26px 46px -18px rgba(14, 17, 22, 0.52);
   }
 
-  .shc-stage--desktop .shc-card--teal:hover {
+  .shc-card--teal:hover {
     box-shadow: 0 24px 44px -18px rgba(11, 110, 101, 0.38);
   }
 }
@@ -332,7 +412,7 @@
     transition: none;
   }
 
-  .shc-stage--desktop .shc-card:hover {
-    transform: rotate(var(--card-rotate));
+  .shc-card:hover {
+    transform: translateY(var(--card-offset-y)) rotate(var(--card-rotate));
   }
 }

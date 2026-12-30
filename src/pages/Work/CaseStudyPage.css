@@ -1,30 +1,172 @@
 /* ==========================================================================
-   SCALAROW — Case Study Page Shell & Not-Found Fallback
+   SCALAROW — Temporary Paused Case Study & Not-Found Editorial View
+   Warm ivory canvas, near-black Satoshi typography, restrained orange accent.
    ========================================================================== */
 
-.case-study-page {
-  background-color: var(--bg-canvas);
-  overflow-x: clip;
-}
-
+.case-study-paused,
 .case-study-not-found {
-  padding-block: clamp(5rem, 11vw, 9rem);
-  background-color: var(--bg-canvas);
+  display: flex;
+  align-items: center;
+  min-block-size: calc(100vh - var(--header-height));
+  min-block-size: calc(100svh - var(--header-height));
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+  background-color: var(--bg-warm);
+  color: var(--ink-primary);
 }
 
+.case-study-paused__inner,
 .case-study-not-found__inner {
-  max-inline-size: 40rem;
+  max-inline-size: 42rem;
   display: grid;
+  justify-items: start;
   gap: 1.25rem;
 }
 
-.case-study-not-found__desc {
-  max-inline-size: 46ch;
+.case-study-paused__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block-end: 0.25rem;
 }
 
-.case-study-not-found__actions {
+.case-study-paused__dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 1.5px;
+  background-color: var(--brand-orange);
+  flex-shrink: 0;
+}
+
+.case-study-paused__project {
+  font-family: var(--font-display);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.2;
+  color: var(--ink-muted);
+}
+
+.case-study-paused__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.6rem);
+  font-weight: var(--weight-display);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.case-study-paused__body {
+  font-family: var(--font-body);
+  font-size: clamp(1.03125rem, 0.98rem + 0.24vw, 1.1875rem);
+  font-weight: var(--weight-body);
+  line-height: 1.62;
+  letter-spacing: var(--tracking-body);
+  color: var(--ink-secondary);
+  max-inline-size: 48ch;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.case-study-paused__secondary {
+  font-family: var(--font-body);
+  font-size: 0.96875rem;
+  font-weight: var(--weight-body-medium);
+  line-height: 1.5;
+  color: var(--ink-primary);
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--rule-light);
+  inline-size: min(100%, 28rem);
+  margin: 0;
+}
+
+.case-study-paused__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-block-start: 0.5rem;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-block-start: 0.65rem;
+}
+
+.case-study-paused__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-dark);
+  border: 1px solid var(--bg-dark);
+  color: var(--ink-on-dark);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.26s var(--ease-out-expo);
+}
+
+.case-study-paused__cta:hover {
+  background-color: #1D232D;
+  border-color: #1D232D;
+  box-shadow: 0 10px 24px -12px rgba(14, 17, 22, 0.35);
+}
+
+.case-study-paused__cta-arrow {
+  color: var(--brand-orange);
+}
+
+.case-study-paused__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink-secondary);
+  border-block-end: 1.5px solid rgba(14, 17, 22, 0.2);
+  padding-block: 0.2rem;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.case-study-paused__back:hover {
+  color: var(--ink-primary);
+  border-block-end-color: var(--brand-orange);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-study-paused__cta-arrow {
+    transition: transform 0.24s var(--ease-out-expo);
+  }
+
+  .case-study-paused__cta:hover .case-study-paused__cta-arrow {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 560px) {
+  .case-study-paused,
+  .case-study-not-found {
+    padding-block: 3.5rem 4.5rem;
+    align-items: flex-start;
+  }
+
+  .case-study-paused__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    inline-size: 100%;
+    gap: 0.9rem;
+  }
+
+  .case-study-paused__cta {
+    inline-size: 100%;
+  }
 }

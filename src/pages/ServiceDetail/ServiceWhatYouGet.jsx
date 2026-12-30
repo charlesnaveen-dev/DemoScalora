@@ -106,7 +106,6 @@ export default function ServiceWhatYouGet({ serviceSlug, whatYouGet }) {
     >
       <div className="container sd-wyg__container">
         <header ref={headRef} className="sd-wyg__head">
-          <span className="eyebrow">02 / What you get</span>
           <h2 id={headingId} className="display-h2 sd-wyg__heading">
             {whatYouGet?.heading || 'What you get'}
           </h2>

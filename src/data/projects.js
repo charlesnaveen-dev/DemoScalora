@@ -2,16 +2,16 @@ import hutomateHomeDesktopWebp from '../assets/projects/hutomate/home-hero-deskt
 import hutomateHomeDesktopJpg from '../assets/projects/hutomate/home-hero-desktop.jpg';
 import hutomateHomeMobileWebp from '../assets/projects/hutomate/home-hero-mobile.webp';
 import hutomateHomeMobileJpg from '../assets/projects/hutomate/home-hero-mobile.jpg';
-import hutomateCapabilitiesDesktopWebp from '../assets/projects/hutomate/capabilities-hero-desktop.webp';
-import hutomateCapabilitiesDesktopJpg from '../assets/projects/hutomate/capabilities-hero-desktop.jpg';
-import hutomateCapabilitiesMobileWebp from '../assets/projects/hutomate/capabilities-mobile.webp';
-import hutomateCapabilitiesMobileJpg from '../assets/projects/hutomate/capabilities-mobile.jpg';
-import hutomateExecutionDesktopWebp from '../assets/projects/hutomate/integrated-execution-desktop.webp';
-import hutomateExecutionDesktopJpg from '../assets/projects/hutomate/integrated-execution-desktop.jpg';
-import hutomateIndustriesDesktopWebp from '../assets/projects/hutomate/industries-orbital-desktop.webp';
-import hutomateIndustriesDesktopJpg from '../assets/projects/hutomate/industries-orbital-desktop.jpg';
-import hutomateProcessDesktopWebp from '../assets/projects/hutomate/process-cards-desktop.webp';
-import hutomateProcessDesktopJpg from '../assets/projects/hutomate/process-cards-desktop.jpg';
+import hutomateServicesDesktopWebp from '../assets/projects/hutomate/services-explorer-desktop.webp';
+import hutomateServicesDesktopJpg from '../assets/projects/hutomate/services-explorer-desktop.jpg';
+import hutomateServicesMobileWebp from '../assets/projects/hutomate/services-explorer-mobile.webp';
+import hutomateServicesMobileJpg from '../assets/projects/hutomate/services-explorer-mobile.jpg';
+import hutomateCustomSolutionsDesktopWebp from '../assets/projects/hutomate/custom-solutions-desktop.webp';
+import hutomateCustomSolutionsDesktopJpg from '../assets/projects/hutomate/custom-solutions-desktop.jpg';
+import hutomateWhoWeHelpDesktopWebp from '../assets/projects/hutomate/who-we-help-desktop.webp';
+import hutomateWhoWeHelpDesktopJpg from '../assets/projects/hutomate/who-we-help-desktop.jpg';
+import hutomateProcessDesktopWebp from '../assets/projects/hutomate/process-steps-desktop.webp';
+import hutomateProcessDesktopJpg from '../assets/projects/hutomate/process-steps-desktop.jpg';
 
 import bexleyHomeDesktopWebp from '../assets/projects/bexley-lifescience/home-hero-desktop.webp';
 import bexleyHomeDesktopJpg from '../assets/projects/bexley-lifescience/home-hero-desktop.jpg';
@@ -38,14 +38,14 @@ import dwingsHomeDesktopJpg from '../assets/projects/dwings-live/hero-desktop.jp
  */
 export const workPageContent = {
   seo: {
-    title: 'Work — Digital Craft & Case Studies | SCALAROW',
+    title: 'Work — Websites & Projects | SCALAROW',
     description:
-      'Explore SCALAROW work across independent brand experiences, client platforms, and concept demonstrations, including Hutomate, Bexley LifeScience, and D-Wings.',
+      'Websites designed and built by SCALAROW, including Hutomate, Bexley LifeScience, and D-Wings.',
   },
   hero: {
     eyebrow: 'Our work',
     title: 'Recent projects',
-    description: "Websites we've designed and built, from first idea to launch.",
+    description: "Websites we've designed and built, ready to explore live.",
   },
   closing: {
     eyebrow: null,
@@ -65,8 +65,8 @@ const hutomateMedia = {
     height: 1200,
     urlLabel: 'hutomate.com',
     pageLabel: 'Homepage Hero',
-    alt: 'Hutomate desktop homepage showing the AI-Powered. Business-Engineered. headline over a dark 3D wave backdrop and integration bar.',
-    caption: 'Homepage hero and platform integration bar on a #071923 dark canvas.',
+    alt: 'Hutomate redesigned desktop homepage showing the Make everyday business work simpler. headline alongside an interactive automation architecture diagram on a warm cream grid.',
+    caption: 'Homepage hero pairing editorial typography with the interactive Universal automation architecture diagram on a #FFFFF0 canvas.',
   },
   homeHeroMobile: {
     webp: hutomateHomeMobileWebp,
@@ -74,55 +74,55 @@ const hutomateMedia = {
     width: 780,
     height: 1688,
     pageLabel: 'Mobile Homepage',
-    alt: 'Hutomate mobile homepage at 390px showing stacked action pills and the platform integration bar.',
+    alt: 'Hutomate mobile homepage at 390px displaying the headline, Talk to our team button, and stacked automation diagram.',
   },
-  capabilitiesDesktop: {
-    webp: hutomateCapabilitiesDesktopWebp,
-    src: hutomateCapabilitiesDesktopJpg,
+  servicesExplorerDesktop: {
+    webp: hutomateServicesDesktopWebp,
+    src: hutomateServicesDesktopJpg,
     width: 1920,
     height: 1200,
-    urlLabel: 'hutomate.com/capabilities',
-    pageLabel: 'Capabilities Hero',
-    alt: 'Hutomate Capabilities overview hero featuring the tilted glassmorphic Intelligence Matrix architectural card.',
-    caption: 'Capabilities overview pairing editorial typography with the glassmorphic Intelligence Matrix panel.',
+    urlLabel: 'hutomate.com/#services',
+    pageLabel: 'Services Explorer',
+    alt: 'Hutomate interactive Services Explorer featuring Conversations, Sales, Operations, and AI tabs with the AI Voice Agents workflow card in warm terracotta orange.',
+    caption: 'Interactive Services Explorer pairing category and service tabs with a three-step workflow card.',
   },
-  capabilitiesMobile: {
-    webp: hutomateCapabilitiesMobileWebp,
-    src: hutomateCapabilitiesMobileJpg,
+  servicesExplorerMobile: {
+    webp: hutomateServicesMobileWebp,
+    src: hutomateServicesMobileJpg,
     width: 780,
     height: 1688,
-    pageLabel: 'Mobile Capabilities',
-    alt: 'Hutomate mobile Capabilities page showing responsive typography and the Intelligence Matrix visual.',
+    pageLabel: 'Mobile Services',
+    alt: 'Hutomate mobile Services Explorer showing responsive category tabs and the AI Voice Agents detail card.',
   },
-  integratedExecutionDesktop: {
-    webp: hutomateExecutionDesktopWebp,
-    src: hutomateExecutionDesktopJpg,
+  customSolutionsDesktop: {
+    webp: hutomateCustomSolutionsDesktopWebp,
+    src: hutomateCustomSolutionsDesktopJpg,
     width: 1920,
     height: 1200,
-    urlLabel: 'hutomate.com/capabilities',
-    pageLabel: 'Integrated Execution',
-    alt: 'Hutomate interactive How It All Works Together section synchronizing four stage selectors with a connected Capture, Automate, Execute, and Grow workflow diagram.',
-    caption: 'Interactive Capture -> Automate -> Execute -> Grow loop linking selector controls to node state.',
+    urlLabel: 'hutomate.com/services/custom-business-solutions',
+    pageLabel: 'Custom Solutions',
+    alt: 'Hutomate Custom Business Solutions page presenting Software and automation built around how you operate alongside a Tailored Operations Platform workspace preview.',
+    caption: 'Dedicated Custom Business Solutions route (/services/custom-business-solutions) featuring an interactive operations workspace demo.',
   },
-  industriesOrbitalDesktop: {
-    webp: hutomateIndustriesDesktopWebp,
-    src: hutomateIndustriesDesktopJpg,
+  whoWeHelpDesktop: {
+    webp: hutomateWhoWeHelpDesktopWebp,
+    src: hutomateWhoWeHelpDesktopJpg,
     width: 1920,
     height: 1200,
-    urlLabel: 'hutomate.com/#industries',
-    pageLabel: 'Industries Hub',
-    alt: 'Hutomate Industries We Serve section displaying a central hub connected radially to 12 industry routes.',
-    caption: 'Radial 12-sector orbital diagram routing directly to dedicated industry workflows.',
+    urlLabel: 'hutomate.com/who-we-help',
+    pageLabel: 'Industries Grid',
+    alt: 'Hutomate Who We Help page presenting an architectural 4-column grid of industries including Healthcare, Real Estate, E-commerce, and Education.',
+    caption: 'Dedicated Who We Help page organizing 16 industry applications in a clean editorial grid.',
   },
-  processCardsDesktop: {
+  processStepsDesktop: {
     webp: hutomateProcessDesktopWebp,
     src: hutomateProcessDesktopJpg,
     width: 1920,
     height: 1200,
-    urlLabel: 'hutomate.com/#process',
-    pageLabel: 'Delivery Framework',
-    alt: 'Hutomate 5-phase methodology cards showing Discover, Architect (active), Build, Deploy, and Optimize stages.',
-    caption: 'Interactive 5-phase delivery strip highlighting stage artifacts and architecture milestones.',
+    urlLabel: 'hutomate.com/#how-we-work',
+    pageLabel: 'Delivery Process',
+    alt: 'Hutomate 5-step How We Work section displaying Understand, Plan, Build and integrate, Test and launch, and Support and improve.',
+    caption: 'Five-step delivery process strip detailing how each project moves from brief to live system.',
   },
 };
 
@@ -218,13 +218,13 @@ export const projects = [
     slug: 'hutomate',
     number: '01',
     title: 'Hutomate',
+    cardTitle: 'Hutomate',
     tagline: 'Hutomate — AI Systems & Automation Experience',
     classification: 'Independent Brand & Digital Experience',
     shortDescription:
-      'An independent brand and multi-route digital experience presenting AI agents, workflow automation, Voice AI, 12 sector architectures, and a 5-phase delivery framework.',
+      'Multi-page website for an AI automation business. Covers AI agents, workflow orchestration, Voice AI, and industry-specific setups with interactive diagrams explaining how each system connects.',
     cardDescription:
-      'An independent brand experience presenting AI agents, workflow automation, Voice AI and intelligent business solutions.',
-    cardTags: ['Website', 'AI Solutions', 'Automation'],
+      'Multi-page website for an AI automation business. Covers AI agents, workflow orchestration, Voice AI, and industry-specific setups with interactive diagrams explaining how each system connects.',
     type: 'website',
     layout: 'featured',
     aspectRatio: '16 / 10',
@@ -245,10 +245,10 @@ export const projects = [
       mobile: hutomateMedia.homeHeroMobile,
     },
     overview: {
-      heading: 'A multi-layered digital experience for applied AI systems',
+      heading: 'A warm editorial digital experience for applied AI and automation',
       paragraphs: [
-        'Hutomate was created as an independent brand and digital architecture demonstration exploring how an AI systems studio can communicate autonomous agents, workflow orchestration, Voice AI, and bespoke integrations without relying on generic templates.',
-        'Across dedicated routes for Capabilities (/capabilities/*), 12 specialized Industries (/industries/*), a 5-stage Delivery Process (/process), and consultation intake (/start-project, /contact), the site translates technical operational workflows into interactive visual systems.',
+        'Hutomate is designed as a clear, structured digital platform showing how everyday business automation, AI assistants, voice agents, and custom software connect across tools teams already run.',
+        'Across 13 focused service routes (/services/*), a dedicated Who We Help directory (/who-we-help) spanning 16 industries, and a 5-step delivery process (/#how-we-work), the redesigned site replaces vague hype with concrete workflow demonstrations.',
       ],
       metadata: [
         {
@@ -257,11 +257,11 @@ export const projects = [
         },
         {
           label: 'Domain Focus',
-          value: 'AI Agents, Automation & Voice AI',
+          value: 'AI Assistants, Automation & Custom Software',
         },
         {
           label: 'Site Architecture',
-          value: 'Homepage, 4 Capability Pillars, 12 Sector Pages & Process',
+          value: 'Homepage, 13 Service Routes & 16-Industry Directory',
         },
         {
           label: 'Disciplines',
@@ -275,83 +275,83 @@ export const projects = [
     },
     challenge: {
       eyebrow: '02 / Design objectives',
-      heading: 'Making multi-tool AI workflows concrete and inspectable.',
+      heading: 'Making everyday business automation clear, calm, and inspectable.',
       description:
-        'Automation and AI websites often hide operational mechanics behind vague claims. Hutomate set out to express concrete engineering patterns—multichannel ingestion, API routing, human-in-the-loop governance, and staged cutovers—through calm visual hierarchy and interactive state diagrams.',
+        'Automation and AI websites often hide operational mechanics behind abstract dark visuals and vague claims. Hutomate set out to explain real workflows—message handling, voice calls, invoice extraction, CRM follow-ups, and grounded knowledge answers—in plain language with interactive UI demos.',
       painPoints: [
-        'Separating four technical disciplines—AI Agents, Workflow Automation, Voice AI, and Custom Systems—into clear navigable paths',
-        'Visualizing real cross-tool orchestration across Slack, Gmail, WhatsApp, HubSpot, Zapier, Google Sheets, Salesforce, and Notion',
-        'Mapping distinct workflow applications across 12 industries without cluttering top-level navigation',
-        'Surfacing delivery stages, human approval checkpoints, and non-training data boundaries clearly upfront',
+        'Organizing 13 focused service offerings cleanly across Conversations, Sales, Operations, AI, and Custom Solutions',
+        'Visualizing input-to-outcome automation paths across n8n, Make, Zapier, Retell AI, Vapi, Twilio, OpenAI, Google Workspace, and Microsoft 365',
+        'Presenting 16 distinct industry setups on /who-we-help without overwhelming the main navigation',
+        'Explaining the 5-step delivery process and realistic handoffs upfront before a project inquiry',
       ],
-      visual: hutomateMedia.capabilitiesDesktop,
-      secondaryVisual: hutomateMedia.integratedExecutionDesktop,
+      visual: hutomateMedia.servicesExplorerDesktop,
+      secondaryVisual: hutomateMedia.customSolutionsDesktop,
     },
     approach: {
       eyebrow: '03 / Design approach',
-      heading: 'Atmospheric dark framing balanced with architectural system diagrams.',
+      heading: 'Warm cream editorial canvas paired with terracotta accents and concrete UI previews.',
       description:
-        'The experience opens on a deep midnight navy canvas (#071923) with electric cyan accents (#83DDE2) before transitioning into crisp light surfaces (#F4F7F7) anchored by deep teal (#167C80) interactive diagrams, radial sector maps, and stage-gate process cards.',
+        'The redesigned site trades heavy dark gradients for a warm ivory-cream canvas (#FFFFF0) over subtle architectural grid lines, grounded by near-black Bricolage Grotesque typography (#211A18) and burnt-orange terracotta accents (#C2410C). Dark accents appear selectively inside high-contrast preview frames and the closing banner.',
       pillars: [
-        'Dark-to-light chapter transitions separating brand narrative from system blueprints',
-        'Interactive Capture -> Automate -> Execute -> Grow execution loop',
-        '12-node radial sector diagram adapting cleanly to mobile grids',
-        'Morphing top navigation transitioning from dark header to floating white pill',
+        'Warm ivory and stone surfaces separating editorial copy from interactive workflow frames',
+        'Interactive scenario diagram and tabbed Conversations / Sales / Operations / AI explorer',
+        'Dedicated service routes with live example UI previews for voice calls, invoices, and custom apps',
+        '4-column industry directory adapting seamlessly to single-column mobile views',
       ],
       visual: {
         mode: 'browser-single',
-        primary: hutomateMedia.capabilitiesDesktop,
+        primary: hutomateMedia.servicesExplorerDesktop,
       },
     },
     experienceShowcase: {
       eyebrow: '04 / Experience showcase',
-      heading: 'Homepage, capability flows, sector mapping & process architecture',
+      heading: 'Homepage diagram, services explorer, custom solutions & industry grid',
       subheading:
-        'Selected visual compositions across the desktop and mobile experience, maintaining Hutomate’s native dark-navy and teal interface palette.',
+        'Selected visual compositions across the redesigned desktop and mobile experience, maintaining Hutomate’s warm cream, charcoal, and terracotta palette.',
       anchorStory: {
-        title: 'Integrated Execution Workflow',
+        title: 'Custom Business Solutions & Interactive Service Explorer',
         description:
-          'On the Capabilities hub, four selectable execution stages synchronize on the left with a connected four-node workflow diagram on the right—illustrating how signals move from multichannel capture through validation, agent execution, and continuous optimization.',
+          'Dedicated service pages like /services/custom-business-solutions pair plain-language scope summaries with animated workspace previews, while the homepage Services Explorer lets visitors compare Conversations, Sales, Operations, and AI workflows step by step.',
         mode: 'browser-layered',
         screens: [
-          hutomateMedia.integratedExecutionDesktop,
-          hutomateMedia.capabilitiesDesktop,
+          hutomateMedia.customSolutionsDesktop,
+          hutomateMedia.servicesExplorerDesktop,
         ],
       },
       highlights: [
         {
           id: 'hutomate-industries',
-          title: '12-Sector Orbital Architecture',
+          title: '16-Industry Directory & Responsive Service Explorer',
           description:
-            'An interactive radial hub links a central Hutomate node to 12 industry routes—from Legal Practices and Healthcare to Financial Services and E-Commerce—paired with dedicated mobile capability views.',
+            'The /who-we-help page presents 16 industry applications—from Healthcare & Clinics and Real Estate to E-commerce and Education—in a numbered editorial grid, paired with the mobile Services Explorer experience.',
           align: 'left',
           composition: 'browser-with-mobile',
           screens: [
-            hutomateMedia.industriesOrbitalDesktop,
-            hutomateMedia.capabilitiesMobile,
+            hutomateMedia.whoWeHelpDesktop,
+            hutomateMedia.servicesExplorerMobile,
           ],
         },
         {
           id: 'hutomate-process',
-          title: 'Interactive 5-Phase Delivery Framework',
+          title: 'Clear 5-Step Delivery Process',
           description:
-            'Five clickable methodology cards (Discover, Architect, Build, Deploy, Optimize) expose phase deliverables, progress indicators, and engineering checkpoints directly on the homepage and dedicated /process route.',
+            'Five structured columns—Understand, Plan, Build and integrate, Test and launch, and Support and improve—walk prospective clients through how each workflow moves from brief to live system.',
           align: 'right',
           composition: 'browser-single',
-          screens: [hutomateMedia.processCardsDesktop],
+          screens: [hutomateMedia.processStepsDesktop],
         },
       ],
       gallery: {
         title: 'Key Interface Views',
         subtitle:
-          'Step through the primary desktop compositions across homepage, capabilities, industry mapping, and methodology.',
+          'Step through the primary desktop compositions across the homepage, services explorer, custom business solutions, industry directory, and delivery process.',
         kind: 'browser',
         screens: [
           hutomateMedia.homeHeroDesktop,
-          hutomateMedia.capabilitiesDesktop,
-          hutomateMedia.integratedExecutionDesktop,
-          hutomateMedia.industriesOrbitalDesktop,
-          hutomateMedia.processCardsDesktop,
+          hutomateMedia.servicesExplorerDesktop,
+          hutomateMedia.customSolutionsDesktop,
+          hutomateMedia.whoWeHelpDesktop,
+          hutomateMedia.processStepsDesktop,
         ],
       },
     },
@@ -359,35 +359,35 @@ export const projects = [
       eyebrow: '05 / Implemented architecture',
       heading: 'Interactive structure built across every route',
       intro:
-        'Each page pairs clean editorial hierarchy with interactive UI components built to clarify technical scope.',
+        'Each page pairs warm editorial hierarchy with focused UI components built to clarify practical scope.',
       items: [
         {
           number: '01',
-          title: 'Scroll-Morphing Navigation & Capabilities Dropdown',
-          tag: 'Navigation',
+          title: 'Interactive Input-to-Outcome Hero Diagram',
+          tag: 'Homepage',
           description:
-            'Transitions from a flush dark header at scroll top into a centered floating white pill bar with an accessible Capabilities submenu linking directly to all four technical pillars.',
+            'Five clickable scenario tabs—Lead management, Document processing, Sales follow-ups, Internal operations, and Customer communication—highlight live routing paths from input sources to outcomes.',
         },
         {
           number: '02',
-          title: 'Synchronized 4-Stage Execution Diagram',
-          tag: 'Capabilities',
+          title: 'Tabbed Services Explorer & 13 Service Routes',
+          tag: 'Services',
           description:
-            'Interactive tab controls (01 Capture through 04 Grow) visually highlight stage relationships across multichannel intake, API orchestration, autonomous agents, and telemetry.',
+            'Nested category and service tabs switch a warm terracotta workflow panel covering Conversations, Sales, Operations, and AI, linking directly to 13 dedicated /services/* pages.',
         },
         {
           number: '03',
-          title: 'Radial 12-Sector Hub with Mobile Grid Adaptation',
+          title: '16-Industry Who We Help Directory',
           tag: 'Industries',
           description:
-            'Connects 12 clickable sector cards around a central hub on desktop while reorganizing into a scannable 2-column grid with uppercase category labels on mobile.',
+            'Clean hairline-divided 4-column grid on /who-we-help organizing sector workflows alongside business-stage guidance for startups through enterprise teams.',
         },
         {
           number: '04',
-          title: 'Interactive 5-Phase Methodology & Stage-Gate Spec',
+          title: '5-Step Delivery Process & Direct Intake Form',
           tag: 'Process',
           description:
-            'Highlights active phase selection alongside dedicated /process roadmap cards detailing deliverables, client time commitment, and staged cutover governance.',
+            'Clear stage-by-stage rollout overview leading directly into a focused consultation form at /#contact without distracting popups or unnecessary steps.',
         },
       ],
     },
@@ -395,56 +395,56 @@ export const projects = [
       eyebrow: '06 / Visual direction',
       heading: 'Hutomate interface palette & typography tokens',
       description:
-        'Extracted directly from the live stylesheet: deep midnight navy grounds paired with clinical cloud-white surfaces, deep teal controls, and electric cyan dark-mode accents.',
+        'Extracted directly from the redesigned live stylesheet: warm ivory-cream grounds paired with soft stone surfaces, deep charcoal ink, and burnt-orange terracotta accents.',
       colors: [
-        { name: 'Midnight Navy', hex: '#071923', role: 'Dark Hero & Canvas' },
-        { name: 'Deep Ocean', hex: '#0B3038', role: 'Elevated Dark Surface' },
-        { name: 'Deep Teal', hex: '#167C80', role: 'Light CTAs & Active State' },
-        { name: 'Electric Cyan', hex: '#83DDE2', role: 'Dark Highlights & Rules' },
-        { name: 'Cloud White', hex: '#F4F7F7', role: 'Light Section Canvas' },
-        { name: 'Charcoal', hex: '#17252B', role: 'Primary Ink' },
+        { name: 'Warm Ivory', hex: '#FFFFF0', role: 'Primary Page Canvas' },
+        { name: 'Warm Stone', hex: '#F6F4E7', role: 'Alternate Surface' },
+        { name: 'Terracotta', hex: '#C2410C', role: 'Primary CTAs & Accents' },
+        { name: 'Deep Charcoal', hex: '#211A18', role: 'Display Headings & Ink' },
+        { name: 'Muted Umber', hex: '#5A524E', role: 'Body Copy' },
+        { name: 'Sandstone Rule', hex: '#E0DACB', role: 'Hairline Borders' },
       ],
       typography: [
         {
-          role: 'Display & Body UI',
-          family: 'Inter (300–800)',
-          sample: 'AI-Powered. Business-Engineered.',
-          notes: 'Tight negative tracking on display headlines paired with clean 1rem body prose.',
+          role: 'Display Headlines',
+          family: 'Bricolage Grotesque (400–700)',
+          sample: 'Make everyday business work simpler.',
+          notes: 'Geometric editorial display face with tight, approachable character.',
         },
         {
-          role: 'Technical Telemetry',
-          family: 'JetBrains Mono (400–600)',
-          sample: 'PHASE 02 // ARCHITECT · SYS // ARCH',
-          notes: 'Used for stage tags, eyebrows, and architectural diagram badges.',
+          role: 'Body & UI Copy',
+          family: 'Inter (400–700)',
+          sample: 'Conversations · Sales · Operations · AI',
+          notes: 'Used across navigation, body copy, interactive tabs, and UI workflow previews.',
         },
       ],
       principles: [
-        'High-contrast dark and light chapter alternation',
-        'Interactive node diagrams instead of static stock illustrations',
-        'Consistent numbered eyebrows across capabilities and process stages',
+        'Warm ivory canvas with restrained hairline grid structure',
+        'Concrete product UI mockups instead of abstract stock imagery',
+        'Selective terracotta accents guiding attention to key actions and step numbers',
       ],
     },
     techStack: {
       eyebrow: '07 / Technical foundation',
       heading: 'Frontend architecture observed in production',
       description:
-        'Built as a responsive single-page React application with scroll-triggered GSAP motion and modular CSS tokens.',
+        'Built as a responsive single-page React application with Vite, scroll-triggered GSAP motion, and modular CSS tokens.',
       groups: [
         {
           category: 'Frontend & Motion',
-          items: ['React', 'GSAP', 'CSS Custom Properties', 'Fluid clamp() Type', 'Vector Icons'],
+          items: ['React', 'GSAP', 'CSS Custom Properties', 'Inline SVG Diagrams', 'Google Fonts'],
         },
         {
           category: 'Build & Delivery',
-          items: ['Vite / Rolldown', 'Route Code Splitting', 'Vercel Hosting'],
+          items: ['Vite', 'Route Code Splitting', 'Cloudflare Edge Delivery'],
         },
       ],
     },
     outcome: {
       eyebrow: '08 / Conclusion',
-      heading: 'A cohesive digital blueprint for applied AI systems.',
+      heading: 'A grounded, approachable digital home for business automation.',
       summary:
-        'Hutomate brings together interactive capability flows, 12 industry routes, and a transparent 5-phase delivery framework into a single, inspectable web experience—clarifying complex automation engineering without generic hype.',
+        'The redesigned Hutomate brings together interactive workflow diagrams, 13 focused service routes, a 16-industry directory, and a transparent 5-step delivery process inside a calm editorial experience built around real everyday work.',
       visual: {
         mode: 'mobile-bleed',
         primary: hutomateMedia.homeHeroMobile,
@@ -458,11 +458,10 @@ export const projects = [
     tagline: 'Bexley LifeScience — Pharmaceutical Distribution Showcase',
     classification: 'Client Project',
     shortDescription:
-      'A concept website demonstrating B2B pharmaceutical distribution clarity, a 9-formulation catalog architecture, statutory license visibility, and WhatsApp-based trade enquiry routing.',
+      'Company website for a Chennai-based pharmaceutical distributor supplying hospitals and pharmacies across Tamil Nadu. Organises nine formulations with individual spec pages, licensing details, and a direct WhatsApp enquiry form.',
     cardTitle: 'Bexley LifeScience',
-    cardDescriptor: 'Pharmaceutical Distribution',
     cardDescription:
-      'A professional digital experience designed to present pharmaceutical products, distribution capabilities and business enquiries clearly.',
+      'Company website for a Chennai-based pharmaceutical distributor supplying hospitals and pharmacies across Tamil Nadu. Organises nine formulations with individual spec pages, licensing details, and a direct WhatsApp enquiry form.',
     cardServices: ['Website Design', 'Information Architecture', 'Frontend Engineering'],
     type: 'website',
     layout: 'asymmetric-left',
@@ -697,13 +696,11 @@ export const projects = [
     title: 'D-Wings',
     tagline: 'D-Wings — Editorial Couture & Fashion Experience',
     classification: 'Concept Project / Website Demonstration',
-    projectType: 'Concept Project',
     shortDescription:
-      'An editorial-inspired e-commerce concept experience designed for a contemporary fashion brand, pairing couture campaign imagery with calm collection browsing.',
+      'Fashion and couture storefront designed around campaign photography and lookbook pacing. Gives garments room to stand out across collections, keeping navigation minimal and browsing straightforward on desktop and mobile.',
     cardTitle: 'D-Wings',
-    cardDescriptor: 'Fashion & Couture',
     cardDescription:
-      'An editorial-inspired e-commerce concept combining couture campaign imagery with an elegant fashion browsing experience.',
+      'Fashion and couture storefront designed around campaign photography and lookbook pacing. Gives garments room to stand out across collections, keeping navigation minimal and browsing straightforward on desktop and mobile.',
     cardServices: ['Creative Direction', 'Editorial UI/UX', 'Frontend Engineering'],
     type: 'website',
     layout: 'grid',

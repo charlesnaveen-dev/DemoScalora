@@ -31,20 +31,13 @@ function resolveWorkShowcase(workConfig = []) {
       if (entry.source === 'project') {
         const match = projects.find((item) => item.slug === entry.slug);
         if (!match) return null;
-        const isConcept =
-          entry.isConcept ??
-          (match.projectType === 'Concept Project' ||
-            /concept/i.test(match.classification || ''));
         return {
           key: `project-${match.slug}`,
           slug: match.slug,
-          title: match.title,
-          label: entry.label || match.projectType || match.classification,
+          title: match.cardTitle || match.title,
           summary: entry.summary || match.cardDescription || match.shortDescription,
-          highlights: entry.highlights || [],
+          liveUrl: match.liveUrl || null,
           thumbnail: match.thumbnail || null,
-          isConcept,
-          ctaLabel: isConcept ? 'View Concept' : 'View Project',
         };
       }
 
@@ -54,12 +47,9 @@ function resolveWorkShowcase(workConfig = []) {
         key: `concept-${concept.slug}`,
         slug: concept.slug,
         title: entry.title || concept.title,
-        label: entry.label || concept.label || 'Concept Project',
         summary: entry.summary || concept.summary,
-        highlights: entry.highlights || [],
+        liveUrl: null,
         thumbnail: null,
-        isConcept: true,
-        ctaLabel: 'View Concept',
       };
     })
     .filter(Boolean);
@@ -110,7 +100,8 @@ export default function ServiceDetailPage() {
     const registerTransition = (isDesktop) => {
       const offerEl = transitionEl.querySelector('#what-we-offer');
       const heroStack = transitionEl.querySelector('.sd-hero__content');
-      const heroShapes = transitionEl.querySelector('.sd-hero__shapes');
+      const heroStage = transitionEl.querySelector('.shc-stage');
+      const heroSlots = transitionEl.querySelectorAll('.shc-slot');
       const heroGrid = transitionEl.querySelector('.sd-hero__grid-svg');
 
       if (!offerEl) return;
@@ -133,13 +124,24 @@ export default function ServiceDetailPage() {
         );
       }
 
-      if (heroShapes) {
+      if (isDesktop && heroStage) {
         tl.to(
-          heroShapes,
+          heroStage,
           {
-            y: isDesktop ? -78 : -32,
-            scale: isDesktop ? 0.955 : 0.975,
-            opacity: isDesktop ? 0.2 : 0.42,
+            y: -78,
+            scale: 0.955,
+            opacity: 0.2,
+            duration: 0.82,
+            ease: 'none',
+          },
+          0
+        );
+      } else if (!isDesktop && heroSlots.length > 0) {
+        tl.to(
+          heroSlots,
+          {
+            y: -22,
+            opacity: 0.45,
             duration: 0.82,
             ease: 'none',
           },
@@ -151,8 +153,8 @@ export default function ServiceDetailPage() {
         tl.to(
           heroStack,
           {
-            y: isDesktop ? -134 : -48,
-            opacity: isDesktop ? 0.14 : 0.32,
+            y: isDesktop ? -134 : -38,
+            opacity: isDesktop ? 0.14 : 0.38,
             duration: 0.78,
             ease: 'none',
           },
@@ -161,11 +163,11 @@ export default function ServiceDetailPage() {
       }
     };
 
-    mm.add('(min-width: 960px) and (min-height: 740px)', () => {
+    mm.add('(min-width: 1024px) and (min-height: 740px)', () => {
       registerTransition(true);
     });
 
-    mm.add('(max-width: 959px), (max-height: 739px)', () => {
+    mm.add('(max-width: 1023px), (max-height: 739px)', () => {
       registerTransition(false);
     });
 
@@ -421,7 +423,6 @@ export default function ServiceDetailPage() {
         >
           <div className="container">
             <div className="sd-section-head" data-reveal>
-              <span className="eyebrow eyebrow--amber">04 / Our work</span>
               <h2
                 id={`sd-work-heading-${service.slug}`}
                 className="display-h2 sd-section-head__title"
@@ -445,55 +446,63 @@ export default function ServiceDetailPage() {
                   className="sd-project-card"
                   data-reveal-item
                 >
-                  {project.thumbnail && (
-                    <Link
-                      to={`/work/${project.slug}`}
-                      className="sd-project-card__media"
-                      aria-label={`${project.ctaLabel}: ${project.title}`}
-                    >
-                      <MediaPicture
-                        media={project.thumbnail}
-                        sizes="(max-width: 767px) 92vw, 480px"
-                        className="sd-project-card__img"
-                      />
-                    </Link>
-                  )}
+                  {project.thumbnail &&
+                    (project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="sd-project-card__media"
+                        aria-label={`Open ${project.title} live website (opens in a new tab)`}
+                      >
+                        <MediaPicture
+                          media={project.thumbnail}
+                          sizes="(max-width: 767px) 92vw, 480px"
+                          className="sd-project-card__img"
+                        />
+                      </a>
+                    ) : (
+                      <Link
+                        to={`/work/${project.slug}`}
+                        className="sd-project-card__media"
+                        aria-label={`View ${project.title}`}
+                      >
+                        <MediaPicture
+                          media={project.thumbnail}
+                          sizes="(max-width: 767px) 92vw, 480px"
+                          className="sd-project-card__img"
+                        />
+                      </Link>
+                    ))}
 
                   <div className="sd-project-card__body">
-                    <div className="sd-project-card__meta">
-                      <span
-                        className={`sd-project-card__label${
-                          project.isConcept
-                            ? ' sd-project-card__label--concept'
-                            : ''
-                        }`}
-                      >
-                        {project.label}
-                      </span>
-                    </div>
-
                     <h3 className="display-h3 sd-project-card__title">
                       {project.title}
                     </h3>
                     <p className="sd-project-card__summary">{project.summary}</p>
 
-                    {project.highlights.length > 0 && (
-                      <ul className="sd-project-card__tags" aria-label="Focus areas">
-                        {project.highlights.map((tag) => (
-                          <li key={tag} className="sd-tech-tag">
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    <Link
-                      to={`/work/${project.slug}`}
-                      className="sd-project-card__link"
-                    >
-                      <span>{project.ctaLabel}</span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </Link>
+                    <div className="sd-project-card__footer">
+                      {project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="sd-project-card__cta"
+                          aria-label={`View ${project.title} website (opens in a new tab)`}
+                        >
+                          <span>View Website</span>
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <Link
+                          to={`/work/${project.slug}`}
+                          className="sd-project-card__cta"
+                        >
+                          <span>View Project</span>
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </article>
               ))}
@@ -510,9 +519,6 @@ export default function ServiceDetailPage() {
       >
         <div className="container sd-faq__grid">
           <div className="sd-faq__intro" data-reveal>
-            <span className="eyebrow">
-              {showOurWork ? '05' : '04'} / Frequently asked questions
-            </span>
             <h2
               id={`sd-faq-heading-${service.slug}`}
               className="display-h2 sd-section-head__title"

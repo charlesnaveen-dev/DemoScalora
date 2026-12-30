@@ -175,27 +175,21 @@ export const SERVICE_DETAIL_CONTENT = {
       note: 'Timelines are typical estimates and vary depending on page count, custom features, and how quickly content and feedback are ready.',
     },
     ourWork: {
-      heading: 'Recent web projects & concepts',
+      heading: 'Recent web projects',
       intro:
-        'Real websites and concept demonstrations showing how we organise messaging, product discovery, and enquiries.',
+        'Websites we have designed and built, ready to explore live.',
       items: [
         {
           source: 'project',
           slug: 'bexley-lifescience',
-          label: 'Client Project',
-          highlights: ['Business Website', 'Product Catalog', 'WhatsApp Enquiries'],
         },
         {
           source: 'project',
           slug: 'hutomate',
-          label: 'Independent Brand & Digital Experience',
-          highlights: ['Multi-Page Site', 'Brand Direction', 'Interactive Flows'],
         },
         {
           source: 'project',
           slug: 'd-wings',
-          label: 'Concept Project',
-          highlights: ['Online Storefront Concept', 'Editorial Layout', 'Visual Framing'],
         },
       ],
     },

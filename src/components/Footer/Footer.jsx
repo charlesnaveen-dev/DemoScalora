@@ -16,6 +16,26 @@ const NAV_LINKS = [
   { label: 'Contact', to: '/contact' },
 ];
 
+function InstagramIcon({ size = 15 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export default function Footer() {
   const handleBackToTop = () => {
     scrollToTop(false);
@@ -24,24 +44,14 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
-        <div className="site-footer__status-bar">
-          <span className="site-footer__studio-tag">
-            Creative technology studio
-          </span>
-          <span className="site-footer__availability">
-            <span className="site-footer__availability-dot" aria-hidden="true" />
-            <span>Open for new studio projects</span>
-          </span>
-        </div>
-
         <div className="site-footer__top">
           <div className="site-footer__brand-col">
             <Link to="/" className="footer-brand">
               <span className="footer-brand__wordmark">{siteConfig.brand}</span>
             </Link>
             <p className="site-footer__intro">
-              Creative thinking, digital design, software engineering, and practical automation
-              unified for ambitious businesses.
+              Strategy, digital experiences, software engineering, and intelligent automation —
+              bringing ambitious business ideas to life through technology.
             </p>
             <div className="site-footer__contact-list">
               <a
@@ -110,19 +120,38 @@ export default function Footer() {
             <div className="site-footer__col">
               <h2 className="site-footer__heading">Connect</h2>
               <ul className="site-footer__links">
-                {siteConfig.socials.map((social) => (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="site-footer__link site-footer__link--external"
-                    >
-                      <span>{social.label}</span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
+                {siteConfig.socials.map((social) => {
+                  const isInstagram = social.key === 'instagram';
+                  const hasUrl = Boolean(social.href && social.href.trim());
+
+                  return (
+                    <li key={social.key ?? social.label}>
+                      {hasUrl ? (
+                        <a
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="site-footer__link site-footer__link--external"
+                        >
+                          {isInstagram && <InstagramIcon size={15} />}
+                          <span>{social.label}</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span
+                          className="site-footer__link site-footer__link--external site-footer__link--placeholder"
+                          aria-disabled="true"
+                          data-placeholder-social={social.key}
+                          title="Instagram profile URL coming soon — update INSTAGRAM_URL in src/data/siteData.js"
+                        >
+                          {isInstagram && <InstagramIcon size={15} />}
+                          <span>{social.label}</span>
+                          <span className="site-footer__link-tag">Soon</span>
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -130,7 +159,7 @@ export default function Footer() {
 
         <div className="site-footer__bottom">
           <p className="site-footer__copyright">
-            © 2026 {siteConfig.brand}. Creative Technology Studio. All rights reserved.
+            © 2026 {siteConfig.brand}. All rights reserved.
           </p>
 
           <button

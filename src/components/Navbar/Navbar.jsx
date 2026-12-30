@@ -2,6 +2,8 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import MagneticButton from '../MagneticButton/MagneticButton';
+import scalarowLogoWebp from '../../assets/scalarow-logo.webp';
+import scalarowLogoPng from '../../assets/scalarow-logo.png';
 import './Navbar.css';
 
 const SERVICE_COLUMNS = [
@@ -58,8 +60,21 @@ const SERVICE_COLUMNS = [
   },
 ];
 
-function ScalarowLogo() {
-  return <span className="navbar-wordmark">SCALAROW</span>;
+function ScalarowLogo({ className = '' }) {
+  return (
+    <picture className={`navbar-logo${className ? ` ${className}` : ''}`}>
+      <source srcSet={scalarowLogoWebp} type="image/webp" />
+      <img
+        src={scalarowLogoPng}
+        alt="SCALAROW Digital Technology Agency"
+        width="991"
+        height="185"
+        decoding="async"
+        fetchPriority="high"
+        className="navbar-logo__img"
+      />
+    </picture>
+  );
 }
 
 export default function Navbar() {
@@ -477,7 +492,7 @@ export default function Navbar() {
         <div ref={drawerSheetRef} className="mobile-drawer__sheet">
           <div className="mobile-drawer__header">
             <Link to="/" className="navbar-brand" onClick={closeDrawer}>
-              <ScalarowLogo />
+              <ScalarowLogo className="navbar-logo--drawer" />
             </Link>
             <button
               type="button"

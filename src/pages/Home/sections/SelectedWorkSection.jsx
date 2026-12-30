@@ -30,14 +30,6 @@ function ProjectSlide({ project, index, total, isOffscreen }) {
           <div className="sw-slide__meta">
             <span className="tabular-num sw-slide__index">{project.number}</span>
             <span className="sw-slide__category">{project.category}</span>
-            {project.projectType && (
-              <>
-                <span className="sw-slide__meta-sep" aria-hidden="true">
-                  ·
-                </span>
-                <span className="sw-slide__type">{project.projectType}</span>
-              </>
-            )}
           </div>
 
           <h3 id={titleId} className="sw-slide__title">

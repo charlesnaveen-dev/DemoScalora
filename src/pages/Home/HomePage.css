@@ -30,6 +30,7 @@ body:has(.home-page) .site-header:not(.is-scrolled):not(.is-menu-open) {
 .home-hero-transition {
   position: relative;
   isolation: isolate;
+  background-color: #faf9f5;
   overflow-x: clip;
 }
 
@@ -54,22 +55,22 @@ body:has(.home-page) .site-header:not(.is-scrolled):not(.is-menu-open) {
   margin-block-start: 0;
 }
 
-@media (min-width: 960px) and (min-height: 740px) {
+@media (min-width: 960px) and (min-height: 560px) {
   .home-hero-transition .home-hero {
     position: sticky;
     top: 0;
   }
 }
 
-@media (max-width: 959px) {
-  .home-hero-transition.is-mobile-sticky .home-hero {
-    position: sticky;
-    top: 0;
-  }
+.home-hero-transition.is-hero-sticky .home-hero,
+.home-hero-transition.is-mobile-sticky .home-hero {
+  position: sticky;
+  top: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-hero-transition .home-hero,
+  .home-hero-transition.is-hero-sticky .home-hero,
   .home-hero-transition.is-mobile-sticky .home-hero {
     position: relative;
   }
@@ -296,6 +297,26 @@ body:has(.home-page) .site-header:not(.is-scrolled):not(.is-menu-open) {
   gap: 1.35rem;
 }
 
+.enquiry-honeypot {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-closing__inline-email {
+  color: var(--brand-aqua);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-closing__inline-email:hover {
+  color: var(--ink-on-dark);
+}
+
 .home-closing__field {
   display: grid;
   gap: 0.45rem;
@@ -330,7 +351,7 @@ body:has(.home-page) .site-header:not(.is-scrolled):not(.is-menu-open) {
   min-inline-size: 0;
   padding: 0.8rem 0.95rem;
   font-family: var(--font-body);
-  font-size: 0.96875rem;
+  font-size: max(1rem, 0.96875rem);
   line-height: 1.5;
   color: var(--ink-on-dark);
   background-color: rgba(255, 255, 255, 0.03);
@@ -534,6 +555,10 @@ body:has(.home-page) .site-header:not(.is-scrolled):not(.is-menu-open) {
 }
 
 @media (max-width: 859px) {
+  .home-closing {
+    padding-block: clamp(3.5rem, 8vw, 5rem);
+  }
+
   .home-closing__grid {
     align-items: start;
   }

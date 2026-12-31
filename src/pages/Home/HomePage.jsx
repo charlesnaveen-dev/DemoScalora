@@ -37,17 +37,18 @@ export default function HomePage({ deferHeroEntrance = false }) {
       const isDesktop = mode === 'desktop';
       const isMobileSticky = mode === 'mobile-sticky';
       const heroEl = transitionEl.querySelector('.home-hero');
+      const workEl = transitionEl.querySelector('#selected-work');
       const heroContent = transitionEl.querySelector('.home-hero__content');
       const heroGrid = transitionEl.querySelector('.home-hero__grid');
       const heroStrip = transitionEl.querySelector('.home-hero__services');
 
-      if (!heroEl) return;
+      if (!heroEl || !workEl) return;
 
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: transitionEl,
-          start: 'top top',
-          end: () => `+=${Math.max(heroEl.offsetHeight, 320)}`,
+          trigger: workEl,
+          start: 'top bottom',
+          end: 'top top',
           scrub: isMobileSticky ? 0.18 : 0.35,
           invalidateOnRefresh: true,
         },
@@ -58,7 +59,7 @@ export default function HomePage({ deferHeroEntrance = false }) {
           heroGrid,
           {
             y: isDesktop ? -28 : isMobileSticky ? -22 : -12,
-            duration: 0.85,
+            duration: 1,
             ease: 'none',
           },
           0
@@ -70,10 +71,10 @@ export default function HomePage({ deferHeroEntrance = false }) {
           heroContent,
           {
             ...(isMobileSticky
-              ? { yPercent: -20 }
-              : { y: isDesktop ? -120 : -44 }),
-            opacity: isDesktop ? 0.16 : isMobileSticky ? 0.18 : 0.34,
-            duration: 0.78,
+              ? { yPercent: -18 }
+              : { y: isDesktop ? -108 : -44 }),
+            opacity: isDesktop ? 0.14 : isMobileSticky ? 0.16 : 0.34,
+            duration: 0.9,
             ease: 'none',
           },
           0
@@ -84,9 +85,9 @@ export default function HomePage({ deferHeroEntrance = false }) {
         tl.to(
           heroStrip,
           {
-            y: isDesktop ? -24 : isMobileSticky ? -18 : -10,
-            opacity: isDesktop || isMobileSticky ? 0 : 0.25,
-            duration: 0.48,
+            y: isDesktop ? -20 : isMobileSticky ? -14 : -8,
+            opacity: isDesktop || isMobileSticky ? 0.08 : 0.28,
+            duration: 0.78,
             ease: 'none',
           },
           0
@@ -98,17 +99,12 @@ export default function HomePage({ deferHeroEntrance = false }) {
       const heroEl = transitionEl.querySelector('.home-hero');
       if (!heroEl) return false;
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      if (vh < 560) return false;
-      return heroEl.offsetHeight >= vh - 2;
+      if (vh < 520) return false;
+      // Allow sticky full-viewport hero on all screens where hero fits within viewport
+      return heroEl.offsetHeight <= vh + 24 && heroEl.offsetHeight >= vh - 2;
     };
 
-    mm.add('(min-width: 960px) and (min-height: 740px)', () => {
-      transitionEl.classList.remove('is-mobile-sticky');
-      registerTransition('desktop');
-    });
-
-    mm.add('(max-width: 959px), (max-height: 739px)', () => {
-      const isNarrowViewport = window.matchMedia('(max-width: 959px)').matches;
+    mm.add('(min-width: 960px)', () => {
       let alive = true;
       let currentSticky = false;
       let innerCtx = null;
@@ -116,23 +112,24 @@ export default function HomePage({ deferHeroEntrance = false }) {
 
       const mount = (useSticky) => {
         currentSticky = useSticky;
-        transitionEl.classList.toggle('is-mobile-sticky', useSticky);
+        transitionEl.classList.toggle('is-hero-sticky', useSticky);
+        transitionEl.classList.remove('is-mobile-sticky');
         innerCtx?.revert();
         innerCtx = gsap.context(() => {
-          registerTransition(useSticky ? 'mobile-sticky' : 'fallback');
+          registerTransition(useSticky ? 'desktop' : 'fallback');
         }, transitionEl);
       };
 
       const evaluate = () => {
         if (!alive) return;
-        const nextSticky = isNarrowViewport && heroFillsViewport();
+        const nextSticky = heroFillsViewport();
         if (nextSticky !== currentSticky) {
           mount(nextSticky);
           scheduleScrollTriggerRefresh();
         }
       };
 
-      mount(isNarrowViewport && heroFillsViewport());
+      mount(heroFillsViewport());
 
       const onResize = () => {
         if (rafId !== null) return;
@@ -153,7 +150,58 @@ export default function HomePage({ deferHeroEntrance = false }) {
         if (rafId !== null) window.cancelAnimationFrame(rafId);
         window.removeEventListener('resize', onResize);
         window.removeEventListener('orientationchange', onResize);
-        transitionEl.classList.remove('is-mobile-sticky');
+        transitionEl.classList.remove('is-hero-sticky');
+        innerCtx?.revert();
+      };
+    });
+
+    mm.add('(max-width: 959px)', () => {
+      let alive = true;
+      let currentSticky = false;
+      let innerCtx = null;
+      let rafId = null;
+
+      const mount = (useSticky) => {
+        currentSticky = useSticky;
+        transitionEl.classList.toggle('is-mobile-sticky', useSticky);
+        transitionEl.classList.toggle('is-hero-sticky', useSticky);
+        innerCtx?.revert();
+        innerCtx = gsap.context(() => {
+          registerTransition(useSticky ? 'mobile-sticky' : 'fallback');
+        }, transitionEl);
+      };
+
+      const evaluate = () => {
+        if (!alive) return;
+        const nextSticky = heroFillsViewport();
+        if (nextSticky !== currentSticky) {
+          mount(nextSticky);
+          scheduleScrollTriggerRefresh();
+        }
+      };
+
+      mount(heroFillsViewport());
+
+      const onResize = () => {
+        if (rafId !== null) return;
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          evaluate();
+        });
+      };
+
+      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('orientationchange', onResize, { passive: true });
+      document.fonts?.ready?.then(() => {
+        if (alive) evaluate();
+      });
+
+      return () => {
+        alive = false;
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('orientationchange', onResize);
+        transitionEl.classList.remove('is-mobile-sticky', 'is-hero-sticky');
         innerCtx?.revert();
       };
     });
@@ -161,7 +209,7 @@ export default function HomePage({ deferHeroEntrance = false }) {
     scheduleScrollTriggerRefresh();
 
     return () => {
-      transitionEl.classList.remove('is-mobile-sticky');
+      transitionEl.classList.remove('is-mobile-sticky', 'is-hero-sticky');
       mm.revert();
     };
   }, []);

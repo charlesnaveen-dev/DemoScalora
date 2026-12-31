@@ -118,6 +118,10 @@
 
 /* Mobile (< 640px): Vertical stack with subtle horizontal dividers */
 @media (max-width: 639px) {
+  .hw-section {
+    padding-block: clamp(3.5rem, 7vw, 5rem);
+  }
+
   .hw-stage:not(:first-child) {
     padding-block-start: 1.85rem;
     margin-block-start: 1.85rem;

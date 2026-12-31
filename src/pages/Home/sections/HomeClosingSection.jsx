@@ -1,55 +1,24 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { siteConfig } from '../../../data/siteData';
+import { submitEnquiry, validateEnquiry } from '../../../utils/enquiry';
 import { homeClosingContent } from '../homeSectionsData';
 
 const INITIAL_VALUES = {
-  name: '',
+  fullName: '',
   email: '',
   phone: '',
-  message: '',
+  website: '',
 };
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validateFields(values) {
-  const errors = {};
-  const trimmedName = values.name.trim();
-  const trimmedEmail = values.email.trim();
-
-  if (!trimmedName) {
-    errors.name = 'Please enter your name.';
-  }
-
-  if (!trimmedEmail) {
-    errors.email = 'Please enter your email address.';
-  } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-    errors.email = 'Please enter a valid email address.';
-  }
-
-  return errors;
-}
-
-function buildEnquiryText(data) {
-  const lines = [
-    `Name: ${data.name}`,
-    `Email: ${data.email}`,
-    data.phone ? `Phone Number: ${data.phone}` : null,
-    data.message ? '' : null,
-    data.message ? 'Project Details:' : null,
-    data.message ? data.message : null,
-  ].filter((line) => line !== null);
-
-  return lines.join('\n');
-}
 
 export default function HomeClosingSection({ id = 'start-a-project' }) {
   const headingId = useId();
   const nameId = useId();
   const emailId = useId();
   const phoneId = useId();
-  const messageId = useId();
+  const websiteId = useId();
   const nameErrorId = useId();
   const emailErrorId = useId();
+  const phoneErrorId = useId();
   const statusId = useId();
 
   const [values, setValues] = useState(INITIAL_VALUES);
@@ -57,26 +26,18 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
   const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [submittedData, setSubmittedData] = useState(null);
-  const [copied, setCopied] = useState(false);
+  const [submittedSuccess, setSubmittedSuccess] = useState(false);
 
   const formRef = useRef(null);
   const confirmHeadingRef = useRef(null);
-  const copyTimerRef = useRef(null);
+  const startedAtRef = useRef(Date.now());
+  const inFlightRef = useRef(false);
 
   useEffect(() => {
-    if (submittedData && confirmHeadingRef.current) {
+    if (submittedSuccess && confirmHeadingRef.current) {
       confirmHeadingRef.current.focus();
     }
-  }, [submittedData]);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
+  }, [submittedSuccess]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -85,7 +46,7 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
     setSubmitError('');
 
     if (touched[name]) {
-      const nextErrors = validateFields(nextValues);
+      const nextErrors = validateEnquiry(nextValues);
       setErrors((prev) => ({
         ...prev,
         [name]: nextErrors[name] || '',
@@ -95,98 +56,73 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
 
   const handleBlur = (event) => {
     const { name } = event.target;
-    if (name !== 'name' && name !== 'email') return;
+    if (name !== 'fullName' && name !== 'email' && name !== 'phone') return;
 
     setTouched((prev) => ({ ...prev, [name]: true }));
-    const nextErrors = validateFields(values);
+    const nextErrors = validateEnquiry(values);
     setErrors((prev) => ({
       ...prev,
       [name]: nextErrors[name] || '',
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || inFlightRef.current) return;
 
-    setTouched({ name: true, email: true });
+    setTouched({ fullName: true, email: true, phone: true });
     setSubmitError('');
 
-    const validationErrors = validateFields(values);
+    const validationErrors = validateEnquiry(values);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
-      const firstFieldName = validationErrors.name ? 'name' : 'email';
+      const firstFieldName = validationErrors.fullName
+        ? 'fullName'
+        : validationErrors.email
+          ? 'email'
+          : 'phone';
       const target = formRef.current?.elements?.[firstFieldName];
       target?.focus();
       return;
     }
 
+    inFlightRef.current = true;
     setIsSubmitting(true);
 
     try {
-      const payload = {
-        name: values.name.trim(),
-        email: values.email.trim(),
-        phone: values.phone.trim(),
-        message: values.message.trim(),
-      };
+      await submitEnquiry({
+        fullName: values.fullName,
+        email: values.email,
+        phone: values.phone,
+        website: values.website,
+        startedAt: startedAtRef.current,
+      });
 
-      setSubmittedData(payload);
       setValues(INITIAL_VALUES);
       setErrors({});
       setTouched({});
-      setCopied(false);
-    } catch {
+      startedAtRef.current = Date.now();
+      setSubmittedSuccess(true);
+    } catch (err) {
       setSubmitError(
-        'We could not prepare your message right now. Please try again or email us directly.'
+        err?.message ||
+          `We could not send your enquiry right now. Please try again or email ${siteConfig.email}.`
       );
     } finally {
+      inFlightRef.current = false;
       setIsSubmitting(false);
     }
   };
 
-  const handleCopySummary = async () => {
-    if (!submittedData || typeof navigator === 'undefined' || !navigator.clipboard) {
-      setSubmitError('Unable to copy automatically. Please use email or WhatsApp below.');
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(buildEnquiryText(submittedData));
-      setCopied(true);
-      setSubmitError('');
-      if (copyTimerRef.current) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-      copyTimerRef.current = window.setTimeout(() => {
-        setCopied(false);
-      }, 2500);
-    } catch {
-      setSubmitError('Unable to copy automatically. Please use email or WhatsApp below.');
-    }
-  };
-
   const handleSendAnother = () => {
-    setSubmittedData(null);
+    setSubmittedSuccess(false);
     setValues(INITIAL_VALUES);
     setErrors({});
     setTouched({});
     setSubmitError('');
-    setCopied(false);
+    startedAtRef.current = Date.now();
   };
-
-  const summaryText = submittedData ? buildEnquiryText(submittedData) : '';
-  const mailtoHref = submittedData
-    ? `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-        `Project Enquiry — ${submittedData.name}`
-      )}&body=${encodeURIComponent(summaryText)}`
-    : '';
-  const whatsappHref = submittedData
-    ? `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-        `Hi SCALAROW, here are my project enquiry details:\n\n${summaryText}`
-      )}`
-    : siteConfig.whatsappUrl;
 
   return (
     <section id={id} className="home-closing" aria-labelledby={headingId}>
@@ -200,43 +136,59 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
           </div>
 
           <div className="home-closing__form-col">
-            {!submittedData ? (
+            {!submittedSuccess ? (
               <form
                 ref={formRef}
                 className="home-closing__form"
                 onSubmit={handleSubmit}
                 noValidate
               >
+                {/* Honeypot anti-spam field */}
+                <div className="enquiry-honeypot" aria-hidden="true">
+                  <label htmlFor={websiteId}>Website</label>
+                  <input
+                    id={websiteId}
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={values.website}
+                    onChange={handleChange}
+                  />
+                </div>
+
                 <div className="home-closing__field">
                   <label htmlFor={nameId} className="home-closing__label">
-                    Name
+                    Full Name
                     <span className="home-closing__required" aria-hidden="true">
                       *
                     </span>
                   </label>
                   <input
                     id={nameId}
-                    name="name"
+                    name="fullName"
                     type="text"
                     required
+                    aria-required="true"
                     autoComplete="name"
-                    placeholder="Enter your name"
+                    placeholder="Enter your full name"
                     className={`home-closing__input${
-                      errors.name ? ' is-invalid' : ''
+                      errors.fullName ? ' is-invalid' : ''
                     }`}
-                    value={values.name}
+                    value={values.fullName}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    aria-invalid={errors.name ? 'true' : 'false'}
-                    aria-describedby={errors.name ? nameErrorId : undefined}
+                    disabled={isSubmitting}
+                    aria-invalid={errors.fullName ? 'true' : 'false'}
+                    aria-describedby={errors.fullName ? nameErrorId : undefined}
                   />
-                  {errors.name && (
+                  {errors.fullName && (
                     <p
                       id={nameErrorId}
                       className="home-closing__error"
                       role="alert"
                     >
-                      {errors.name}
+                      {errors.fullName}
                     </p>
                   )}
                 </div>
@@ -253,6 +205,7 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
                     name="email"
                     type="email"
                     required
+                    aria-required="true"
                     autoComplete="email"
                     autoCorrect="off"
                     autoCapitalize="none"
@@ -264,6 +217,7 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
                     value={values.email}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    disabled={isSubmitting}
                     aria-invalid={errors.email ? 'true' : 'false'}
                     aria-describedby={errors.email ? emailErrorId : undefined}
                   />
@@ -281,35 +235,38 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
                 <div className="home-closing__field">
                   <label htmlFor={phoneId} className="home-closing__label">
                     Phone Number
-                    <span className="home-closing__optional">(Optional)</span>
+                    <span className="home-closing__required" aria-hidden="true">
+                      *
+                    </span>
                   </label>
                   <input
                     id={phoneId}
                     name="phone"
                     type="tel"
+                    required
+                    aria-required="true"
                     autoComplete="tel"
                     inputMode="tel"
                     placeholder="Enter your phone number"
-                    className="home-closing__input"
+                    className={`home-closing__input${
+                      errors.phone ? ' is-invalid' : ''
+                    }`}
                     value={values.phone}
                     onChange={handleChange}
+                    onBlur={handleBlur}
+                    disabled={isSubmitting}
+                    aria-invalid={errors.phone ? 'true' : 'false'}
+                    aria-describedby={errors.phone ? phoneErrorId : undefined}
                   />
-                </div>
-
-                <div className="home-closing__field">
-                  <label htmlFor={messageId} className="home-closing__label">
-                    Tell us about your project
-                    <span className="home-closing__optional">(Optional)</span>
-                  </label>
-                  <textarea
-                    id={messageId}
-                    name="message"
-                    rows={4}
-                    placeholder="Tell us a little about your project..."
-                    className="home-closing__textarea"
-                    value={values.message}
-                    onChange={handleChange}
-                  />
+                  {errors.phone && (
+                    <p
+                      id={phoneErrorId}
+                      className="home-closing__error"
+                      role="alert"
+                    >
+                      {errors.phone}
+                    </p>
+                  )}
                 </div>
 
                 {submitError && (
@@ -325,7 +282,7 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
                     disabled={isSubmitting}
                     aria-busy={isSubmitting}
                   >
-                    {isSubmitting ? 'Preparing...' : 'Send Message'}
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
                   </button>
                 </div>
               </form>
@@ -342,70 +299,25 @@ export default function HomeClosingSection({ id = 'start-a-project' }) {
                   tabIndex={-1}
                   className="home-closing__confirm-title"
                 >
-                  Your message is ready to send.
+                  Thank you — we&apos;ve received your enquiry.
                 </h3>
                 <p className="home-closing__confirm-desc">
-                  This site runs as a static frontend with no automatic mail
-                  server, so nothing has been transmitted yet. Send your
-                  pre-filled details directly via email or WhatsApp below.
-                </p>
-
-                <dl className="home-closing__summary">
-                  <div className="home-closing__summary-row">
-                    <dt>Name</dt>
-                    <dd>{submittedData.name}</dd>
-                  </div>
-                  <div className="home-closing__summary-row">
-                    <dt>Email</dt>
-                    <dd>{submittedData.email}</dd>
-                  </div>
-                  {submittedData.phone && (
-                    <div className="home-closing__summary-row">
-                      <dt>Phone</dt>
-                      <dd>{submittedData.phone}</dd>
-                    </div>
-                  )}
-                  {submittedData.message && (
-                    <div className="home-closing__summary-row">
-                      <dt>Project</dt>
-                      <dd>{submittedData.message}</dd>
-                    </div>
-                  )}
-                </dl>
-
-                {submitError && (
-                  <p className="home-closing__error" role="alert">
-                    {submitError}
-                  </p>
-                )}
-
-                <div className="home-closing__confirm-actions">
-                  <a href={mailtoHref} className="home-closing__submit">
-                    Open pre-filled email
-                  </a>
+                  Your details have been sent to our team at{' '}
                   <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="home-closing__secondary-btn"
+                    href={`mailto:${siteConfig.email}`}
+                    className="home-closing__inline-email"
                   >
-                    Send via WhatsApp
+                    {siteConfig.email}
                   </a>
-                  <button
-                    type="button"
-                    className="home-closing__secondary-btn"
-                    onClick={handleCopySummary}
-                  >
-                    {copied ? 'Copied summary' : 'Copy summary'}
-                  </button>
-                </div>
+                  . We&apos;ll be in touch shortly.
+                </p>
 
                 <button
                   type="button"
                   className="home-closing__reset-link"
                   onClick={handleSendAnother}
                 >
-                  Send another message
+                  Send another enquiry
                 </button>
               </div>
             )}

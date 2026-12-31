@@ -7,7 +7,7 @@ export const siteConfig = {
   whatsappDisplay: 'Chat on WhatsApp',
   whatsappUrl:
     'https://wa.me/919384959626?text=Hi%20SCALAROW%2C%20I%27d%20like%20to%20discuss%20a%20project.',
-  location: 'Remote-first Studio · Global Delivery',
+  location: 'Coimbatore, Tamil Nadu · Global Delivery',
   socials: [
     {
       key: 'linkedin',

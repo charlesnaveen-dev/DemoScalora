@@ -25,6 +25,10 @@
   will-change: transform, opacity;
 }
 
+.custom-cursor[data-visible='false'] {
+  visibility: hidden;
+}
+
 .custom-cursor[data-visible='true'] .custom-cursor__dot {
   opacity: 1;
 }

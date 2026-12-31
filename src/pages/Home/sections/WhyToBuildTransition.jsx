@@ -475,9 +475,9 @@ export default function WhyToBuildTransition() {
               scrollTrigger: {
                 trigger: stage,
                 start: 'top top',
-                end: '+=90%',
+                end: '+=68%',
                 pin,
-                scrub: 0.45,
+                scrub: 0.4,
                 anticipatePin: 1,
                 refreshPriority: 1,
                 invalidateOnRefresh: true,
@@ -557,8 +557,8 @@ export default function WhyToBuildTransition() {
 
             pinTl.to(
               bridgeIn,
-              { y: -42, opacity: 0, duration: 0.18, ease: 'power2.in' },
-              0.82
+              { y: -56, opacity: 0.14, duration: 0.14, ease: 'power2.in' },
+              0.86
             );
           }
         }, stage);
@@ -685,9 +685,11 @@ export default function WhyToBuildTransition() {
       }
 
       window.addEventListener('scroll', onWindowScroll, { passive: true });
+      window.addEventListener('resize', updateUpwardReveal, { passive: true });
 
       return () => {
         window.removeEventListener('scroll', onWindowScroll);
+        window.removeEventListener('resize', updateUpwardReveal);
         clearUpwardReveal();
         transitionCtx?.revert();
         transitionCtx = null;
@@ -701,8 +703,101 @@ export default function WhyToBuildTransition() {
       };
     };
 
-    mm.add('(min-width: 768px)', () => setupDirectionAwareTransition(false));
-    mm.add('(max-width: 767px)', () => setupDirectionAwareTransition(true));
+    // MOBILE (< 768px) & COMPACT VIEWPORT HEIGHT (< 520px):
+    // Non-pinning, non-collapsing natural scroll transition that preserves the
+    // expanding axis line, "Why?" typography, and rising curved #F7FAFA portal
+    // handing straight off to the real #what-we-do heading (no duplicate text,
+    // no blank gap, no scroll locking, no downward collapse jump).
+    const setupMobileFlowTransition = () => {
+      stage.classList.remove('is-bypassed');
+      parentEl?.classList.remove('is-wtb-bypassed');
+      clearStageVisuals();
+
+      const portalState = { top: 90, side: 4, bottom: 0, radius: 24 };
+      applyClip(
+        portalState.top,
+        portalState.side,
+        portalState.bottom,
+        portalState.side,
+        portalState.radius
+      );
+
+      const mobileCtx = gsap.context(() => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: stage,
+            start: 'top 92%',
+            end: 'bottom 28%',
+            scrub: 0.3,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // 0.00 -> 0.38: Hairline axis draws out and "Why?" rises into orange field
+        tl.fromTo(
+          axisLine,
+          { scaleX: 0.08, opacity: 0.35 },
+          { scaleX: 1, opacity: 1, duration: 0.38, ease: 'power2.out' },
+          0
+        );
+
+        tl.fromTo(
+          whyWord,
+          { yPercent: 100 },
+          { yPercent: 0, duration: 0.36, ease: 'power3.out' },
+          0.02
+        );
+
+        // 0.34 -> 0.90: Curved #F7FAFA architectural sheet sweeps upward cleanly
+        // into the real #what-we-do section heading right beneath.
+        tl.to(
+          bridgeOut,
+          { y: -44, scale: 0.94, opacity: 0, duration: 0.34, ease: 'power2.in' },
+          0.34
+        );
+
+        tl.to(
+          portalState,
+          {
+            top: 0,
+            side: 0,
+            bottom: 0,
+            radius: 0,
+            duration: 0.56,
+            ease: 'power2.inOut',
+            onUpdate: () =>
+              applyClip(
+                portalState.top,
+                portalState.side,
+                portalState.bottom,
+                portalState.side,
+                portalState.radius
+              ),
+          },
+          0.34
+        );
+
+        tl.to(
+          orangePlane,
+          { opacity: 0, duration: 0.14, ease: 'none' },
+          0.84
+        );
+      }, stage);
+
+      return () => {
+        mobileCtx.revert();
+        stage.classList.remove('is-bypassed');
+        parentEl?.classList.remove('is-wtb-bypassed');
+        clearStageVisuals();
+      };
+    };
+
+    mm.add('(min-width: 768px) and (min-height: 520px)', () =>
+      setupDirectionAwareTransition(false)
+    );
+    mm.add('(max-width: 767px), (max-height: 519px)', () =>
+      setupMobileFlowTransition()
+    );
 
     scheduleScrollTriggerRefresh();
     document.fonts?.ready?.then(() => {

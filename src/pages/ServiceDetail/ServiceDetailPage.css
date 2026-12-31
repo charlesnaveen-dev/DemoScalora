@@ -47,7 +47,7 @@ body:has(.service-detail-page) .page-main {
   border-block-start: 1px solid var(--rule-light);
 }
 
-@media (min-width: 1024px) and (min-height: 740px) {
+@media (min-width: 1024px) and (min-height: 560px) {
   .sd-hero-transition .sd-hero {
     position: sticky;
     top: 0;

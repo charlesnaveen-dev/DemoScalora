@@ -163,11 +163,11 @@ export default function ServiceDetailPage() {
       }
     };
 
-    mm.add('(min-width: 1024px) and (min-height: 740px)', () => {
+    mm.add('(min-width: 1024px) and (min-height: 560px)', () => {
       registerTransition(true);
     });
 
-    mm.add('(max-width: 1023px), (max-height: 739px)', () => {
+    mm.add('(max-width: 1023px), (max-height: 559px)', () => {
       registerTransition(false);
     });
 

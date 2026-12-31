@@ -2,7 +2,8 @@
   background-color: var(--bg-subtle);
   color: var(--ink-primary);
   min-height: calc(100vh - var(--header-height));
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(3rem, 7vw, 6.5rem);
   padding-inline: var(--gutter);
 }
 
@@ -138,14 +139,11 @@
   border-color: var(--ink-primary);
 }
 
-/* Validation states: :user-invalid / :user-valid with fallback classes */
-:is(.contact-input, .contact-textarea):is(:user-invalid, .user-invalid-fallback) {
+/* Validation states: controlled explicitly via React validation (.is-invalid) */
+.contact-input.is-invalid,
+.contact-textarea.is-invalid {
   border-color: var(--color-error);
   background-color: var(--color-error-bg);
-}
-
-:is(.contact-input, .contact-textarea):is(:user-valid, .user-valid-fallback) {
-  border-color: rgba(19, 115, 51, 0.55);
 }
 
 .contact-field__error {
@@ -159,14 +157,46 @@
   line-height: 1.45;
 }
 
+.contact-field__error.is-visible {
+  display: flex;
+}
+
 .contact-field__error svg {
   flex-shrink: 0;
   margin-top: 0.15rem;
 }
 
-:is(.contact-input, .contact-textarea):is(:user-invalid, .user-invalid-fallback)
-  + .contact-field__error {
+.contact-submit-error {
   display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.contact-submit-error svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.contact-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.contact-submit-btn:disabled:hover {
+  background-color: var(--bg-dark);
+  border-color: rgba(46, 196, 182, 0.32);
+}
+
+.contact-input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .contact-form__actions {

@@ -208,16 +208,43 @@ export function initLenis(options = {}) {
   gsap.ticker.lagSmoothing(0);
 
   let orientationTimer = null;
+  let lastInnerWidth = window.innerWidth;
+  let lastInnerHeight = window.innerHeight;
+  const isCoarsePointer =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(pointer: coarse)').matches;
+
   const onOrientationChange = () => {
     window.clearTimeout(orientationTimer);
     orientationTimer = window.setTimeout(() => {
+      lastInnerWidth = window.innerWidth;
+      lastInnerHeight = window.innerHeight;
       scheduleScrollTriggerRefresh();
     }, 220);
+  };
+
+  // Refresh ScrollTrigger when viewport width changes (foldables, split-screen,
+  // desktop resize) or on non-URL-bar height changes, while leaving minor mobile
+  // address-bar height shifts ignored.
+  const onResize = () => {
+    const nextWidth = window.innerWidth;
+    const nextHeight = window.innerHeight;
+    const widthChanged = nextWidth !== lastInnerWidth;
+    const heightDelta = Math.abs(nextHeight - lastInnerHeight);
+    const heightChanged = isCoarsePointer ? heightDelta >= 160 : heightDelta >= 40;
+    if (!widthChanged && !heightChanged) return;
+    lastInnerWidth = nextWidth;
+    lastInnerHeight = nextHeight;
+    window.clearTimeout(orientationTimer);
+    orientationTimer = window.setTimeout(() => {
+      scheduleScrollTriggerRefresh();
+    }, 160);
   };
 
   window.addEventListener('orientationchange', onOrientationChange, {
     passive: true,
   });
+  window.addEventListener('resize', onResize, { passive: true });
 
   return () => {
     if (activeLenis === lenis) {
@@ -225,9 +252,146 @@ export function initLenis(options = {}) {
     }
     window.clearTimeout(orientationTimer);
     window.removeEventListener('orientationchange', onOrientationChange);
+    window.removeEventListener('resize', onResize);
     gsap.ticker.remove(tick);
     lenis.off('scroll', onLenisScroll);
     lenis.destroy();
+  };
+}
+
+/**
+ * Registers a fail-safe entrance reveal on an element (or array of elements)
+ * backed by GSAP ScrollTrigger AND an IntersectionObserver / refresh safety net.
+ *
+ * Guarantees:
+ * - Content is visible in CSS by default if JS fails.
+ * - Elements already in or above the viewport reveal immediately without hiding.
+ * - Resizing, viewport height shifts, or a missed ScrollTrigger can never leave
+ *   elements stuck invisible.
+ *
+ * @param {HTMLElement | HTMLElement[]} targets - Single element or list of elements.
+ * @param {object} [options] - Animation and trigger options.
+ * @returns {() => void} Cleanup function.
+ */
+export function createSafeReveal(targets, options = {}) {
+  if (typeof window === 'undefined') return () => {};
+
+  const els = (Array.isArray(targets) ? targets : [targets]).filter(Boolean);
+  if (els.length === 0) return () => {};
+
+  const {
+    trigger = els[0],
+    start = 'top 90%',
+    y = 18,
+    duration = 0.5,
+    stagger = 0,
+    delay = 0,
+    ease = 'power3.out',
+    fromOpacity = 0,
+    scale,
+  } = options;
+
+  const revealClean = (elements) => {
+    gsap.killTweensOf(elements);
+    gsap.set(elements, { clearProps: 'transform,opacity,visibility' });
+  };
+
+  if (prefersReducedMotion()) {
+    revealClean(els);
+    return () => {};
+  }
+
+  let hasPlayed = false;
+  let observer = null;
+  let st = null;
+
+  const isAboveRevealLine = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const rect = trigger.getBoundingClientRect();
+    return rect.top <= vh * 0.94;
+  };
+
+  if (isAboveRevealLine()) {
+    revealClean(els);
+    return () => {};
+  }
+
+  const fromVars = {
+    opacity: fromOpacity,
+    y,
+    ...(typeof scale === 'number' ? { scale } : {}),
+  };
+
+  const toVars = {
+    opacity: 1,
+    y: 0,
+    ...(typeof scale === 'number' ? { scale: 1 } : {}),
+    duration,
+    delay,
+    stagger,
+    ease,
+    overwrite: 'auto',
+    onComplete: () => revealClean(els),
+  };
+
+  const playReveal = () => {
+    if (hasPlayed) return;
+    hasPlayed = true;
+    observer?.disconnect();
+    observer = null;
+    st?.kill();
+    st = null;
+    gsap.fromTo(els, fromVars, toVars);
+  };
+
+  gsap.set(els, fromVars);
+
+  try {
+    st = ScrollTrigger.create({
+      trigger,
+      start,
+      once: true,
+      invalidateOnRefresh: true,
+      onEnter: playReveal,
+      onEnterBack: () => {
+        if (!hasPlayed) {
+          hasPlayed = true;
+          observer?.disconnect();
+          revealClean(els);
+        }
+      },
+      onRefresh: (self) => {
+        if (hasPlayed) return;
+        if (self.progress > 0 || isAboveRevealLine()) {
+          playReveal();
+        }
+      },
+    });
+  } catch {
+    revealClean(els);
+    return () => {};
+  }
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (hasPlayed) return;
+        if (entries.some((entry) => entry.isIntersecting)) {
+          playReveal();
+        }
+      },
+      { threshold: 0.01, rootMargin: '0px 0px -4% 0px' }
+    );
+    observer.observe(trigger);
+  }
+
+  return () => {
+    hasPlayed = true;
+    observer?.disconnect();
+    observer = null;
+    st?.kill();
+    st = null;
+    revealClean(els);
   };
 }
 

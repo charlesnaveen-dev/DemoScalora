@@ -5,10 +5,17 @@
 
 .sw-section {
   scroll-margin-top: var(--header-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  min-block-size: 100dvh;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   border-block-start: 1px solid var(--rule-light);
-  padding-block: clamp(3rem, 5.2vw, 4.75rem);
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
   overflow-x: clip;
 }
 
@@ -610,7 +617,17 @@
 /* --------------------------------------------------------------------------
    07. Mobile & Reduced Motion
    -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .sw-section {
+    padding-block-end: clamp(3.75rem, 11vw, 5.25rem);
+  }
+}
+
 @media (max-width: 639px) {
+  .sw-section {
+    padding-block: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
   .sw-carousel__frame {
     border-radius: 18px;
   }
@@ -621,6 +638,24 @@
 
   .sw-slide__cta {
     inline-size: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  .sw-header__heading {
+    font-size: clamp(1.7rem, 1.25rem + 2.2vw, 2.05rem);
+  }
+
+  .sw-carousel__frame {
+    border-radius: 16px;
+  }
+
+  .sw-slide {
+    padding: 1rem;
+  }
+
+  .sw-slide__title {
+    font-size: clamp(1.65rem, 1.2rem + 2.2vw, 2rem);
   }
 }
 

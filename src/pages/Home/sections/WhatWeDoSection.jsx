@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import {
+  createSafeReveal,
   jumpScrollImmediate,
   prefersReducedMotion,
   scheduleScrollTriggerRefresh,
@@ -31,6 +32,7 @@ export default function WhatWeDoSection({
   const activeIndexRef = useRef(0);
   const gestureTargetIndexRef = useRef(0);
   const gestureLockUntilRef = useRef(0);
+  const programmaticScrollUntilRef = useRef(0);
 
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -48,6 +50,7 @@ export default function WhatWeDoSection({
     if (cardEls.length === 0) return undefined;
 
     const syncActiveCardFromPosition = () => {
+      if (performance.now() < programmaticScrollUntilRef.current) return;
       const vpRect = viewport.getBoundingClientRect();
       if (vpRect.width <= 0) return;
 
@@ -472,54 +475,46 @@ export default function WhatWeDoSection({
       syncActiveCardFromPosition();
 
       const mobileBar = section.querySelector('.wwd-mobile-bar');
+      const revealCleanups = [];
 
-      // Entrance choreography matching desktop's premium cadence
+      // Fail-safe entrance choreography: content can never stay stuck invisible
+      // after a resize, viewport height shift, or missed ScrollTrigger.
       if (header) {
-        gsap.from(header, {
-          y: 20,
-          autoAlpha: 0,
-          duration: 0.56,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
+        revealCleanups.push(
+          createSafeReveal(header, {
             trigger: section,
-            start: 'top 86%',
-            once: true,
-            invalidateOnRefresh: true,
-          },
-        });
+            start: 'top 90%',
+            y: 16,
+            duration: 0.44,
+            fromOpacity: 0.15,
+            ease: 'power3.out',
+          })
+        );
       }
 
-      gsap.from(cardEls.slice(0, 3), {
-        y: 26,
-        scale: 0.96,
-        autoAlpha: 0,
-        duration: 0.58,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: {
+      revealCleanups.push(
+        createSafeReveal(cardEls.slice(0, 3), {
           trigger: viewport,
-          start: 'top 88%',
-          once: true,
-          invalidateOnRefresh: true,
-        },
-      });
+          start: 'top 92%',
+          y: 16,
+          duration: 0.46,
+          stagger: 0.05,
+          fromOpacity: 0.2,
+          ease: 'power3.out',
+        })
+      );
 
       if (mobileBar) {
-        gsap.from(mobileBar, {
-          y: 12,
-          autoAlpha: 0,
-          duration: 0.48,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
+        revealCleanups.push(
+          createSafeReveal(mobileBar, {
             trigger: mobileBar,
-            start: 'top 95%',
-            once: true,
-            invalidateOnRefresh: true,
-          },
-        });
+            start: 'top 96%',
+            y: 10,
+            duration: 0.4,
+            fromOpacity: 0.15,
+            ease: 'power2.out',
+          })
+        );
       }
 
       // Subtle reversible vertical settle into How We Work (mirrors desktop)
@@ -549,6 +544,7 @@ export default function WhatWeDoSection({
       });
 
       return () => {
+        revealCleanups.forEach((fn) => fn());
         viewport.removeEventListener('scroll', syncActiveCardFromPosition);
         if (mobileExitTargets.length > 0) {
           gsap.set(mobileExitTargets, { clearProps: 'transform' });
@@ -579,16 +575,20 @@ export default function WhatWeDoSection({
     const viewport = viewportRef.current;
     const card = cardRefs.current[idx];
     if (!viewport || !card) return;
-    const targetLeft = Math.max(
-      0,
-      card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2
-    );
-    viewport.scrollTo({
-      left: targetLeft,
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    });
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const rawTarget =
+      card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2;
+    const targetLeft = Math.max(0, Math.min(maxScroll, Math.round(rawTarget)));
+    const reduce = prefersReducedMotion();
+
     setActiveIndex(idx);
     activeIndexRef.current = idx;
+    programmaticScrollUntilRef.current = reduce ? 0 : performance.now() + 520;
+
+    viewport.scrollTo({
+      left: targetLeft,
+      behavior: reduce ? 'auto' : 'smooth',
+    });
   };
 
   return (

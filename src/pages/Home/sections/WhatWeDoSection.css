@@ -250,25 +250,28 @@
    ========================================================================== */
 @media (max-width: 767px), (max-height: 519px) {
   .wwd-section--editorial {
-    margin-block-start: -8vh;
+    margin-block-start: 0;
   }
 
   .wwd-pin {
     min-block-size: auto;
     gap: 1.5rem;
-    padding-block: clamp(3.5rem, 8vw, 4.5rem) clamp(3.75rem, 9vw, 4.75rem);
+    padding-block: clamp(2.25rem, 6vw, 3.25rem) clamp(3.25rem, 8vw, 4.25rem);
     overflow: visible;
   }
 
   .wwd-viewport {
+    position: relative;
+    container-type: inline-size;
     overflow-x: auto;
-    overflow-y: visible;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    padding-inline: var(--gutter);
-    scroll-padding-inline: var(--gutter);
+    padding-inline: 0;
+    padding-block: 14px 28px;
+    margin-block: -14px -28px;
   }
 
   .wwd-viewport::-webkit-scrollbar {
@@ -276,12 +279,25 @@
   }
 
   .wwd-track {
-    gap: 0.9rem;
+    --wwd-card-w: min(340px, calc(100cqi - (2 * var(--gutter))));
+    --wwd-gap: 0.9rem;
+    --wwd-edge-pad: max(var(--gutter), calc((100cqi - var(--wwd-card-w)) / 2));
+    gap: var(--wwd-gap);
     align-items: stretch;
+    inline-size: max-content;
+    padding-inline-start: var(--wwd-edge-pad);
+  }
+
+  /* Reliable trailing spacer so card 06 centers identically to card 01 on all browsers */
+  .wwd-track::after {
+    content: '';
+    flex: 0 0 auto;
+    inline-size: max(0px, calc(var(--wwd-edge-pad) - var(--wwd-gap)));
+    pointer-events: none;
   }
 
   .wwd-card {
-    inline-size: min(340px, calc(100vw - (2 * var(--gutter))));
+    inline-size: var(--wwd-card-w);
     max-inline-size: 340px;
     block-size: auto;
     min-block-size: 295px;
@@ -304,6 +320,8 @@
   }
 
   .wwd-mobile-bar {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -368,6 +386,23 @@
 
   .wwd-mobile-bar__sep {
     opacity: 0.45;
+  }
+}
+
+/* Compact landscape phones (e.g., 844x390) — fit heading, cards & dots cleanly */
+@media (max-height: 519px) {
+  .wwd-pin {
+    gap: 1rem;
+    padding-block: 1.5rem 2rem;
+  }
+
+  .wwd-card {
+    min-block-size: 215px;
+  }
+
+  .wwd-card__inner {
+    padding: 1.15rem 1.25rem;
+    gap: 0.65rem;
   }
 }
 

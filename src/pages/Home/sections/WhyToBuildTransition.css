@@ -8,7 +8,7 @@
   position: relative;
   z-index: 3;
   margin-block-start: -1px;
-  background-color: transparent;
+  background-color: #F08D0C;
 }
 
 .wtb-stage__pin {
@@ -16,6 +16,7 @@
   inline-size: 100%;
   block-size: 100vh;
   block-size: 100svh;
+  block-size: 100dvh;
   overflow: hidden;
   isolation: isolate;
 }
@@ -26,9 +27,9 @@
   inset: 0;
   z-index: 1;
   background: linear-gradient(
-    172deg,
-    #E88202 0%,
-    #F38F0E 48%,
+    180deg,
+    #F08D0C 0%,
+    #F38F0E 52%,
     #E67E00 100%
   );
   display: grid;
@@ -99,7 +100,7 @@
 /* Layer 2: Expanding Off-White Architectural Portal (#F7FAFA) */
 .wtb-portal {
   position: absolute;
-  inset: 0;
+  inset: -1px;
   z-index: 4;
   background-color: var(--bg-subtle);
   display: grid;
@@ -136,9 +137,9 @@
 
 .wtb-line-mask {
   overflow: hidden;
-  padding-block-end: 0.1em;
-  margin-block-end: -0.1em;
-  padding-inline: 0.05em;
+  padding-block-end: 0.16em;
+  margin-block-end: -0.16em;
+  padding-inline: 0.06em;
 }
 
 .wtb-line {
@@ -191,29 +192,50 @@
 }
 
 /* ==========================================================================
-   MOBILE ADAPTATIONS (< 768px)
+   MOBILE (< 768px) & COMPACT VIEWPORT HEIGHT (< 520px)
+   Compact natural-flow scroll transition: preserves the rising rounded
+   #F7FAFA architectural portal and typographic bridge without forced pinning,
+   collapse jumps, or blank gaps between Why Scalarow and What We Build.
    ========================================================================== */
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-height: 519px) {
+  .wtb-stage {
+    block-size: auto;
+    overflow-x: clip;
+  }
+
+  .wtb-stage__pin {
+    block-size: clamp(200px, 34svh, 290px);
+  }
+
   .wtb-stage.is-bypassed {
     block-size: clamp(2rem, 6vw, 3rem);
   }
 
+  .wtb-bridge-out {
+    padding-block-end: clamp(0.5rem, 2vh, 1.25rem);
+  }
+
   .wtb-bridge-word--why {
-    font-size: clamp(4.1rem, 22vw, 7.5rem);
+    font-size: clamp(3.5rem, 18vw, 6.25rem);
   }
 
   .wtb-portal {
-    clip-path: inset(88% 4% 0% 4% round 26px);
+    clip-path: inset(90% 4% 0% 4% round 24px);
   }
 
-  .wtb-bridge-in__headline {
-    font-size: clamp(2.65rem, 11.5vw, 5.25rem);
-    line-height: 0.96;
+  /* Avoid duplicating the real #what-we-do heading right below on compact screens */
+  .wtb-bridge-in {
+    display: none;
+  }
+}
+
+@media (max-height: 519px) {
+  .wtb-stage__pin {
+    block-size: clamp(160px, 42svh, 210px);
   }
 
-  .wtb-line__badge {
-    inline-size: clamp(34px, 9.5vw, 52px);
-    block-size: clamp(34px, 9.5vw, 52px);
+  .wtb-bridge-word--why {
+    font-size: clamp(3rem, 11vw, 4.75rem);
   }
 }
 

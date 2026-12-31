@@ -17,6 +17,39 @@
   background-color: #F08D0C;
 }
 
+/* Mobile-only asymmetric organic curved entrance */
+.why-u__curve {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .why-u {
+    position: relative;
+    z-index: 3;
+    overflow-x: clip;
+    overflow-y: visible;
+    padding-block-start: clamp(2.5rem, 7.5vw, 3.5rem);
+  }
+
+  .why-u__curve {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    transform: translateY(calc(-100% + 2px));
+    line-height: 0;
+    color: #F08D0C;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .why-u__curve-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: calc(clamp(28px, 9.5vw, 44px) + 1px);
+  }
+}
+
 /* Expanding Horizon seam at the leading threshold of Why Scalarow */
 .why-u__horizon {
   position: absolute;
@@ -218,6 +251,17 @@
   margin: 0;
 }
 
+/* Ultra-compact phones (< 360px) */
+@media (max-width: 359px) {
+  .why-u__title {
+    font-size: clamp(2.1rem, 1.4rem + 3.5vw, 2.5rem);
+  }
+
+  .why-u__card {
+    padding: 20px 18px 22px;
+  }
+}
+
 /* Tablet (680px–1023px): Balanced two-column arrangement */
 @media (min-width: 680px) {
   .why-u__bento {
@@ -332,6 +376,15 @@
     font-size: 1.03125rem;
     line-height: 1.62;
     max-inline-size: 31ch;
+  }
+}
+
+/* Hide straight horizontal seam line on mobile so the organic curve reads cleanly */
+@media (max-width: 767px) {
+  .why-u__horizon,
+  .why-u__horizon-line,
+  .why-u__horizon-accent {
+    display: none;
   }
 }
 

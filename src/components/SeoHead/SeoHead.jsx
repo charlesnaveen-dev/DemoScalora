@@ -95,6 +95,18 @@ export default function SeoHead({ route = '/', title, description, noindex = fal
       'og:description',
       resolvedDescription
     );
+    upsertMeta(
+      'meta[name="twitter:title"]',
+      'name',
+      'twitter:title',
+      resolvedTitle
+    );
+    upsertMeta(
+      'meta[name="twitter:description"]',
+      'name',
+      'twitter:description',
+      resolvedDescription
+    );
 
     upsertCanonical(canonicalUrl);
 

@@ -51,6 +51,16 @@ function buildRouteHtml(baseHtml, { route, title, description }) {
   );
   html = replaceMetaContent(
     html,
+    /(<meta\b[^>]*\bname="twitter:title"[^>]*\bcontent=")[^"]*(")/i,
+    title
+  );
+  html = replaceMetaContent(
+    html,
+    /(<meta\b[^>]*\bname="twitter:description"[^>]*\bcontent=")[^"]*(")/i,
+    description
+  );
+  html = replaceMetaContent(
+    html,
     /(<meta\b[^>]*\bproperty="og:url"[^>]*\bcontent=")[^"]*(")/i,
     canonicalUrl
   );

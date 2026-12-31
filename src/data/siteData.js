@@ -24,39 +24,39 @@ export const siteConfig = {
 
 export const seoRoutes = {
   '/': {
-    title: 'SCALAROW — Web, Software, Automation & AI Solutions Agency',
+    title: 'Scalarow | Digital Technology Agency in Coimbatore',
     description:
-      'SCALAROW designs and engineers high-performing websites, custom applications, business automation, AI workflows, and digital growth systems.',
+      'Scalarow is a digital technology agency in Coimbatore, building websites, software, applications, AI solutions and business automation systems for growing businesses.',
   },
   '/services/web-development': {
-    title: 'Web Development Services — Fast, Accessible Websites | SCALAROW',
+    title: 'Web Development — Websites Built for Your Business | SCALAROW',
     description:
-      'Custom marketing sites, web platforms, and headless storefronts engineered for speed, accessibility, and clean search architecture.',
+      'Custom business websites, landing pages, and online stores designed to look clear, load quickly, work on every device, and turn visits into enquiries.',
   },
   '/services/application-development': {
     title: 'Application Development — Web & Mobile Apps | SCALAROW',
     description:
-      'Customer portals, SaaS products, and cross-platform mobile applications designed for real-world usability and reliable scale.',
+      'Customer portals, web platforms, and mobile apps designed around real everyday tasks for your customers and team.',
   },
   '/services/software-development': {
-    title: 'Custom Software Development — Internal Tools & APIs | SCALAROW',
+    title: 'Software Development — Custom Business Systems | SCALAROW',
     description:
-      'Bespoke backend systems, internal operations tools, and API integrations tailored to how your business actually operates.',
+      'Custom internal tools, management platforms, and connected business systems tailored around how your team operates.',
   },
   '/services/business-automation': {
-    title: 'Business Automation — Workflow & Ops Systems | SCALAROW',
+    title: 'Business Automation — Streamline Repetitive Work | SCALAROW',
     description:
-      'Eliminate manual data entry and disconnected tools with reliable workflow automation, CRM syncing, and operational pipelines.',
+      'Connect your enquiry forms, CRM, emails, and billing into dependable workflows that reduce manual admin and missed follow-ups.',
   },
   '/services/ai-solutions': {
-    title: 'AI Solutions — Practical AI Workflows & Assistants | SCALAROW',
+    title: 'AI Solutions — Practical AI for Everyday Business | SCALAROW',
     description:
-      'Practical AI integrations for document processing, internal knowledge retrieval, and workflow triage—built with clear guardrails.',
+      'Practical AI assistants, enquiry sorting, and document tools grounded in your real business information with human oversight.',
   },
   '/services/digital-growth': {
-    title: 'Digital Growth & Optimization — SEO, Speed & CRO | SCALAROW',
+    title: 'Digital Growth — Search Visibility & Better Conversions | SCALAROW',
     description:
-      'Technical SEO, Core Web Vitals optimization, analytics architecture, and conversion improvements grounded in real user behavior.',
+      'Search readiness, faster page experience, clear tracking, and landing page improvements that help the right customers find and contact you.',
   },
   '/work': {
     title: 'Work — Websites & Projects | SCALAROW',

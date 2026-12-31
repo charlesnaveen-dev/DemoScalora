@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /exploration/
+
+Sitemap: https://www.scalarow.com/sitemap.xml

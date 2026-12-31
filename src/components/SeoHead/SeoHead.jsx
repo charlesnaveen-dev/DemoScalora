@@ -1,6 +1,25 @@
 import { useEffect } from 'react';
 import { seoRoutes } from '../../data/siteData';
 
+const SITE_ORIGIN = 'https://www.scalarow.com';
+
+/**
+ * Normalizes a route path to its preferred canonical https://www.scalarow.com URL.
+ * Returns null for non-indexable error routes (/404).
+ */
+export function buildCanonicalUrl(route = '/') {
+  if (!route || route === '/404') return null;
+
+  const cleanPath = String(route).split('?')[0].split('#')[0].trim();
+  if (!cleanPath || cleanPath === '/') {
+    return `${SITE_ORIGIN}/`;
+  }
+
+  const withLeadingSlash = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+  const withoutTrailingSlash = withLeadingSlash.replace(/\/+$/, '') || '/';
+  return `${SITE_ORIGIN}${withoutTrailingSlash}`;
+}
+
 /**
  * Updates or inserts a <meta> tag in document.head.
  */
@@ -16,14 +35,43 @@ function upsertMeta(selector, attrName, attrValue, content) {
 }
 
 /**
- * Declarative head metadata manager for React 19 SPA routes.
- * Syncs document.title, meta description, and Open Graph tags.
+ * Removes a tag from document.head if present.
  */
-export default function SeoHead({ route = '/', title, description }) {
+function removeHeadTag(selector) {
+  if (typeof document === 'undefined') return;
+  document.head.querySelector(selector)?.remove();
+}
+
+/**
+ * Updates or inserts the <link rel="canonical"> tag in document.head.
+ */
+function upsertCanonical(href) {
+  if (typeof document === 'undefined') return;
+  if (!href) {
+    removeHeadTag('link[rel="canonical"]');
+    return;
+  }
+
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', href);
+}
+
+/**
+ * Declarative head metadata manager for React 19 SPA routes.
+ * Syncs document.title, meta description, Open Graph tags, canonical URL, and robots state.
+ */
+export default function SeoHead({ route = '/', title, description, noindex = false }) {
   useEffect(() => {
     const routeMeta = seoRoutes[route] || seoRoutes['/'];
     const resolvedTitle = title || routeMeta.title;
     const resolvedDescription = description || routeMeta.description;
+    const isErrorRoute = route === '/404' || noindex;
+    const canonicalUrl = isErrorRoute ? null : buildCanonicalUrl(route);
 
     if (resolvedTitle) {
       document.title = resolvedTitle;
@@ -47,7 +95,21 @@ export default function SeoHead({ route = '/', title, description }) {
       'og:description',
       resolvedDescription
     );
-  }, [route, title, description]);
+
+    upsertCanonical(canonicalUrl);
+
+    if (canonicalUrl) {
+      upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    } else {
+      removeHeadTag('meta[property="og:url"]');
+    }
+
+    if (isErrorRoute) {
+      upsertMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow');
+    } else {
+      removeHeadTag('meta[name="robots"]');
+    }
+  }, [route, title, description, noindex]);
 
   return null;
 }

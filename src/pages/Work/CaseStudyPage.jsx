@@ -80,6 +80,7 @@ function CaseStudyNotFound() {
       aria-labelledby="case-study-not-found-title"
     >
       <SeoHead
+        route="/404"
         title="Case Study Not Found | SCALAROW"
         description="The requested project case study could not be found."
       />
